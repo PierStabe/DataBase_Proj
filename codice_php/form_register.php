@@ -66,14 +66,14 @@
             <label for="cognome">Cognome</label>
             <input type="text" name="cognome" id="cognome" placeholder="Inserire cognome" required>
 
-            <label for="dataNascita">Data di Nascita</label>
-            <input type="date" name="dataNascita" id="dataNascita" placeholder="Inserire data di nascita" required>
+            <label for="annoNascita">Anno di Nascita</label>
+            <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserire anno di nascita" required>
 
             <label for="luogoNascita">Luogo di Nascita</label>
             <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserire luogo di nascita" required>
 
-            <label for="username">Username</label>
-            <input type="text" name="username" id="username" placeholder="Inserire username" required>
+            <label for="email">Email</label>
+            <input type="text" name="email" id="email" placeholder="Inserire email" required>
 
             <label for="password">Password</label>
             <input type="password" name="password" id="password" placeholder="Inserire password" required>

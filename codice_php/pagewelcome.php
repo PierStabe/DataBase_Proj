@@ -18,7 +18,7 @@ if (!isset($_SESSION['authorized'])) {
   <p>
     <?php
     // Corpo dello script
-    echo ("<h2>Benvenuto, " . $_SESSION['name'] . "!</h2>");
+    echo ("<h2>Benvenuto, " . $_SESSION['email'] . "!</h2>");
 
     unset($_SESSION['authorized']);
 

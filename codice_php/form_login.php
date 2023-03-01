@@ -15,16 +15,10 @@
     <h2> LOGIN UTENTE </h2>
     <bh>
 
-
-      <?php if (isset($_GET['error'])) { ?>
-        <p style="color:red">
-          <?php echo $_GET['error']; ?>
-        </p>
-      <?php } ?>
       <p>
 
-        <label for="username">Username:</label><br>
-        <input type='text' name="username" id="username" required> <br><br>
+        <label for="email">Email:</label><br>
+        <input type='email' name="email" id="email" required> <br><br>
 
         <label for="password">Password:</label><br>
         <input type='password' name="password" id="password" required> <br><br>
@@ -35,9 +29,6 @@
       <p>Non sei ancora registrato ? <a href="form_register.php">Registrati</a></p>
 
   </form>
-
-  <!-- prova prova prova Cambio percorso
-      -->
 
 </body>
 

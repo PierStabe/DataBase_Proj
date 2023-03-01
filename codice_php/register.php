@@ -2,17 +2,17 @@
 
 $nome = $_POST['nome'];
 $cognome = $_POST['cognome'];
-$dataNascita = $_POST['dataNascita'];
+$annoNascita = $_POST['annoNascita'];
 $luogoNascita = $_POST['luogoNascita'];
-$username = $_POST['username'];
+$email = $_POST['email'];
 $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
 //$hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-if (isset($_POST['username']) && isset($_POST['password'])) {
+if (isset($_POST['email']) && isset($_POST['password'])) {
 
 
-    if (empty($username)) {
+    if (empty($email)) {
         header("Location:form_register.php?error=Username richiesto");
     } else if (empty($password)) { //label password empty
         header("Location:form_register.php?error=Password richiesta");
@@ -23,12 +23,12 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 
         // Connessione al DB
         try {
-            $pdo = new PDO('mysql:host=localhost;dbname=prog', 'root', 'root');
+            $pdo = new PDO('mysql:host=localhost;dbname=ProgettoBasi', 'root', 'root');
             $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 
-            $sql1 = "INSERT INTO UTENTE(Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$nome','$cognome','$dataNascita','$luogoNascita',0)";
-            $sql2 = "INSERT INTO UTENTE_ACCESSO(Nome,Cognome,Username,Password) VALUES('$nome','$cognome','$username','$password')";
+            $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
+            $sql2 = "INSERT INTO LOGIN(Email,Password) VALUES('$email','$password')";
 
 
             $pdo->exec($sql1);
@@ -36,8 +36,8 @@ if (isset($_POST['username']) && isset($_POST['password'])) {
 
             session_start();
             $_SESSION['authorized'] = 1;
-            $_SESSION['name'] = $username;
-            header("Location: pageMain.php"); //header mi manda ad una pagina
+            $_SESSION['name'] = $email;
+            header("Location: HomePage.php"); //header mi manda ad una pagina
 
          } catch (PDOException $e) {
             echo $sql . "<br>" . $e->getMessage();

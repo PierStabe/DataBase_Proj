@@ -1,12 +1,11 @@
-<?php
-/*
+<?php/*
 session_start();
 if (!isset($_SESSION['authorized'])) {
     // Ridirezionamento alla pagina di login
     header('Location: form_login.php');
     exit();
-}*/
-
+}
+*/
 ?>
 
 <!DOCTYPE html>
@@ -20,7 +19,7 @@ if (!isset($_SESSION['authorized'])) {
         <p>
             <?php
             // Corpo dello script
-            echo ("<hr>Utente : " . $_SESSION['name'] . "</hr>");
+            echo ("<hr>Utente : " . $_SESSION['email'] . "</hr>");
 
             unset($_SESSION['authorized']);
 
