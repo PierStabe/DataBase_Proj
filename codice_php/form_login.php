@@ -1,25 +1,36 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · Your Survey</title>
+
   <style>
     body {
-      padding-top: 80px;
+      padding-top: 10px;
       box-sizing: border-box;
       font-family: 'Noto Sans', sans-serif;
-      font-size: 18px;
-
+      font-size: 14px;
     }
 
-    .contenitore {
-      max-width: 800px;
-      padding: 0 15px;
+    .top {
+      max-width: 700px;
+      padding: 15px 15px;
       margin: auto;
     }
 
-    .insert{
-      position: relative;
-      margin-bottom: 1.25em
+    /* img {
+      float: right;
+      padding: 10px;
+    }  */
+
+    .contenitoreSignIn {
+      max-width: 700px;
+      padding: 15px 15px;
+      margin: auto;
     }
 
     input {
@@ -28,46 +39,49 @@
       outline: none;
       font-size: 1em;
       width: 100%;
-      height: 55px;
+      height: 40px;
     }
-
-
-
-
   </style>
+
 </head>
 
 <body>
 
+  <header class="top">
+    <h1>YOUR SURVEY</h1>
+    <img src="../img/questions.png" alt="Logo di Your Survey" width="100" height="100">
+  </header>
 
-  <div class="contenitore">
+  <main>
+    <form class="contenitoreSignIn" action='login.php' method="POST"> <br>
 
-    <form action='login.php' method="post"> <br>
-      <h1> LOGIN UTENTE </h1><br>
+      <fieldset>
+        <legend>Login Utente</legend>
 
-      <?php if (isset($_GET['error'])) { ?>
-        <i><p style="color:red" >
-          <?php echo $_GET['error']; ?>
-        </p></i>
-      <?php } ?>
-      <p>
+        <?php if (isset($_GET['error'])) { ?>
+          <i>
+            <p style="color:red">
+              <?php echo $_GET['error']; ?>
+            </p>
+          </i>
+        <?php } ?>
+        <br>
 
-        <div class="insert">
-          <label for="email">Email</label><br>
-          <input type='email' name="email" id="email" required> <br><br>
-        </div>
+        <b><label for="email">Email</label></b>
+        <input type='email' name="email" id="email" required> <br><br>
 
-        <div class="insert">
-          <label for="password">Password</label><br>
-          <input type='password' name="password" id="password" required> <br><br><br>
-        </div>
+        <b><label for="password">Password</label></b>
+        <input type='password' name="password" id="password" required> <br><br><br>
 
+        <input type='submit' value='Sign in'>
+        <p>Non sei ancora registrato? <a href="form_register.php">Registrati</a></p>
 
-        <div> <input type='submit' value='Login'></div>
-        <p>Non sei ancora registrato ? <a href="form_register.php">Registrati</a></p>
+      </fieldset>
 
     </form>
-  </div>
+
+  </main>
+
 </body>
 
 </html>

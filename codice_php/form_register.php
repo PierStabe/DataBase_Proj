@@ -6,53 +6,71 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema Registrazione</title>
+    <title>Sign up · Your Survey</title>
+
     <style>
         body {
-            background-color: oldlace;
-            display: flex;
-            justify-content: left;
+            padding-top: 10px;
+            box-sizing: border-box;
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 14px;
         }
 
-        form {
-            display: flex;
-            flex-direction: column;
-            width: 350px;
+        .top {
+            max-width: 700px;
+            padding: 15px 15px;
+            margin: auto;
         }
 
-        label {
-            display: flex;
-            flex-direction: column;
-            width: 200px;
+        /* img {
+            float: right;
+            padding: 10px;
+        } */
+
+        .contenitoreSignUp {
+            max-width: 700px;
+            padding: 15px 15px;
+            margin: auto;
         }
 
         input {
-            width: 200px;
-            margin-bottom: 15px;
+            border: 0;
+            border-bottom: 3px solid #dfdfdf;
+            outline: none;
+            font-size: 1em;
+            width: 100%;
+            height: 40px;
         }
     </style>
 </head>
 
 
 <body>
-    <form action="register.php" method="POST"> <br>
-        <h2>REGISTRAZIONE UTENTE</h2>
 
-        <?php if (isset($_GET['error'])) { ?>
-            <p style="color:red">
-                <?php echo $_GET['error']; ?>
-            </p>
-        <?php } ?>            
+    <header class="top">
+        <h1>YOUR SURVEY</h1>
+        <img src="../img/questions.png" alt="Logo di Your Survey" width="100" height="100">
+    </header>
+
+    <main>
+        <form class="contenitoreSignUp" action="register.php" method="POST"> <br>
+
+            <?php if (isset($_GET['error'])) { ?>
+                <p style="color:red">
+                    <?php echo $_GET['error']; ?>
+                </p>
+            <?php } ?>
+
 
             <!--
-            <?php if(isset($_GET['name'])) { ?>
+            <?php if (isset($_GET['name'])) { ?>
                 <p class="error"></p>
                 <input type="text" 
                         name="nome" 
                         id="nome" 
                         placeholder="inserisci nome" 
                         value="<?php echo $_GET['name']; ?>"> <br>
-            <?php }else{ ?>
+            <?php } else { ?>
                 <input type="text" 
                        name="nome" 
                        placeholder="inserisci nome"> <br>
@@ -60,33 +78,40 @@
             
             -->
 
-            <label for="nome">Nome</label>
-            <input type="text" name="nome" id="nome" placeholder="Inserire nome" required>
+            <fieldset>
+                <legend>Registrazione Utente</legend>
 
-            <label for="cognome">Cognome</label>
-            <input type="text" name="cognome" id="cognome" placeholder="Inserire cognome" required>
+                <b><label for="nome">Nome</label></b>
+                <input type="text" name="nome" id="nome" placeholder="Inserisci il tuo nome" required>
 
-            <label for="annoNascita">Anno di Nascita</label>
-            <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserire anno di nascita" required>
+                <b><label for="cognome">Cognome</label></b>
+                <input type="text" name="cognome" id="cognome" placeholder="Inserisci il tuo cognome" required>
 
-            <label for="luogoNascita">Luogo di Nascita</label>
-            <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserire luogo di nascita" required>
+                <b><label for="annoNascita">Anno di Nascita</label></b>
+                <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserisci il tuo anno di nascita" required>
 
-            <label for="email">Email</label>
-            <input type="text" name="email" id="email" placeholder="Inserire email" required>
+                <b><label for="luogoNascita">Luogo di Nascita</label></b>
+                <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserisci il tuo luogo di nascita" required>
 
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" placeholder="Inserire password" required>
+                <b><label for="email">Email</label></b>
+                <input type="text" name="email" id="email" placeholder="Inserisci la tua email" required>
 
-            <label for="confermaPassword">Conferma password</label>
-            <input type="password" name="confermaPassword" id="confermaPassword"
-                placeholder="Inserire conferma password" required>  <br>
+                <b><label for="password">Password</label></b>
+                <input type="password" name="password" id="password" placeholder="Inserisci una password" required>
 
-            <input type="submit" value="Registrati">
-        
-            <p>Hai già un account? <a href="form_login.php">Accedi</a></p>
-    </form>
+                <b><label for="confermaPassword">Conferma password</label></b>
+                <input type="password" name="confermaPassword" id="confermaPassword" placeholder="Conferma la password" required> <br>
+
+                <input type="submit" value="Sign up">
+
+                <p>Hai già un account? <a href="form_login.php">Accedi</a></p>
+
+            </fieldset>
+
+        </form>
+
+    </main>
+
 </body>
-
 
 </html>

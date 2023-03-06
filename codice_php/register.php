@@ -37,7 +37,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             session_start();
             $_SESSION['authorized'] = 1;
             $_SESSION['name'] = $email;
-            header("Location: HomePage.php"); //header mi manda ad una pagina
+            header("Location: homePage.php"); //header mi manda ad una pagina
 
          } catch (PDOException $e) {
             echo $sql . "<br>" . $e->getMessage();
@@ -50,6 +50,3 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     exit();
 }
 $pdo = null;
-
-
-?>
