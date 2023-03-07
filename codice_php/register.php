@@ -50,3 +50,5 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     exit();
 }
 $pdo = null;
+
+?>

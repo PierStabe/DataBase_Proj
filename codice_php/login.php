@@ -19,12 +19,6 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       }
 
       //contiamo quanti utenti hanno il dato username e la data password
-
-
-      /*
-      AGGIUNGERE TABELLA ?????????????????????
-      */
-
       try {
          $sql = "SELECT COUNT(*) AS counter FROM Login  WHERE Email = '$email' AND Password = '$password' ";
 
@@ -60,3 +54,5 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
 
 $pdo = null;
+
+?>
