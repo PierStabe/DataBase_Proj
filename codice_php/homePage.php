@@ -7,8 +7,7 @@ if (!isset($_SESSION['authorized'])) {
 }
 ?>
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<!-- COSA SIGNIFICA IL LINK RIGA SOPRA? -->
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -22,7 +21,7 @@ if (!isset($_SESSION['authorized'])) {
       padding-top: 10px;
       box-sizing: border-box;
       font-family: 'Noto Sans', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     img {

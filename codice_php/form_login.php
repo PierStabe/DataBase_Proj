@@ -13,7 +13,7 @@
       padding-top: 10px;
       box-sizing: border-box;
       font-family: 'Noto Sans', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .top {
@@ -25,7 +25,7 @@
     /* img {
       float: right;
       padding: 10px;
-    }  */
+    }   */
 
     .contenitoreSignIn {
       max-width: 700px;
@@ -68,10 +68,10 @@
         <br>
 
         <b><label for="email">Email</label></b>
-        <input type='email' name="email" id="email" required> <br><br>
+        <input type='email' name="email" id="email" placeholder="Inserire email" required> <br><br>
 
         <b><label for="password">Password</label></b>
-        <input type='password' name="password" id="password" required> <br><br><br>
+        <input type='password' name="password" id="password" placeholder="Inserire password" required> <br><br><br>
 
         <input type='submit' value='Sign in'>
         <p>Non sei ancora registrato? <a href="form_register.php">Registrati</a></p>

@@ -13,7 +13,7 @@
             padding-top: 10px;
             box-sizing: border-box;
             font-family: 'Noto Sans', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .top {
@@ -82,25 +82,25 @@
                 <legend>Registrazione Utente</legend>
 
                 <b><label for="nome">Nome</label></b>
-                <input type="text" name="nome" id="nome" placeholder="Inserisci il tuo nome" required>
+                <input type="text" name="nome" id="nome" placeholder="Inserisci il tuo nome" required> <br><br>
 
                 <b><label for="cognome">Cognome</label></b>
-                <input type="text" name="cognome" id="cognome" placeholder="Inserisci il tuo cognome" required>
+                <input type="text" name="cognome" id="cognome" placeholder="Inserisci il tuo cognome" required> <br><br>
 
                 <b><label for="annoNascita">Anno di Nascita</label></b>
-                <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserisci il tuo anno di nascita" required>
+                <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserisci il tuo anno di nascita" required> <br><br>
 
                 <b><label for="luogoNascita">Luogo di Nascita</label></b>
-                <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserisci il tuo luogo di nascita" required>
+                <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserisci il tuo luogo di nascita" required><br><br>
 
                 <b><label for="email">Email</label></b>
-                <input type="text" name="email" id="email" placeholder="Inserisci la tua email" required>
+                <input type="text" name="email" id="email" placeholder="Inserisci la tua email" required><br><br>
 
                 <b><label for="password">Password</label></b>
-                <input type="password" name="password" id="password" placeholder="Inserisci una password" required>
+                <input type="password" name="password" id="password" placeholder="Inserisci una password" required><br><br>
 
                 <b><label for="confermaPassword">Conferma password</label></b>
-                <input type="password" name="confermaPassword" id="confermaPassword" placeholder="Conferma la password" required> <br>
+                <input type="password" name="confermaPassword" id="confermaPassword" placeholder="Conferma la password" required> <br><br><br>
 
                 <input type="submit" value="Sign up">
 

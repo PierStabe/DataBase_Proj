@@ -13,7 +13,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
 
     if (empty($email)) {
-        header("Location:form_register.php?error=Username richiesto");
+        header("Location:form_register.php?error=Email richiesta");
     } else if (empty($password)) { //label password empty
         header("Location:form_register.php?error=Password richiesta");
     }  else if ($password != $confPassword) { //label password empty
