@@ -1,28 +1,21 @@
 <?php
 
 //settiamo le variabili username e password con i valori dati in input dall'utente
-$domanda = $_POST["domanda"];
+$testo = $_POST["testo"];
 //$password = $_POST["password"];
 
 //esistono i campi?
-if (isset($_POST['domanda'])) {
+if (isset($_POST['testo'])) {
 
    //campi riempiti
       // Connessione al DB
-      try {
-         $pdo = new PDO('mysql:host=localhost; dbname=ProgettoBasi', 'root', 'root');
-         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-      } 
-      catch (PDOException $e) {
-         echo ("[ERRORE] Connessione al DB non riuscita. Errore: " . $e->getMessage());
-         exit();
-      }
+      require_once('pdo.php');
 
       try {
-         $sql = "INSERT INTO DOMANDA(testo, punteggio) VALUES ('$domanda', 0)";
-
+         $sql = "INSERT INTO DOMANDA(testo, punteggio) VALUES ('$testo', 0)";
+         
          $pdo->exec($sql);
-         header("Location: prova.php");
+         header("Location: form_sondaggio.php");
 
 
       } catch (PDOException $e) {

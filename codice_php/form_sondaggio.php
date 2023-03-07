@@ -1,8 +1,9 @@
 <?php
 
 require_once('pdo.php');
+
 try {
-    $sql = "SELECT * FROM Domanda ";
+    $sql = "SELECT * FROM Domanda";
 
     $res = $pdo->prepare($sql);
 
@@ -45,8 +46,8 @@ try {
         <input type="text" id="nomeSondaggio" name="nomeSodaggio" placeholder="Inserire il nome del sondaggio" required>
         <br><br>
 
-        <label for="domanda">Domanda : </label>
-        <input type="text" name="domanda" id="domanda" placeholder="Inserire la domanda" required><br><br>
+        <label for="testo">Domanda : </label>
+        <input type="text" name="testo" id="testo" placeholder="Inserire la domanda" required><br><br>
 
 
         <input type="radio" disabled>
@@ -84,17 +85,30 @@ try {
 
                             <tr>
                                 <?php
-                                    while($row = $res->fetch())
-                                    {   
-                                ?>
-                                    <td> <?php echo $row['id'] ?> </td>
-                                    <td> <?php echo $row['testo'] ?> </td>
-                                    <td> <?php echo $row['foto'] ?> </td>
-                                    <td> <?php echo $row['punteggio'] ?> </td>
-                                    </tr>
+                                while ($row = $res->fetch()) {
+                                    ?>
+                                    <td>
+                                        <?php echo $row['id'] ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $row['testo'] ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $row['foto'] ?>
+                                    </td>
+                                    <td>
+                                        <?php echo $row['punteggio'] ?>
+                                    </td>
+                                    <td>
+                                        <form action='form_sondaggio.php' method="post">
+                                            <button class="edit" name="btn1">Edit</a></button>
+                                            <button class="delete" name="btn2">Delete</a></button>
+                                        </form>
+                                    </td>
+                                </tr>
                                 <?php
-                                    } 
-                                ?> 
+                                }
+                                ?>
 
                         </table>
                     </div>

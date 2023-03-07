@@ -9,14 +9,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
    //campi riempiti
       // Connessione al DB
-      try {
-         $pdo = new PDO('mysql:host=localhost; dbname=ProgettoBasi', 'root', 'root');
-         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-      } 
-      catch (PDOException $e) {
-         echo ("[ERRORE] Connessione al DB non riuscita. Errore: " . $e->getMessage());
-         exit();
-      }
+      require_once('pdo.php');
 
       //contiamo quanti utenti hanno il dato username e la data password
       try {
