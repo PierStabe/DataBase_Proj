@@ -21,11 +21,10 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     } 
     else {
 
+
+        require_once('pdo.php');
         // Connessione al DB
         try {
-            $pdo = new PDO('mysql:host=localhost;dbname=ProgettoBasi', 'root', 'root');
-            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
 
             $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
             $sql2 = "INSERT INTO LOGIN(Email,Password) VALUES('$email','$password')";
@@ -50,3 +49,5 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     exit();
 }
 $pdo = null;
+
+?>
