@@ -28,6 +28,19 @@ if (!isset($_SESSION['authorized'])) {
       float: right;
       padding: 10px;
     }
+
+    .btnCreateSurvey {
+      display: inline-block;
+      padding: 3px 6px;
+      background-color: #444;
+      color: #FFF;
+      border: 1px solid #222;
+      border-radius: 3px;
+      text-decoration: none;
+      font-family: arial, verdana, sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -63,10 +76,10 @@ if (!isset($_SESSION['authorized'])) {
       <label>Costo Abbonamento</label><br>
       <label>Numero Sondaggi Creati</label><br><br>
 
-      <button>CREA SONDAGGIO</button><br>
-      <!-- Da eliminare e mettere nel bottone sopra -->
-      <a href="form_sondaggio.php">Aggiungere sondaggio</a><br>
-      <button>MOSTRA SONDAGGI</button><br> 
+      <a class="btnCreateSurvey" href="form_sondaggio.php">Crea Sondaggio</a><br>
+
+      <!-- Questo bottone deve mandare a una pagina con una lista di sondaggi per cui l'utente ha ricevuto l'invito
+      <a class="btnShowSurvey" href="form_sondaggio.php">Crea Sondaggio</a><br> -->
 
     </form>
 
