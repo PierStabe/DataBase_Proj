@@ -1,45 +1,77 @@
-<!--<?php /*
-  session_start();
-  if (!isset($_SESSION['authorized'])) {
-  // Ridirezionamento alla pagina di login
+<?php
+session_start();
+if (!isset($_SESSION['authorized'])) {
+  // Reindirizzamento alla pagina di login
   header('Location: form_login.php');
   exit();
-  }
-  prova*/
-  
-    ?> -->
+}
+?>
 
 <!DOCTYPE html>
 <html>
 
 <head>
-    <title>Home</title>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Survey</title>
+
+  <style>
+    body {
+      padding-top: 10px;
+      box-sizing: border-box;
+      font-family: 'Noto Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    img {
+      float: right;
+      padding: 10px;
+    }
+  </style>
 </head>
 
-
-
-
 <body>
-    <div style="background-color:lightgrey">
-        <p>
-            <?php
-            // Corpo dello script
-            //echo ("<hr>Utente : " . $_SESSION['email'] . "</hr>");
-            
-            //unset($_SESSION['authorized']);
 
-            ?>
-        </p>
-    </div>
+  <header>
+    <h1>Benvenuto in Your Survey</h1>
+    <hr>
+    <h3>Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti</h3>
+    <img src="../img/questions.png" alt="Logo di Your Survey" width="300" height="300">
+  </header>
 
-    <div class="alert" id="div">
-        <strong>Hi there!</strong> You've read an important message.
-    </div>
+  <main>
+    <p>
+      <?php
+      // Corpo dello script
+      echo ("<h2>Benvenuto, " . $_SESSION['email'] . "!</h2>");
 
-    <div style="background-color:white">
-        <a href="form_sondaggio.php">Aggiungere sondaggio</a>
+      unset($_SESSION['authorized']);
 
-    </div>
+      ?>
+    </p>
+
+    <form>
+      <label>Dati UTENTE</label><br>
+      <label>Nome Azienda</label><br>
+      <label>Sede</label><br>
+      <label>Codice Fiscale</label><br><br>
+
+      <label>Dati AZIENDA</label><br>
+      <label>Data Inizio Abbonamento</label><br>
+      <label>Data Fine Abbonamento</label><br>
+      <label>Costo Abbonamento</label><br>
+      <label>Numero Sondaggi Creati</label><br><br>
+
+      <button>CREA SONDAGGIO</button><br>
+      <!-- Da eliminare e mettere nel bottone sopra -->
+      <a href="form_sondaggio.php">Aggiungere sondaggio</a><br>
+      <button>MOSTRA SONDAGGI</button><br> 
+
+    </form>
+
+  </main>
+
 </body>
 
 </html>
