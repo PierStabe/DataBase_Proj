@@ -14,50 +14,38 @@ if (!isset($_SESSION['authorized'])) {
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Importo la libreria CSS di Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+
   <title>Your Survey</title>
 
-  <style>
-    body {
-      padding-top: 10px;
-      box-sizing: border-box;
-      font-family: 'Noto Sans', sans-serif;
-      font-size: 13px;
-    }
-
-    img {
-      float: right;
-      padding: 10px;
-    }
-
-    .btnCreateSurvey {
-      display: inline-block;
-      padding: 3px 6px;
-      background-color: #444;
-      color: #FFF;
-      border: 1px solid #222;
-      border-radius: 3px;
-      text-decoration: none;
-      font-family: arial, verdana, sans-serif;
-      font-size: 12px;
-      cursor: pointer;
-    }
-  </style>
 </head>
 
-<body>
+<body class="container my-3">
 
   <header>
+
+    <nav class="navbar" style="background-color: #ffdead;">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+          Your Survey
+        </a>
+      </div>
+    </nav>
+
     <h1>Benvenuto in Your Survey</h1>
     <hr>
-    <h3>Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti</h3>
-    <img src="../img/questions.png" alt="Logo di Your Survey" width="300" height="300">
+    <p>Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti</p>
+
   </header>
 
   <main>
     <p>
       <?php
       // Corpo dello script
-      echo ("<h2>Benvenuto, " . $_SESSION['email'] . "!</h2>");
+      echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
 
       unset($_SESSION['authorized']);
 
@@ -75,6 +63,9 @@ if (!isset($_SESSION['authorized'])) {
       <label>Data Fine Abbonamento</label><br>
       <label>Costo Abbonamento</label><br>
       <label>Numero Sondaggi Creati</label><br><br>
+
+      <button type="button" class="btn btn-success">Crea Sondaggio</button>
+      <button type="button" class="btn btn-success">Mostra Inviti</button>
 
       <a class="btnCreateSurvey" href="form_sondaggio.php">Crea Sondaggio</a><br>
 
