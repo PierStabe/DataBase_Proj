@@ -24,7 +24,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       // Se esiste solamente 1 utente con le credenziali inserite, possiamo fare l'accesso
       if ($row['counter'] == 1) {
          session_start();
-         $_SESSION['authorized'] = 1;
+         $_SESSION['logged'] = true;
 
 
 

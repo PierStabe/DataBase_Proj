@@ -7,6 +7,9 @@ $luogoNascita = $_POST['luogoNascita'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
+// TODO : Se vogliamo fare l'hashing della password guarda video youtube a questo link:
+// https://www.youtube.com/watch?v=p1EjXFzTTtA&t=1480s
+// ATTENZIONE: l'hashing della password comporta modificare il campo password VARCHAR(40) con il valore VARCHAR(255) (spiegato nel video)
 //$hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
 if (isset($_POST['email']) && isset($_POST['password'])) {
@@ -36,9 +39,8 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $pdo->exec($sql1);
             $pdo->exec($sql2);
 
-            session_start();
-            $_SESSION['authorized'] = 1;
-            $_SESSION['name'] = $email;
+            //session_start();
+            
             header("Location: form_login.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
 
          } catch (PDOException $e) {
@@ -52,3 +54,4 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     exit();
 }
 $pdo = null;
+?>
