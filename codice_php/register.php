@@ -29,7 +29,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
             // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
             $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-            $sql2 = "INSERT INTO LOGIN(Email,Password) VALUES('$email','$password')";
+            $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','user')";
             
             // TODO SONO PROVE, DA ELIMINARE!!
             //$sql3 = "INSERT INTO AMMINISTRATORE(emailAmministratore) VALUES('$email');
@@ -38,8 +38,6 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
             $pdo->exec($sql1);
             $pdo->exec($sql2);
-
-            //session_start();
             
             header("Location: form_login.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
 
