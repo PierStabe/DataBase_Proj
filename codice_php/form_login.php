@@ -20,12 +20,9 @@
       max-width: 700px;
       padding: 15px 15px;
       margin: auto;
+      text-align: center;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
     }
-
-    /* img {
-      float: right;
-      padding: 10px;
-    }   */
 
     .contenitoreSignIn {
       max-width: 700px;

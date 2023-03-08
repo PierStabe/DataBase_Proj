@@ -20,13 +20,28 @@ if (!isset($_SESSION['authorized'])) {
 
   <title>Your Survey</title>
 
+  <style>
+    .btnCreateSurvey {
+      display: inline-block;
+      padding: 10px 8px;
+      background-color: #9900CC;
+      color: #FFF;
+      border: 1px solid #222;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: 'Noto Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+
 </head>
 
 <body class="container my-3">
 
   <header>
 
-    <nav class="navbar" style="background-color: #ffdead;">
+    <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">
           <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
@@ -35,7 +50,7 @@ if (!isset($_SESSION['authorized'])) {
       </div>
     </nav>
 
-    <h1>Benvenuto in Your Survey</h1>
+    <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
     <p>Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti</p>
 
@@ -53,24 +68,73 @@ if (!isset($_SESSION['authorized'])) {
     </p>
 
     <form>
-      <label>Dati UTENTE</label><br>
-      <label>Nome Azienda</label><br>
-      <label>Sede</label><br>
-      <label>Codice Fiscale</label><br><br>
 
-      <label>Dati AZIENDA</label><br>
-      <label>Data Inizio Abbonamento</label><br>
-      <label>Data Fine Abbonamento</label><br>
-      <label>Costo Abbonamento</label><br>
-      <label>Numero Sondaggi Creati</label><br><br>
+      <!-- Riassunto dati Utente -->
+      <div>
+        <label>Dati UTENTE</label><br>
+        <label>Nome Azienda</label><br>
+        <label>Sede</label><br>
+        <label>Codice Fiscale</label><br><br>
 
-      <button type="button" class="btn btn-success">Crea Sondaggio</button>
-      <button type="button" class="btn btn-success">Mostra Inviti</button>
+        <label>Dati AZIENDA</label><br>
+        <label>Data Inizio Abbonamento</label><br>
+        <label>Data Fine Abbonamento</label><br>
+        <label>Costo Abbonamento</label><br>
+        <label>Numero Sondaggi Creati</label><br><br>
 
-      <a class="btnCreateSurvey" href="form_sondaggio.php">Crea Sondaggio</a><br>
+      </div>
 
-      <!-- Questo bottone deve mandare a una pagina con una lista di sondaggi per cui l'utente ha ricevuto l'invito
-      <a class="btnShowSurvey" href="form_sondaggio.php">Crea Sondaggio</a><br> -->
+      <!-- Bottoni -->
+      <div class="container text-center">
+        <a class="btnCreateSurvey" href="form_sondaggio.php">Crea Sondaggio</a>
+        <a class="btnCreateSurvey" href="form_sondaggio.php">Mostra Sondaggi</a><br>
+      </div>
+
+
+
+      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+
+      <div class="container text-center my-5 mx-5">
+        <!-- Prima riga della griglia -->
+        <div class="row">
+          <div class="col">
+            <div class="card" style="width: 20rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 1</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card" style="width: 18rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 2</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card" style="width: 18rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 3</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
 
     </form>
 
