@@ -32,7 +32,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          session_start();
          $_SESSION['authorized'] = 1;
          $_SESSION['email'] = $email;
-         header("Location: form_homePage.php"); //header mi manda ad una pagina
+         header("Location: form_homePagePremium.php"); //header mi manda ad una pagina
 
       } else {  //il counter è 0 o >1 --> errore
          header("Location:form_login.php?error=Username o password sbagliati");

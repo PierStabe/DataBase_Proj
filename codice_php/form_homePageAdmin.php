@@ -7,6 +7,11 @@ if (!isset($_SESSION['authorized'])) {
 }
 ?>
 
+<!-- HOMEPAGE DELL'UTENTE AMMINISTRATORE
+     - Dati utente normale
+     - Può assegnare premi
+-->
+
 <!DOCTYPE html>
 <html>
 
@@ -52,7 +57,8 @@ if (!isset($_SESSION['authorized'])) {
 
     <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
-    <p>Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti</p>
+    <p class="container text-center" style="max-width: 800px">Questa è la tua home page, assegna nuovi fantastici premi agli utenti meritevoli e seleziona il 
+      sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti cliccando sul bottone "Mostra Sondaggi"</p>
 
   </header>
 
@@ -71,22 +77,16 @@ if (!isset($_SESSION['authorized'])) {
 
       <!-- Riassunto dati Utente -->
       <div>
-        <label>Dati UTENTE</label><br>
-        <label>Nome Azienda</label><br>
-        <label>Sede</label><br>
-        <label>Codice Fiscale</label><br><br>
-
-        <label>Dati AZIENDA</label><br>
-        <label>Data Inizio Abbonamento</label><br>
-        <label>Data Fine Abbonamento</label><br>
-        <label>Costo Abbonamento</label><br>
-        <label>Numero Sondaggi Creati</label><br><br>
-
+        <b><h4>I tuoi dati</h4></b>
+        <label>Nome: </label><br>
+        <label>Cognome: </label><br>
+        <label>Email: </label><br>
+        <label>Punti Bonus: </label><br><br>
       </div>
 
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btnCreateSurvey" href="form_sondaggio.php">Crea Sondaggio</a>
+        <a class="btnCreateSurvey" href="form_sondaggio.php">Assegna Premio</a>
         <a class="btnCreateSurvey" href="form_sondaggio.php">Mostra Sondaggi</a><br>
       </div>
 
