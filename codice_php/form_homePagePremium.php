@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 if (!isset($_SESSION['authorized'])) {
   // Reindirizzamento alla pagina di login
@@ -65,11 +66,8 @@ if (!isset($_SESSION['authorized'])) {
   <main>
     <p>
       <?php
-      // Corpo dello script
-      echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
-
+      echo ("<p>Benvenuto, " . $_SESSION['emailPremium'] . "!</p>");
       unset($_SESSION['authorized']);
-
       ?>
     </p>
 
@@ -77,17 +75,22 @@ if (!isset($_SESSION['authorized'])) {
 
       <!-- Riassunto dati Utente -->
       <div>
-        <b><h4>I tuoi dati</h4></b>
-        <label>Nome: </label><br>
-        <label>Cognome: </label><br>
-        <label>Email: </label><br>
-        <label>Punti Bonus: </label><br>
-        <br>
-        <label>Data Inizio Abbonamento: </label><br>
-        <label>Data Fine Abbonamento: </label><br>
-        <br>
-        <label>Sondaggi Creati: </label><br><br>
+        <b>
+          <h4>I tuoi dati</h4>
+        </b>
+        <p>
+          <?php
+          echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
+          echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
+          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
+          echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><br>");
+          echo ("<b><label>Inizio Abbonamento: " . $_SESSION['dataInizioAbbonamento'] . "</label></b><br>");
+          echo ("<b><label>Fine Abbonamento: " . $_SESSION['dataFineAbbonamento'] . "</label></b><br><br>");
+          echo ("<b><label>Sondaggi Creati: " . $_SESSION['numSondaggi'] . "</label></b><br><hr>");
+          ?>
+        </p>
       </div>
+
 
       <!-- Bottoni -->
       <div class="container text-center">

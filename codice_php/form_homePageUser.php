@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 if (!isset($_SESSION['authorized'])) {
   //Se l'utente non è loggato avviene il reindirizzato alla pagina di login
@@ -61,6 +62,7 @@ if (!isset($_SESSION['authorized'])) {
 
   </header>
 
+  
   <main>
     <p>
       <?php
@@ -73,7 +75,9 @@ if (!isset($_SESSION['authorized'])) {
 
       <!-- Riassunto dati Utente -->
       <div>
-        <b><h4>I tuoi dati</h4></b>
+        <b>
+          <h4>I tuoi dati</h4>
+        </b>
         <p>
           <?php
           echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
@@ -83,6 +87,7 @@ if (!isset($_SESSION['authorized'])) {
           ?>
         </p>
       </div>
+
 
       <!-- Bottoni -->
       <div class="container text-center">
