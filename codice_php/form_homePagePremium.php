@@ -81,9 +81,11 @@ if (!isset($_SESSION['authorized'])) {
         <label>Nome: </label><br>
         <label>Cognome: </label><br>
         <label>Email: </label><br>
-        <label>Punti Bonus: </label><br><br>
+        <label>Punti Bonus: </label><br>
+        <br>
         <label>Data Inizio Abbonamento: </label><br>
-        <label>Data Fine Abbonamento: </label><br><br>
+        <label>Data Fine Abbonamento: </label><br>
+        <br>
         <label>Sondaggi Creati: </label><br><br>
       </div>
 

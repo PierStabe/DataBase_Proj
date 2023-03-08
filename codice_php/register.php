@@ -36,7 +36,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             session_start();
             $_SESSION['authorized'] = 1;
             $_SESSION['name'] = $email;
-            header("Location: form_homePage.php"); //header mi manda ad una pagina
+            header("Location: form_login.php"); //header mi manda ad una pagina
 
          } catch (PDOException $e) {
             echo $sql . "<br>" . $e->getMessage();
