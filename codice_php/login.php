@@ -95,7 +95,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       // Caso 3: Utente Basico
       else if ($accessType[0] == "user") {
          try {
-            $sql3 = "SELECT * FROM Utente, Login  WHERE Utente.email = '$email'";
+            $sql3 = "SELECT * FROM Utente, Login  WHERE Utente.email = '$email' AND Utente.email = Login.email";
             $userData3 = $pdo->prepare($sql3);
             $userData3->execute();
 

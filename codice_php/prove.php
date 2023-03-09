@@ -1,54 +1,54 @@
-<?/*php
-session_start();
-//echo $_SESSION['righe'];
-echo $_SESSION['punteggio'];*/
+<?php
+require_once('pdo.php');
+$email = 'user2@yahoo.it';
+try {
+    $sql = "SELECT * FROM Utente, Login WHERE Utente.email = 'user2@yahoo.it' AND Utente.email = Login.email";
+    $res = $pdo->prepare($sql);
+    $res->execute();
+
+    
+} catch (PDOException $e) {
+    echo ("[ERRORE] Dati utente non estrapolati. Errore: " . $e->getMessage());
+    exit();
+}
 ?>
 
 
 
 <html>
 
-    <head>
 
-        <script>
-            function text(x){
-                if(x == 0) document.getElementById('mycode').style.display="block";
-                else document.getElementById("mycode").style.display="none";
-                return;
-            }
-        </script>
-    </head>
+<body>
 
 
-    <body>
-        
-    <div>
+    <table class="table">
+        <tr>
+            <th>nome</th>
+            <th>cognome</th>
+            <th>email</th>
+            <th>totaleBonus</th>
+        </tr>
 
-        <label class="label" name="fir">FIR</label>
-        <div>
-            <label class="radio-container" >YES
-                <input type="radio" name="fir" value="YES" onclick="text(0)">
-                <span class="checkmark"></span>
-            </label>
+        <tr>
+            <?php
+            while ($row = $res->fetch()) {
+                $nome = $row['nome'];
+                $cognome = $row['cognome'];
+                $email = $row['email'];
+                $totaleBonus = $row['totaleBonus'];
 
-            <label class="radio-container" >NO
-                <input type="radio" name="fir" value="NO" onclick="text(1)">
-                <span class="checkmark"></span>
-            </label>
-        </div>
-
-
-    </div>
-
-    <div id="mycode">
-
-        <label class="label">fir number</label>
-        <input type="text" name="fno" id="fno" placeholder="enter">
-        <span></span>
-    </div>
+                echo '  <td> ' . $nome . ' </td>
+                        <td> ' . $cognome . ' </td>
+                        <td> ' . $email . ' </td>
+                        <td> ' . $totaleBonus . ' </td>
+                                        
+        </tr>';
+            } ?>
 
 
+    </table>
 
-    </body>
+
+</body>
 
 </html>

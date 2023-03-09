@@ -3,6 +3,7 @@
 session_start(); // Iniziamo la sessione
 
 $_SESSION = array(); // Svuotiamo i dati salvati mettendo dentro la variabile $_SESSION un array vuoto
+echo($_SESSSION['logged']);
 
 session_destroy(); // Eliminiamo la sessione corrente
 
