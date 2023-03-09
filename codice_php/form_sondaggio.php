@@ -16,22 +16,22 @@ try {
         $rowEdit = $resEdit->fetch();
 
 
-        $sqlRisposta1 = "SELECT testo FROM Opzione WHERE numero = 1 AND idDomandaChiusa = ".$_GET['editId'];
+        $sqlRisposta1 = "SELECT testo FROM Opzione WHERE numero = 1 AND idDomandaChiusa = " . $_GET['editId'];
         $resR1 = $pdo->prepare($sqlRisposta1);
         $resR1->execute();
         $rowRisposta1 = $resR1->fetch();
 
-        $sqlRisposta2 = "SELECT testo FROM Opzione WHERE numero = 2 AND idDomandaChiusa = ".$_GET['editId'];
+        $sqlRisposta2 = "SELECT testo FROM Opzione WHERE numero = 2 AND idDomandaChiusa = " . $_GET['editId'];
         $resR2 = $pdo->prepare($sqlRisposta2);
         $resR2->execute();
         $rowRisposta2 = $resR2->fetch();
 
-        $sqlRisposta3 = "SELECT testo FROM Opzione WHERE numero = 3 AND idDomandaChiusa = ".$_GET['editId'];
+        $sqlRisposta3 = "SELECT testo FROM Opzione WHERE numero = 3 AND idDomandaChiusa = " . $_GET['editId'];
         $resR3 = $pdo->prepare($sqlRisposta3);
         $resR3->execute();
         $rowRisposta3 = $resR3->fetch();
 
-        $sqlRisposta4 = "SELECT testo FROM Opzione WHERE numero = 4 AND idDomandaChiusa = ".$_GET['editId'];
+        $sqlRisposta4 = "SELECT testo FROM Opzione WHERE numero = 4 AND idDomandaChiusa = " . $_GET['editId'];
         $resR4 = $pdo->prepare($sqlRisposta4);
         $resR4->execute();
         $rowRisposta4 = $resR4->fetch();
@@ -85,39 +85,62 @@ try {
         <?php } ?>
 
 
-        <input type="radio" disabled>
+
+
+        <div>
+            <form action="form_sondaggio.php" method="post">
+                <p>Scegliere il tipo di risposta :</p>
+                <input type="radio" id="risposta_aperta" name="tipo_risposta" value="aperta">
+                <label for="risposta_aperta">Risposta aperta</label>
+                <input type="radio" id="risposa_chiusa" name="tipo_risposta" value="chiusa">
+                <label for="risposta_chiusa">Risposta chiusa</label><br><br><br>
+            </form>
+        </div>
+
+
+
+
+        <?php if(isset($_POST['tipo_risposta'])) { 
+                $tipo = $_POST['tipo_risposta'];
+                if($tipo = 'aperta'){
+            ?>
+
+        <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta1" id="risposta1" value='<?php echo $rowRisposta1['testo'] ?> ' ><br><br>
+            <input type="text" name="risposta1" id="risposta1" value='<?php echo $rowRisposta1['testo'] ?> '><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta1" id="risposta1" placeholder="Inserire risposta" required ><br><br>
+            <input type="text" name="risposta1" id="risposta1" placeholder="Inserire risposta" required><br><br>
         <?php } ?>
 
 
-        <input type="radio" disabled>
+        <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta2" id="risposta2" value='<?php echo $rowRisposta2['testo'] ?> ' ><br><br>
+            <input type="text" name="risposta2" id="risposta2" value='<?php echo $rowRisposta2['testo'] ?> '><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta2" id="risposta2" placeholder="Inserire risposta" required ><br><br>
+            <input type="text" name="risposta2" id="risposta2" placeholder="Inserire risposta" required><br><br>
         <?php } ?>
 
 
-        <input type="radio" disabled>
+        <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta3" id="risposta3" value='<?php echo $rowRisposta3['testo'] ?> ' ><br><br>
+            <input type="text" name="risposta3" id="risposta3" value='<?php echo $rowRisposta3['testo'] ?> '><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta3" id="risposta3" placeholder="Inserire risposta" required ><br><br>
+            <input type="text" name="risposta3" id="risposta3" placeholder="Inserire risposta" required><br><br>
         <?php } ?>
 
 
-        <input type="radio" disabled>
+        <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta4" id="risposta4" value='<?php echo $rowRisposta4['testo'] ?> ' ><br><br>
+            <input type="text" name="risposta4" id="risposta4" value='<?php echo $rowRisposta4['testo'] ?> '><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta4" id="risposta4" placeholder="Inserire risposta" required ><br><br>
+            <input type="text" name="risposta4" id="risposta4" placeholder="Inserire risposta" required><br><br>
         <?php } ?>
+
+            <?php } else { echo 'ok'; } } ?> 
+
+            
 
         <input type="submit" value="Aggiungi domanda">
-
     </form>
 
 
