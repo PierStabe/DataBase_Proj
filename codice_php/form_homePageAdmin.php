@@ -66,7 +66,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
     <p>
       <?php
       echo ("<p>Benvenuto Amministratore, " . $_SESSION['emailAmministratore'] . "!</p>");
-      unset($_SESSION['logged']);
+      //unset($_SESSION['logged']);
       ?>
     </p>
 
@@ -81,7 +81,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
           <?php
           echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
           echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
-          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
+          echo ("<b><label>Email: " . $_SESSION['emailAmministratore'] . "</label></b><br>");
           echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><hr>");
           ?>
         </p>

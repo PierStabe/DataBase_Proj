@@ -29,12 +29,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
             // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
             $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-            $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','user')";
-            
-            // TODO SONO PROVE, DA ELIMINARE!!
-            //$sql3 = "INSERT INTO AMMINISTRATORE(emailAmministratore) VALUES('$email');
-            //$sql3 = "INSERT INTO PREMIUM(emailPremium,dataInizioAbbonamento,dataFineAbbonamento,costo,numSondaggi) VALUES('$email','2000-01-01','2050-01-01','1500','0')";
-            //$pdo->exec($sql3); 
+            $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','premium')";
 
             $pdo->exec($sql1);
             $pdo->exec($sql2);

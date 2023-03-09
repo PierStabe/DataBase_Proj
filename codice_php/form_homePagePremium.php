@@ -81,7 +81,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
           <?php
           echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
           echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
-          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
+          echo ("<b><label>Email: " . $_SESSION['emailPremium'] . "</label></b><br>");
           echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><br>");
           echo ("<b><label>Inizio Abbonamento: " . $_SESSION['dataInizioAbbonamento'] . "</label></b><br>");
           echo ("<b><label>Fine Abbonamento: " . $_SESSION['dataFineAbbonamento'] . "</label></b><br><br>");
