@@ -29,7 +29,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
             // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
             $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-            $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','premium')";
+            $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','user')";
 
             $pdo->exec($sql1);
             $pdo->exec($sql2);
