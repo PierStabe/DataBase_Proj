@@ -117,7 +117,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       // // Caso 4: Azienda TODO
       // else { // $accessType == "azienda"
       //    try {
-      //       $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = Login.email";
+      //       $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = '$email' AND Azienda.email = Login.email";
       //       $aziendaData4 = $pdo->prepare($sql4);
       //       $aziendaData4->execute();
 
