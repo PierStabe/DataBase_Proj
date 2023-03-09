@@ -47,7 +47,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       // Caso 1: Utente Admin
       if ($accessType[0] == "admin") {
          try {
-            $sql1 = "SELECT * FROM Amministratore, Login, Utente  WHERE emailAmministratore = '$email' AND emailAmministratore = Utente.email ";
+            $sql1 = "SELECT * FROM Amministratore, Login, Utente  WHERE emailAmministratore = '$email' AND emailAmministratore = Utente.email AND Utente.email = Login.email";
             $userData1 = $pdo->prepare($sql1);
             $userData1->execute();
 
@@ -69,7 +69,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
       // Caso 2: Utente Premium
       else if ($accessType[0] == "premium") {
          try {
-            $sql2 = "SELECT * FROM Premium, Login, Utente  WHERE emailPremium = '$email' AND emailPremium = Utente.email";
+            $sql2 = "SELECT * FROM Premium, Login, Utente  WHERE emailPremium = '$email' AND emailPremium = Utente.email AND Utente.email = Login.email";
             $userData2 = $pdo->prepare($sql2);
             $userData2->execute();
 
