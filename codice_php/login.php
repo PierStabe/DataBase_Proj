@@ -1,62 +1,149 @@
 <?php
 
-//settiamo le variabili username e password con i valori dati in input dall'utente
+// Inizializziamo le variabili username e password con i valori dati in input dall'utente nella schermata di login (form_login)
 $email = $_POST["email"];
 $password = $_POST["password"];
 
-//esistono i campi?
+
+// Verifichiamo l'esistenza dei valori dei campi email e password
 if (isset($_POST['email']) && isset($_POST['password'])) {
 
-   //campi riempiti
-      // Connessione al DB
-      require_once('pdo.php');
+   require_once('pdo.php'); // Connessione al DB
 
-      //Verifichiamo l'esistenza dell'utente registrato contando se esiste un nuomero di occorrenze di "email" e "pw" =1 nella tabella LOGIN
+   // Verifichiamo esistenza dell'utente registrato contando se esiste un numero di occorrenze di "email" e "pw" = 1 nella tabella LOGIN
+   try {
+      $sql = "SELECT COUNT(*) AS counter FROM Login  WHERE Email = '$email' AND Password = '$password'";
+      $res = $pdo->prepare($sql);
+      $res->execute();
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Corrispondenza dati inseriti non trovata. Errore: " . $e->getMessage());
+      exit();
+   }
+
+   $row = $res->fetch(); // Restituisce il numero di righe e lo salvo nella variabile row
+
+   // Se esiste solamente 1 utente con le credenziali inserite, possiamo fare l'accesso
+   if ($row['counter'] == 1) {
+      session_start();
+      $_SESSION['logged'] = true;
+
+
+      // Ho trovato la corrispondenza nella tabella di LOGIN. L'utente è quindi registrato e può avere accesso al sistema.
+      // Ora verifico il tipo di Utente (Normale, Admin, Premium) o Azienda per prelevare i relativi dati 
+      // (diversi in base al tipo di utente) e caricare la sua homePage
+
       try {
-         $sql = "SELECT COUNT(*) AS counter FROM Login  WHERE Email = '$email' AND Password = '$password' ";
-         $res = $pdo->prepare($sql);
-         $res->execute();
+         $sqlLogInType = "SELECT tipoAccesso FROM Login  WHERE Email = '$email' AND Password = '$password'";
+         $result = $pdo->prepare($sqlLogInType);
+         $result->execute();
       } catch (PDOException $e) {
-         echo ("[ERRORE] Query SQL (Insert) non riuscita. Errore: " . $e->getMessage());
+         echo ("[ERRORE] Tipo accesso non determinato. Errore: " . $e->getMessage());
          exit();
       }
 
-      $row = $res->fetch(); //Restituisce il numero di righe e lo salvo nella variabile row
+      $accessType = $result->fetch();
 
-      //Se esiste solamente 1 utente con le credenziali inserite, possiamo fare l'accesso
-      if ($row['counter'] == 1) {
-         session_start();
-         $_SESSION['authorized'] = 1;
 
-         //Ho trovato la corrispondenza, ora prelevo i dati e li passo alla schermata di home page
+      // Caso 1: Utente Admin
+      if ($accessType == "admin") {
          try {
-            $sql = "SELECT * FROM Utente, Login  WHERE Utente.email = Login.email";
-            $data = $pdo->prepare($sql);
-            $data->execute();
+            $sql1 = "SELECT * FROM Amministratore, Login, Utente  WHERE emailAmministratore = Login.email AND emailAmministratore = Utente.email";
+            $userData1 = $pdo->prepare($sql1);
+            $userData1->execute();
+
+            $userDataAdmin = $userData1->fetch();
+
+            $_SESSION['nome'] = $userDataAdmin['nome'];
+            $_SESSION['cognome'] = $userDataAdmin['cognome'];
+            $_SESSION['emailAmministratore'] = $userDataAdmin['emailAmministratore'];
+            $_SESSION['totaleBonus'] = $userDataAdmin['totaleBonus'];
+            header("Location: form_homePageAdmin.php"); // L'utente viene indirizzato alla propria area homePage di utente Amministratore
+
          } catch (PDOException $e) {
-            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+            echo ("[ERRORE] Dati admin non estrapolati. Errore: " . $e->getMessage());
             exit();
          }
-
-         $userData = $data->fetch();
-
-         $_SESSION['nome'] = $userData['nome'];
-         $_SESSION['cognome'] = $userData['cognome'];
-         $_SESSION['email'] = $userData['email'];
-         $_SESSION['totaleBonus'] = $userData['totaleBonus'];
-         header("Location: form_homePageUser.php"); //header mi manda ad una pagina
-
-      } else {  //il counter è 0 o >1 --> errore
-         header("Location:form_login.php?error=Username o password sbagliati");
-         exit();
       }
-   
-   
+
+
+      // Caso 2: Utente Premium
+      else if ($accessType == "premium") {
+         try {
+            $sql2 = "SELECT * FROM Premium, Login, Utente  WHERE emailPremium = Login.email AND emailPremium = Utente.email";
+            $userData2 = $pdo->prepare($sql2);
+            $userData2->execute();
+
+            $userDataPremium = $userData2->fetch();
+
+            $_SESSION['nome'] = $userDataPremium['nome'];
+            $_SESSION['cognome'] = $userDataPremium['cognome'];
+            $_SESSION['emailPremium'] = $userDataPremium['emailPremium'];
+            $_SESSION['totaleBonus'] = $userDataPremium['totaleBonus'];
+            $_SESSION['dataInizioAbbonamento'] = $userDataPremium['dataInizioAbbonamento'];
+            $_SESSION['dataFineAbbonamento'] = $userDataPremium['dataFineAbbonamento'];
+            $_SESSION['numSondaggi'] = $userDataPremium['numSondaggi'];
+
+            header("Location: form_homePagePremium.php"); // L'utente viene indirizzato alla propria area homePage di utente Premium
+
+         } catch (PDOException $e) {
+            echo ("[ERRORE] Dati premium non estrapolati. Errore: " . $e->getMessage());
+            exit();
+         }
+      }
+
+
+      // Caso 3: Utente Basico
+      else if ($accessType == "user") {
+         try {
+            $sql3 = "SELECT * FROM Utente, Login  WHERE Utente.email = Login.email";
+            $userData3 = $pdo->prepare($sql3);
+            $userData3->execute();
+
+            $userDataBasic = $userData3->fetch();
+
+            $_SESSION['nome'] = $userDataBasic['nome'];
+            $_SESSION['cognome'] = $userDataBasic['cognome'];
+            $_SESSION['email'] = $userDataBasic['email'];
+            $_SESSION['totaleBonus'] = $userDataBasic['totaleBonus'];
+            header("Location: form_homePageUser.php"); // L'utente viene indirizzato alla propria area homePage di utente Basico
+
+         } catch (PDOException $e) {
+            echo ("[ERRORE] Dati utente non estrapolati. Errore: " . $e->getMessage());
+            exit();
+         }
+      }
+
+
+      // // Caso 4: Azienda
+      // else { // $accessType == "azienda"
+      //    try {
+      //       $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = Login.email";
+      //       $aziendaData4 = $pdo->prepare($sql4);
+      //       $aziendaData4->execute();
+
+      //       $aziendaData = $aziendaData4->fetch();
+
+      //       $_SESSION['codFiscale'] = $aziendaData['codFiscale'];
+      //       $_SESSION['nome'] = $aziendaData['nome'];
+      //       $_SESSION['sede'] = $aziendaData['sede'];
+      //       $_SESSION['email'] = $aziendaData['email'];
+      //       header("Location: form_homePageAzienda.php"); // L'Azienda viene indirizzata alla propria area homePage 
+
+      //    } catch (PDOException $e) {
+      //       echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+      //       exit();
+      //    }
+      // }
+
+
+   } else {  // Il counter è 0 o > 1 --> errore
+      header("Location:form_login.php?error=Username o password sbagliati");
+      exit();
+   }
 } else {
    header("Location: form_login.php");
    exit();
 }
-
 
 $pdo = null;
 

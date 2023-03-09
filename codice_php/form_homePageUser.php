@@ -1,7 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['authorized'])) {
-  //Se l'utente non è loggato avviene il reindirizzato alla pagina di login
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
+  //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login.php');
   exit();
 }
@@ -25,7 +25,7 @@ if (!isset($_SESSION['authorized'])) {
   <title>Your Survey</title>
 
   <style>
-    .btnCreateSurvey {
+    .btn {
       display: inline-block;
       padding: 10px 8px;
       background-color: #9900CC;
@@ -61,11 +61,12 @@ if (!isset($_SESSION['authorized'])) {
 
   </header>
 
+  
   <main>
     <p>
       <?php
       echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
-      unset($_SESSION['authorized']);
+      //unset($_SESSION['logged']);
       ?>
     </p>
 
@@ -73,7 +74,9 @@ if (!isset($_SESSION['authorized'])) {
 
       <!-- Riassunto dati Utente -->
       <div>
-        <b><h4>I tuoi dati</h4></b>
+        <b>
+          <h4>I tuoi dati</h4>
+        </b>
         <p>
           <?php
           echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
@@ -84,9 +87,11 @@ if (!isset($_SESSION['authorized'])) {
         </p>
       </div>
 
+
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btnCreateSurvey" href="form_sondaggio.php">Mostra Sondaggi</a><br>
+        <a class="btn" href="form_sondaggio.php">Mostra Sondaggi</a><br>
+        <a class="btn my-2" href="logout.php">Logout</a><br>
       </div>
 
 

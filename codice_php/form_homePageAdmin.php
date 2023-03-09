@@ -1,7 +1,7 @@
 <?php
 session_start();
-if (!isset($_SESSION['authorized'])) {
-  // Reindirizzamento alla pagina di login
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
+  //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login.php');
   exit();
 }
@@ -26,7 +26,7 @@ if (!isset($_SESSION['authorized'])) {
   <title>Your Survey</title>
 
   <style>
-    .btnCreateSurvey {
+    .btn {
       display: inline-block;
       padding: 10px 8px;
       background-color: #9900CC;
@@ -57,7 +57,7 @@ if (!isset($_SESSION['authorized'])) {
 
     <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
-    <p class="container text-center" style="max-width: 800px">Questa è la tua home page, assegna nuovi fantastici premi agli utenti meritevoli e seleziona il 
+    <p class="container text-center" style="max-width: 800px">Questa è la tua home page, assegna nuovi fantastici premi agli utenti meritevoli e seleziona il
       sondaggio a cui vuoi rispondere scegliendolo tra la lista degli inviti cliccando sul bottone "Mostra Sondaggi"</p>
 
   </header>
@@ -65,11 +65,8 @@ if (!isset($_SESSION['authorized'])) {
   <main>
     <p>
       <?php
-      // Corpo dello script
-      echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
-
-      unset($_SESSION['authorized']);
-
+      echo ("<p>Benvenuto Amministratore, " . $_SESSION['emailAmministratore'] . "!</p>");
+      unset($_SESSION['logged']);
       ?>
     </p>
 
@@ -77,17 +74,25 @@ if (!isset($_SESSION['authorized'])) {
 
       <!-- Riassunto dati Utente -->
       <div>
-        <b><h4>I tuoi dati</h4></b>
-        <label>Nome: </label><br>
-        <label>Cognome: </label><br>
-        <label>Email: </label><br>
-        <label>Punti Bonus: </label><br><br>
+        <b>
+          <h4>I tuoi dati</h4>
+        </b>
+        <p>
+          <?php
+          echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
+          echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
+          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
+          echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><hr>");
+          ?>
+        </p>
       </div>
+
 
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btnCreateSurvey" href="form_sondaggio.php">Assegna Premio</a>
-        <a class="btnCreateSurvey" href="form_sondaggio.php">Mostra Sondaggi</a><br>
+        <a class="btn" href="form_sondaggio.php">Assegna Premio</a>
+        <a class="btn" href="form_sondaggio.php">Mostra Sondaggi</a><br>
+        <a class="btn my-2" href="logout.php">Logout</a><br>
       </div>
 
 
