@@ -24,11 +24,6 @@
             font-family: Verdana, Geneva, Tahoma, sans-serif;
         }
 
-        /* img {
-            float: right;
-            padding: 10px;
-        } */
-
         .contenitoreSignUp {
             max-width: 700px;
             padding: 15px 15px;
@@ -62,23 +57,6 @@
                     <?php echo $_GET['error']; ?>
                 </p>
             <?php } ?>
-
-
-            <!--
-            <?php if (isset($_GET['name'])) { ?>
-                <p class="error"></p>
-                <input type="text" 
-                        name="nome" 
-                        id="nome" 
-                        placeholder="inserisci nome" 
-                        value="<?php echo $_GET['name']; ?>"> <br>
-            <?php } else { ?>
-                <input type="text" 
-                       name="nome" 
-                       placeholder="inserisci nome"> <br>
-                <?php } ?>
-            
-            -->
 
             <fieldset>
                 <legend>Registrazione Utente</legend>
