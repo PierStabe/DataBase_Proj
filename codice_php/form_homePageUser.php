@@ -66,7 +66,6 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
     <p>
       <?php
       echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
-      //unset($_SESSION['logged']);
       ?>
     </p>
 
