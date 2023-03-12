@@ -7,6 +7,8 @@ $luogoNascita = $_POST['luogoNascita'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
 // TODO : Se vogliamo fare l'hashing della password guarda video youtube a questo link:
 // https://www.youtube.com/watch?v=p1EjXFzTTtA&t=1480s
 // ATTENZIONE: l'hashing della password comporta modificare il campo password VARCHAR(40) con il valore VARCHAR(255) (spiegato nel video)
@@ -48,7 +50,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             else {
                 // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
                 $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-                $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$password','user')";
+                $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$hashed_password','user')";
 
                 $pdo->exec($sql1);
                 $pdo->exec($sql2);
