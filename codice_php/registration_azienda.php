@@ -14,6 +14,8 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         header("Location:form_registration_azienda.php?error=Codice Fiscale richiesto");
     } else if (empty($password)) {
         header("Location:form_registration_azienda.php?error=Password richiesta");
+    } else if (!(($codFiscale > 99999999) && ($codFiscale < 1000000000))) {
+        header("Location:form_registration_azienda.php?error=Codice Fiscale errato (composto da 9 cifre)");
     } else if ($password != $confPassword) {
         header("Location:form_registration_azienda.php?error=Le password inserite non coincidono");
     } else {

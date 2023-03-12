@@ -115,11 +115,11 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          }
 
       } else { // Decriptaggio pw fallito: La password inserita dall'utente NON è corretta
-         header("Location:form_login_user.php?error=La password inserita non è corretta");
+         header("Location:form_login_user.php?error=Email o password errati");
          exit();
       }
    } else {  // Il counter è 0 = la mail inserita non è registrata nel DB
-      header("Location:form_login_user.php?error=L'email inserita non è corretta");
+      header("Location:form_login_user.php?error=Email o password errati");
       exit();
    }
 } else {

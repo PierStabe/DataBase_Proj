@@ -61,12 +61,12 @@ if (isset($_POST['codFiscale']) && isset($_POST['password'])) {
          }
 
       } else { // Decriptaggio pw fallito: La password inserita dall'utente NON è corretta
-         header("Location:form_login_azienda.php?error=La password inserita non è corretta");
+         header("Location:form_login_azienda.php?error=Codice fiscale o password errati");
          exit();
       }
 
    } else {  // Il counter è 0 = la mail inserita non è registrata nel DB
-      header("Location:form_login_azienda.php?error=Il codice fiscale inserito non è corretto");
+      header("Location:form_login_azienda.php?error=Codice fiscale o password errati");
       exit();
    }
 

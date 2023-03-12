@@ -88,8 +88,54 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
 
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a><br>
+        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a>
+        <a class="btn" href="form_sondaggio.php">Mostra Sondaggi</a><br>
         <a class="btn my-2" href="logout.php">Logout</a><br>
+      </div>
+
+      
+
+      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+
+      <div class="container text-center my-5 mx-5">
+        <!-- Prima riga della griglia -->
+        <div class="row">
+          <div class="col">
+            <div class="card" style="width: 20rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 1</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card" style="width: 18rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 2</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card" style="width: 18rem;">
+              <div class="card-body">
+                <h5 class="card-title">Titolo Sondaggio 3</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
+                <p class="card-text">Descrizione del dominio</p>
+                <!-- Inserire il link al sondaggio -->
+                <a href="#" class="card-link">Vai al sondaggio</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </form>
