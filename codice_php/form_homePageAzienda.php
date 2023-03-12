@@ -1,0 +1,101 @@
+<?php
+session_start();
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
+  //Se l'azienda non è settata o se ha fatto il logout avviene il reindirizzato alla pagina di login
+  header('Location: form_login.php');
+  exit();
+}
+?>
+
+<!-- HOMEPAGE DELL'AZIENDA
+     - Dati azienda
+     - Può creare sondaggi
+-->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Importo la libreria CSS di Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+
+  <title>Your Survey</title>
+
+  <style>
+    .btn {
+      display: inline-block;
+      padding: 10px 8px;
+      background-color: #9900CC;
+      color: #FFF;
+      border: 1px solid #222;
+      border-radius: 10px;
+      text-decoration: none;
+      font-family: 'Noto Sans', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+
+</head>
+
+<body class="container my-3">
+
+  <header>
+
+    <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+          Your Survey
+        </a>
+      </div>
+    </nav>
+
+    <h1 class="text-center">Benvenuto in Your Survey</h1>
+    <hr>
+    <p class="container text-center" style="max-width: 800px">Questa è la tua home page, crea nuovi sondaggi per gli utenti di Your Survey</p>
+
+  </header>
+
+  <main>
+    <p>
+      <?php
+      echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
+      ?>
+    </p>
+
+    <form>
+
+      <!-- Riassunto dati Azienda -->
+      <div>
+        <b>
+          <h4>I tuoi dati</h4>
+        </b>
+        <p>
+          <?php
+          echo ("<b><label>Codice Fiscale: " . $_SESSION['codFiscale'] . "</label></b><br>");
+          echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
+          echo ("<b><label>Sede: " . $_SESSION['sede'] . "</label></b><br>");
+          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br><hr>");
+          ?>
+        </p>
+      </div>
+
+
+      <!-- Bottoni -->
+      <div class="container text-center">
+        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a><br>
+        <a class="btn my-2" href="logout.php">Logout</a><br>
+      </div>
+
+    </form>
+
+  </main>
+
+</body>
+
+</html>

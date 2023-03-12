@@ -115,26 +115,26 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          }
 
 
-         // // Caso 4: Azienda TODO
-         // else { // $user['tipoAccesso'] == "azienda"
-         //    try {
-         //       $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = '$email' AND Azienda.email = Login.email";
-         //       $aziendaData4 = $pdo->prepare($sql4);
-         //       $aziendaData4->execute();
+         // Caso 4: Azienda 
+         else { // $user['tipoAccesso'] == "azienda"
+            try {
+               $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = '$email' AND Azienda.email = Login.email";
+               $aziendaData4 = $pdo->prepare($sql4);
+               $aziendaData4->execute();
 
-         //       $aziendaData = $aziendaData4->fetch();
+               $aziendaData = $aziendaData4->fetch();
 
-         //       $_SESSION['codFiscale'] = $aziendaData['codFiscale'];
-         //       $_SESSION['nome'] = $aziendaData['nome'];
-         //       $_SESSION['sede'] = $aziendaData['sede'];
-         //       $_SESSION['email'] = $aziendaData['email'];
-         //       header("Location: form_homePageAzienda.php"); // L'Azienda viene indirizzata alla propria area homePage 
+               $_SESSION['codFiscale'] = $aziendaData['codFiscale'];
+               $_SESSION['nome'] = $aziendaData['nome'];
+               $_SESSION['sede'] = $aziendaData['sede'];
+               $_SESSION['email'] = $aziendaData['email'];
+               header("Location: form_homePageAzienda.php"); // L'Azienda viene indirizzata alla propria area homePage 
 
-         //    } catch (PDOException $e) {
-         //       echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-         //       exit();
-         //    }
-         // }
+            } catch (PDOException $e) {
+               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+               exit();
+            }
+         }
 
       } else { // Decriptaggio pw fallito: La password inserita dall'utente NON è corretta
          header("Location:form_login.php?error=La password inserita non è corretta");
