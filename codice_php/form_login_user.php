@@ -50,7 +50,7 @@
   </header>
 
   <main>
-    <form class="contenitoreSignIn" action='login.php' method="POST"> <br>
+    <form class="contenitoreSignIn" action='login_user.php' method="POST"> <br>
 
       <fieldset>
         <legend>Login Utente</legend>
@@ -71,8 +71,8 @@
         <input type='password' name="password" id="password" placeholder="Inserire password" required> <br><br><br>
 
         <input type='submit' value='Sign in'>
-        <p>Non sei un utente registrato? <a href="form_user_registration.php">Registrati</a><br></p>
-        <p>Vuoi registrare la tua azienda? <a href="form_azienda_registration.php">Registrazione Azienda</a></p>
+        <p>Non sei ancora registrato? <a href="form_registration_user.php">Registrati subito</a><br></p>
+        <p>Sei un'azienda? <a href="form_login_azienda.php">Accedi da qui</a></p>
 
       </fieldset>
 

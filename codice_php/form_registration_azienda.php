@@ -81,7 +81,7 @@
 
                 <input type="submit" value="Sign up">
 
-                <p>Hai già un account? <a href="form_login.php">Accedi</a></p>
+                <p>Hai già un account? <a href="form_login_azienda.php">Accedi</a></p>
 
             </fieldset>
 

@@ -6,7 +6,7 @@ unset($_SESSION['logged']);
 
 session_destroy(); // Eliminiamo la sessione corrente
 
-header("Location: form_login.php");
+header("Location: form_login_user.php");
 
 exit();
 

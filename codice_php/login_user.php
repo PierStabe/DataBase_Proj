@@ -1,6 +1,6 @@
 <?php
 
-// Inizializziamo le variabili username e password con i valori dati in input dall'utente nella schermata di login (form_login)
+// Inizializziamo le variabili username e password con i valori dati in input dall'utente nella schermata di login 
 $email = $_POST["email"];
 $password = $_POST["password"];
 
@@ -12,7 +12,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
    // Verifichiamo esistenza dell'utente registrato contando se esiste l'occorrenza di "email" nella tabella LOGIN
    try {
-      $sql = "SELECT COUNT(*) AS counter FROM Login  WHERE Email = '$email'";
+      $sql = "SELECT COUNT(*) AS counter FROM LOGIN_USER  WHERE email = '$email'";
       $res = $pdo->prepare($sql);
       $res->execute();
    } catch (PDOException $e) {
@@ -26,7 +26,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
    if ($row['counter'] == 1) {
 
       try {
-         $sqlpw = "SELECT * FROM Login  WHERE Email = '$email'";
+         $sqlpw = "SELECT * FROM LOGIN_USER  WHERE email = '$email'";
          $result = $pdo->prepare($sqlpw);
          $result->execute();
       } catch (PDOException $e) {
@@ -48,7 +48,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          // Caso 1: Utente Admin
          if ($user['tipoAccesso'] == "admin") {
             try {
-               $sql1 = "SELECT * FROM Amministratore, Login, Utente  WHERE emailAmministratore = '$email' AND emailAmministratore = Utente.email AND Utente.email = Login.email";
+               $sql1 = "SELECT * FROM AMMINISTRATORE, LOGIN_USER, UTENTE  WHERE emailAmministratore = '$email' AND emailAmministratore = UTENTE.email AND UTENTE.email = LOGIN_USER.email";
                $userData1 = $pdo->prepare($sql1);
                $userData1->execute();
 
@@ -70,7 +70,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          // Caso 2: Utente Premium
          else if ($user['tipoAccesso'] == "premium") {
             try {
-               $sql2 = "SELECT * FROM Premium, Login, Utente  WHERE emailPremium = '$email' AND emailPremium = Utente.email AND Utente.email = Login.email";
+               $sql2 = "SELECT * FROM PREMIUM, LOGIN_USER, UTENTE  WHERE emailPremium = '$email' AND emailPremium = UTENTE.email AND UTENTE.email = LOGIN_USER.email";
                $userData2 = $pdo->prepare($sql2);
                $userData2->execute();
 
@@ -96,7 +96,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          // Caso 3: Utente Basico
          else if ($user['tipoAccesso'] == "user") {
             try {
-               $sql3 = "SELECT * FROM Utente, Login  WHERE Utente.email = '$email' AND Utente.email = Login.email";
+               $sql3 = "SELECT * FROM UTENTE, LOGIN_USER  WHERE UTENTE.email = '$email' AND UTENTE.email = LOGIN_USER.email";
                $userData3 = $pdo->prepare($sql3);
                $userData3->execute();
 
@@ -114,38 +114,16 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             }
          }
 
-
-         // Caso 4: Azienda 
-         else { // $user['tipoAccesso'] == "azienda"
-            try {
-               $sql4 = "SELECT * FROM Azienda, Login  WHERE Azienda.email = '$email' AND Azienda.email = Login.email";
-               $aziendaData4 = $pdo->prepare($sql4);
-               $aziendaData4->execute();
-
-               $aziendaData = $aziendaData4->fetch();
-
-               $_SESSION['codFiscale'] = $aziendaData['codFiscale'];
-               $_SESSION['nome'] = $aziendaData['nome'];
-               $_SESSION['sede'] = $aziendaData['sede'];
-               $_SESSION['email'] = $aziendaData['email'];
-               header("Location: form_homePageAzienda.php"); // L'Azienda viene indirizzata alla propria area homePage 
-
-            } catch (PDOException $e) {
-               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-               exit();
-            }
-         }
-
       } else { // Decriptaggio pw fallito: La password inserita dall'utente NON è corretta
-         header("Location:form_login.php?error=La password inserita non è corretta");
+         header("Location:form_login_user.php?error=La password inserita non è corretta");
          exit();
       }
    } else {  // Il counter è 0 = la mail inserita non è registrata nel DB
-      header("Location:form_login.php?error=L'email inserita non è corretta");
+      header("Location:form_login_user.php?error=L'email inserita non è corretta");
       exit();
    }
 } else {
-   header("Location: form_login.php");
+   header("Location: form_login_user.php");
    exit();
 }
 

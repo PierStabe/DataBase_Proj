@@ -2,7 +2,7 @@
 session_start();
 if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
   //Se l'azienda non è settata o se ha fatto il logout avviene il reindirizzato alla pagina di login
-  header('Location: form_login.php');
+  header('Location: form_login_azienda.php');
   exit();
 }
 ?>

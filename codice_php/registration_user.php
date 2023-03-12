@@ -31,7 +31,6 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 
                 if ($mail2control['email'] == $email) {
                     $found = true;
-                    echo $found . "<br>";
                     break;
                 }
 
@@ -45,12 +44,12 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             else {
                 // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
                 $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-                $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$hashed_password','user')";
+                $sql2 = "INSERT INTO LOGIN_USER(Email,Password,tipoAccesso) VALUES('$email','$hashed_password','user')";
                 
                 $pdo->exec($sql1);
                 $pdo->exec($sql2);
 
-                header("Location: form_login.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
+                header("Location: form_login_user.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
             }
 
         } catch (PDOException $e) {
