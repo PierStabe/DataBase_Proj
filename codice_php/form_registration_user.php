@@ -50,7 +50,7 @@
     </header>
 
     <main>
-        <form class="contenitoreSignUp" action="register.php" method="POST"> <br>
+        <form class="contenitoreSignUp" action="registration_user.php" method="POST"> <br>
 
             <?php if (isset($_GET['error'])) { ?>
                 <p style="color:red">

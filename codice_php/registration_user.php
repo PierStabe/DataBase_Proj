@@ -9,19 +9,14 @@ $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
 $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-// TODO : Se vogliamo fare l'hashing della password guarda video youtube a questo link:
-// https://www.youtube.com/watch?v=p1EjXFzTTtA&t=1480s
-// ATTENZIONE: l'hashing della password comporta modificare il campo password VARCHAR(40) con il valore VARCHAR(255) (spiegato nel video)
-//$hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
 if (isset($_POST['email']) && isset($_POST['password'])) {
 
     if (empty($email)) {
-        header("Location:form_register.php?error=Email richiesta");
+        header("Location:form_registration_user.php?error=Email richiesta");
     } else if (empty($password)) {
-        header("Location:form_register.php?error=Password richiesta");
+        header("Location:form_registration_user.php?error=Password richiesta");
     } else if ($password != $confPassword) {
-        header("Location:form_register.php?error=Le password inserite non coincidono");
+        header("Location:form_registration_user.php?error=Le password inserite non coincidono");
     } else {
 
         require_once('pdo.php'); // Connessione al DB
@@ -43,7 +38,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             } 
 
             if ($found == true) {
-                header("Location:form_register.php?error=Email già registrata su Your Survey, cambiala o vai alla sezione Sign in");
+                header("Location:form_registration_user.php?error=Email già registrata su Your Survey, cambiala o vai alla sezione Sign in");
                 exit();;
             } 
             // Il nuovo utente può essere registrato
@@ -64,7 +59,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         }
     }
 } else {
-    header("Location: form_register.php");
+    header("Location: form_registration_user.php");
     exit();
 }
 $pdo = null;

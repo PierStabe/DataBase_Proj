@@ -1,0 +1,65 @@
+<?php
+
+$nome = $_POST['nome'];
+$sede = $_POST['sede'];
+$email = $_POST['email'];
+$codFiscale = $_POST['codFiscale'];
+$password = $_POST['password'];
+$confPassword = $_POST['confermaPassword'];
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+if (isset($_POST['email']) && isset($_POST['password'])) {
+
+    if (empty($email)) {
+        header("Location:form_registration_azienda.php?error=Email richiesta");
+    } else if (empty($password)) {
+        header("Location:form_registration_azienda.php?error=Password richiesta");
+    } else if ($password != $confPassword) {
+        header("Location:form_registration_azienda.php?error=Le password inserite non coincidono");
+    } else {
+
+        require_once('pdo.php'); // Connessione al DB
+
+        try {
+            // Verifico che la mail inserita non sia già utilizzata da un altro
+            $sql = "SELECT email FROM AZIENDA";
+            $result = $pdo->prepare($sql);
+            $result->execute();
+
+            while ($mail2control = $result->fetch()) {
+                
+                if ($mail2control['email'] == $email) {
+                    $found = true;
+                    echo $found . "<br>";
+                    break;
+                }
+
+            } 
+
+            if ($found == true) {
+                header("Location:form_registration_azienda.php?error=Email già registrata su Your Survey, cambiala o vai alla sezione Sign in");
+                exit();;
+            } 
+            // La nuova azienda può essere registrata
+            else {
+                // Aggiungiamo una nuova istanza alla tabella AZIENDA e LOGIN
+                $sql1 = "INSERT INTO AZIENDA(codFiscale,nome,sede,email) VALUES('$codFiscale','$nome','$sede','$email')";
+                $sql2 = "INSERT INTO LOGIN(Email,Password,tipoAccesso) VALUES('$email','$hashed_password','azienda')";
+                
+                $pdo->exec($sql1);
+                $pdo->exec($sql2);
+
+                header("Location: form_login.php"); // Dopo la registrazione, l'azienda viene re-indirizzato con header alla pagina di login
+            }
+
+        } catch (PDOException $e) {
+            echo $sql . "<br>" . $e->getMessage();
+            exit();
+        }
+    }
+} else {
+    header("Location: form_registration_azienda.php");
+    exit();
+}
+$pdo = null;
+?>
