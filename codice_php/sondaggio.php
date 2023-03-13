@@ -128,7 +128,7 @@ else if (isset($_POST['testoDomandaUpd']) &&  $tipoRisposta == 'aperta') { //se 
 
       $testoDomandaUpd = $_POST["testoDomandaUpd"];
 
-      $sql = "UPDATE DOMANDA SET id='$id',testo='$testoDomandaUpd', punteggio=0 WHERE id='$id'";
+      $sql = "UPDATE DOMANDA SET id='$id' ,testo='$testoDomandaUpd', punteggio=0 WHERE id='$id'";
       $res = $pdo->prepare($sql);
       $res->execute();
 
