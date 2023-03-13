@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
   //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login_user.php');
   exit();
