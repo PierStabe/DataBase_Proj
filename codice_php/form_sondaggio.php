@@ -39,12 +39,15 @@ try {
     }
 
 
+    if (isset($_POST['tipoRisposta'])) {
+        $tipo = $_POST['tipoRisposta'];
+    }
+
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL (Insert) non riuscita. Errore: " . $e->getMessage());
     exit();
 }
 ?>
-
 
 
 <!DOCTYPE html>
@@ -68,129 +71,197 @@ try {
     </style>
 </head>
 
-<body class="bg-dark">
 
-    <form action="sondaggio.php" method="post">
-
-        <label for="nomeSondaggio">Nome Sondaggio</label>
-        <input type="text" id="nomeSondaggio" name="nomeSodaggio" placeholder="Inserire il nome del sondaggio" required>
-        <br><br>
+<body>
 
 
-        <label for="testo">Domanda : </label>
-        <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="testo" id="testo" value='<?php echo $rowEdit['testo'] ?>'><br><br>
-        <?php } else { ?>
-            <input type="text" name="testo" id="testo" placeholder="Inserire la domanda" required><br><br>
-        <?php } ?>
+    <form action="sondaggio.php" method="post" id="fuori"></form>
+
+    <!-- Nome sondaggio -->
+    <label for="nomeSondaggio">Nome Sondaggio</label>
+    <input type="text" id="nomeSondaggio" name="nomeSodaggio" placeholder="Inserire il nome del sondaggio" required
+        form="fuori">
+    <br><br>
 
 
+    <!-- Domanda da fare -->
+    <label for="testo">Domanda : </label>
+    <?php if (isset($_GET['editId'])) { ?>
+        <input type="text" name="testo" id="testo" value='<?php echo $rowEdit['testo'] ?>' form="fuori"><br><br>
+    <?php } else { ?>
+        <input type="text" name="testo" id="testo" placeholder="Inserire la domanda" required form="fuori"><br><br>
+    <?php } ?>
 
 
-        <div>
-            <form action="form_sondaggio.php" method="post">
-                <p>Scegliere il tipo di risposta :</p>
-                <input type="radio" id="risposta_aperta" name="tipo_risposta" value="aperta">
-                <label for="risposta_aperta">Risposta aperta</label>
-                <input type="radio" id="risposa_chiusa" name="tipo_risposta" value="chiusa">
-                <label for="risposta_chiusa">Risposta chiusa</label><br><br><br>
-            </form>
-        </div>
+    <!-- Buttoni radio per selezionare tipo di risposta [aperta/chiusa] -->
+    <div>
+        <form action="form_sondaggio.php" method="post" id="dentro"></form>
+        <p>Scegliere il tipo di risposta :</p>
+
+        <input type="radio" id="risposta_aperta" name="tipoRisposta" value="aperta" form="dentro">
+        <label for="risposta_aperta">Risposta aperta</label>
+
+        <input type="radio" id="risposa_chiusa" name="tipoRisposta" value="chiusa" form="dentro">
+        <label for="risposta_chiusa">Risposta chiusa</label>
+
+        <input type="submit" value="Tipo" id="submitRisposta" form="dentro">
+        <br><br><br>
+
+    </div>
 
 
+    <?php if ($tipo == 'aperta') { ?>
 
-
-        <?php if(isset($_POST['tipo_risposta'])) { 
-                $tipo = $_POST['tipo_risposta'];
-                if($tipo = 'aperta'){
-            ?>
-
+        <!-- varie risposte -->
         <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta1" id="risposta1" value='<?php echo $rowRisposta1['testo'] ?> '><br><br>
+            <input type="text" name="risposta1" id="risposta1" value='<?php echo $rowRisposta1['testo'] ?> '
+                form="fuori"><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta1" id="risposta1" placeholder="Inserire risposta" required><br><br>
-        <?php } ?>
-
-
-        <input type="radio" name="risposta" disabled>
-        <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta2" id="risposta2" value='<?php echo $rowRisposta2['testo'] ?> '><br><br>
-        <?php } else { ?>
-            <input type="text" name="risposta2" id="risposta2" placeholder="Inserire risposta" required><br><br>
-        <?php } ?>
-
-
-        <input type="radio" name="risposta" disabled>
-        <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta3" id="risposta3" value='<?php echo $rowRisposta3['testo'] ?> '><br><br>
-        <?php } else { ?>
-            <input type="text" name="risposta3" id="risposta3" placeholder="Inserire risposta" required><br><br>
+            <input type="text" name="risposta1" id="risposta1" placeholder="Inserire risposta" required form="fuori"><br><br>
         <?php } ?>
 
 
         <input type="radio" name="risposta" disabled>
         <?php if (isset($_GET['editId'])) { ?>
-            <input type="text" name="risposta4" id="risposta4" value='<?php echo $rowRisposta4['testo'] ?> '><br><br>
+            <input type="text" name="risposta2" id="risposta2" value='<?php echo $rowRisposta2['testo'] ?> '
+                form="fuori"><br><br>
         <?php } else { ?>
-            <input type="text" name="risposta4" id="risposta4" placeholder="Inserire risposta" required><br><br>
+            <input type="text" name="risposta2" id="risposta2" placeholder="Inserire risposta" required form="fuori"><br><br>
         <?php } ?>
 
-            <?php } else { echo 'ok'; } } ?> 
 
-            
+        <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+            <input type="text" name="risposta3" id="risposta3" value='<?php echo $rowRisposta3['testo'] ?> '
+                form="fuori"><br><br>
+        <?php } else { ?>
+            <input type="text" name="risposta3" id="risposta3" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
 
-        <input type="submit" value="Aggiungi domanda">
-    </form>
+
+        <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+            <input type="text" name="risposta4" id="risposta4" value='<?php echo $rowRisposta4['testo'] ?> '
+                form="fuori"><br><br>
+        <?php } else { ?>
+            <input type="text" name="risposta4" id="risposta4" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
 
 
+
+    <?php } else if ($tipo == 'chiusa') { ?>
+
+            <textarea type="text" name="rispostaChiusa" id="rispostaChiusa" placeholder="Inserire risposta"
+                form="fuori"></textarea><br><br><br>
+
+
+    <?php } else { ?>
+        <?php echo $tipo; ?>
+
+            <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+                <input type="text" name="risposta1" id="risposta1" value='<?php echo $rowRisposta1['testo'] ?>'
+                    form="fuori"><br><br>
+        <?php } else { ?>
+                <input type="text" name="risposta1" id="risposta1" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
+
+
+            <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+                <input type="text" name="risposta2" id="risposta2" value='<?php echo $rowRisposta2['testo'] ?>'
+                    form="fuori"><br><br>
+        <?php } else { ?>
+                <input type="text" name="risposta2" id="risposta2" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
+
+
+            <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+                <input type="text" name="risposta3" id="risposta3" value='<?php echo $rowRisposta3['testo'] ?>'
+                    form="fuori"><br><br>
+        <?php } else { ?>
+                <input type="text" name="risposta3" id="risposta3" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
+
+
+            <input type="radio" name="risposta" disabled>
+        <?php if (isset($_GET['editId'])) { ?>
+                <input type="text" name="risposta4" id="risposta4" value='<?php echo $rowRisposta4['testo'] ?>'
+                    form="fuori"><br><br>
+        <?php } else { ?>
+                <input type="text" name="risposta4" id="risposta4" placeholder="Inserire risposta" required form="fuori"><br><br>
+        <?php } ?>
+
+    <?php } ?>
+
+    <br> <br> <br>
+
+
+
+
+    <!--Bottone per aggiungere le domande -->
+    <input type="submit" value="Aggiungi domanda" form="fuori">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Tabella per vedere la lista delle domande -->
     <div class="container">
-        <div class="row mt-5">
-            <div class="col">
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="display text-center">Domande sondaggio</h2>
-                    </div>
-                    <div class="card-body">
-                        <table class="table">
-                            <tr>
-                                <th>id</th>
-                                <th>testo</th>
-                                <th>foto</th>
-                                <th>punteggio</th>
-                            </tr>
+        <div class="card-header">
+            <h2 class="display text-center">Domande sondaggio</h2>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <tr>
+                    <th>id</th>
+                    <th>testo</th>
+                    <th>foto</th>
+                    <th>punteggio</th>
+                </tr>
 
-                            <tr>
-                                <?php
-                                while ($row = $res->fetch()) {
-                                    $id = $row['id'];
-                                    $testo = $row['testo'];
-                                    $foto = $row['foto'];
-                                    $punteggio = $row['punteggio'];
+                <tr>
+                    <?php
+                    while ($row = $res->fetch()) {
+                        $id = $row['id'];
+                        $testo = $row['testo'];
+                        $foto = $row['foto'];
+                        $punteggio = $row['punteggio'];
 
-                                    echo '
+                        echo '
                                         <td> ' . $id . ' </td>
                                         <td> ' . $testo . ' </td>
                                         <td> ' . $foto . ' </td>
                                         <td> ' . $punteggio . ' </td>
                                         <td>
-                                            <form action="form_sondaggio.php" method="post">
+                                            <form action="boh.php" method="post">
                                                 <button class="btn_edit"><a
-                                                        href="form_sondaggio.php?editId=' . $id . '">Edit</a></button>
+                                                        href="boh.php?editId=' . $id . '">Edit</a></button>
                                                 <button class="btn_delete"><a 
                                                         href="sondaggio.php?delete=' . $id . '">Delete</a></button>
                                             </form>
                                         </td>
                             </tr>';
-                                } ?>
+                    } ?>
 
 
-                        </table>
-                    </div>
-                </div>
-            </div>
+            </table>
         </div>
     </div>
+
 </body>
 
-</html>
+
+</head>

@@ -28,8 +28,7 @@ if (isset($_GET['delete'])) {
    exit();
 
 
-} else if (
-   isset($_POST['testo'])) {
+} else if (isset($_POST['testo'])) {
    // Connessione al DB
    try {
       
