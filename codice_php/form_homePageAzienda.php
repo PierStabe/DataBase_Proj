@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) { 
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
   //Se l'azienda non è settata o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login_azienda.php');
   exit();
@@ -93,7 +93,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
         <a class="btn my-2" href="logout.php">Logout</a><br>
       </div>
 
-      
+
 
       <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
 
