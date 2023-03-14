@@ -93,7 +93,7 @@ if (isset($_GET['delete'])) { //esistono i campi
       $res->execute();
       $id = $pdo->lastInsertId(); //riprendo l'id dell'ultimo insert
 
-      //insert della domoanda nella tabella "chiusa"
+      //insert della domanda nella tabella "chiusa"
       $sqlDomandaChiusa = "INSERT INTO CHIUSA(idDomandaChiusa) VALUES ('$id')";
       $pdo->exec($sqlDomandaChiusa);
 
@@ -186,7 +186,7 @@ else if (isset($_POST['testoDomanda']) && $tipoRisposta == 'aperta') {  //se vog
       $res->execute();
       $id = $pdo->lastInsertId(); //riprendo l'id dell'ultimo insert
 
-      //insert della domoanda nella tabella "chiusa"
+      //insert della domanda nella tabella "chiusa"
       $sqlDomandaChiusa = "INSERT INTO CHIUSA(idDomandaChiusa) VALUES ('$id')";
       $pdo->exec($sqlDomandaChiusa);
 
