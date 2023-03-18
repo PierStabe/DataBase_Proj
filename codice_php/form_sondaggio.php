@@ -50,11 +50,11 @@
 
                                 <div>
                                     <form>
-                                        <input type="radio" name="tipo_risposta[]" value="chiusa"
-                                            onclick="mostraOpzione()" checked>Risposta chiusa
+                                        <input type="radio" name="tipo_risposta[]" value="chiusa" class="radioC"
+                                            onclick="mostraOpzione(this)" checked>Risposta chiusa
 
-                                        <input type="radio" name="tipo_risposta[]" value="aperta"
-                                            onclick="mostraOpzione()">Risposta aperta<br><br>
+                                        <input type="radio" name="tipo_risposta[]" value="aperta" class="radioA"
+                                            onclick="mostraOpzione(this)">Risposta aperta<br><br>
 
                                     </form>
                                 </div>
@@ -122,10 +122,10 @@
             <div>
             <form>
                 <input type="radio" name="tipo_risposta" value="chiusa"
-                    onclick="mostraOpzione()" checked>Risposta chiusa
+                    onclick="mostraOpzione(this)" checked>Risposta chiusa
 
                 <input type="radio" name="tipo_risposta" value="aperta"
-                    onclick="mostraOpzione()">Risposta aperta<br><br>
+                    onclick="mostraOpzione(this)">Risposta aperta<br><br>
 
                                 </form>
                             </div>
@@ -172,14 +172,17 @@
 
 
 
-        function mostraOpzione() {
-
+        function mostraOpzione(radio) {
+            
+            var opzione = radio.value;
             var value1 = document.getElementById("idChiusa");
             var value2 = document.getElementById("idAperta");
-            var selectedValue = document.querySelector('input[name="tipo_risposta[]"]:checked').value;
+            //var selectedValue = document.querySelector('input[name="tipo_risposta[]"]:checked').value;
 
 
-            if (selectedValue === "chiusa") {
+            //document.write(opzione);
+            
+            if (opzione === "chiusa") {
                 value1.style.display = "block";
                 value2.style.display = "none";
             } else {
