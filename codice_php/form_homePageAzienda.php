@@ -5,6 +5,21 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
   header('Location: form_login_azienda.php');
   exit();
 }
+
+// Connetto il DB
+require_once('pdo.php');
+
+// Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
+try {
+
+  $sql_sondaggi = "SELECT titolo, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
+  $res_sondaggi = $pdo->prepare($sql_sondaggi);
+  $res_sondaggi->execute();
+} catch (PDOException $e) {
+  echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+  exit();
+}
+
 ?>
 
 <!-- HOMEPAGE DELL'AZIENDA
@@ -86,56 +101,39 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
       </div>
 
 
+
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a>
-        <a class="btn" href="form_sondaggio.php">Mostra Sondaggi</a><br>
-        <a class="btn my-2" href="logout.php">Logout</a><br>
+        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a><br>
+        <a class="btn my-4" href="logout.php">Logout</a><br>
       </div>
 
 
 
       <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+      <div class="row row-cols-1 row-cols-md-3 g-4">
 
-      <div class="container text-center my-5 mx-5">
-        <!-- Prima riga della griglia -->
-        <div class="row">
+        <?php
+        // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+        while ($dati_sondaggi = $res_sondaggi->fetch()) {
+
+          // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+          echo '
           <div class="col">
-            <div class="card" style="width: 20rem;">
-              <div class="card-body">
-                <h5 class="card-title">Titolo Sondaggio 1</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
-                <p class="card-text">Descrizione del dominio</p>
-                <!-- Inserire il link al sondaggio -->
-                <a href="#" class="card-link">Vai al sondaggio</a>
+            <div class="card text-center">
+              <div class="card-body" style="height: 10rem;">
+                <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
+                <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
+                <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
+              </div>
+              <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
+                <small><a href="#" style="color: #9900CC;">Vai al sondaggio</a></small>
               </div>
             </div>
-          </div>
+          </div>';
+        }
+        ?>
 
-          <div class="col">
-            <div class="card" style="width: 18rem;">
-              <div class="card-body">
-                <h5 class="card-title">Titolo Sondaggio 2</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
-                <p class="card-text">Descrizione del dominio</p>
-                <!-- Inserire il link al sondaggio -->
-                <a href="#" class="card-link">Vai al sondaggio</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col">
-            <div class="card" style="width: 18rem;">
-              <div class="card-body">
-                <h5 class="card-title">Titolo Sondaggio 3</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Parola Dominio Sondaggio</h6>
-                <p class="card-text">Descrizione del dominio</p>
-                <!-- Inserire il link al sondaggio -->
-                <a href="#" class="card-link">Vai al sondaggio</a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
     </form>

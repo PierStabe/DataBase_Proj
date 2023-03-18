@@ -103,40 +103,38 @@ try {
             </div>
 
 
+
             <!-- Bottoni -->
             <div class="container text-center">
-                <a class="btn" href="show_sondaggio.php">Mostra Sondaggi</a><br>
-                <a class="btn my-2" href="logout.php">Logout</a><br>
+                <a class="btn my-4" href="logout.php">Logout</a>
             </div>
 
 
 
             <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-            <div class="container text-center my-5 mx-5">
-                <?php
+            <div class="row row-cols-1 row-cols-md-3 g-4">
 
+                <?php
                 // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
                 while ($dati_sondaggi = $res_sondaggi->fetch()) {
 
-                    // Prima riga delle cards
+                    // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
                     echo '
-                    <div class="row">
                     <div class="col">
-                        <div class="card" style="width: 20rem;">
-                            <div class="card-body">
+                        <div class="card text-center">
+                            <div class="card-body" style="height: 10rem;">
                                 <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
                                 <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
                                 <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
-                                <!-- Inserire il link al sondaggio -->
-                                <a href="#" class="card-link">Vai al sondaggio</a>
+                            </div>
+                            <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
+                                <small><a href="#" style="color: #9900CC;">Vai al sondaggio</a></small>
                             </div>
                         </div>
-                    </div>
                     </div>';
-
                 }
-
                 ?>
+
             </div>
 
         </form>
