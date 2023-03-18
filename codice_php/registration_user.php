@@ -22,36 +22,22 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         require_once('pdo.php'); // Connessione al DB
 
         try {
-            // Verifico che la mail inserita non sia già utilizzata da un altro
-            $sql = "SELECT email FROM UTENTE";
-            $result = $pdo->prepare($sql);
-            $result->execute();
+            // Verifico con la stored procedure che la mail inserita non sia già registrata e creo la nuova istanza di UTENTE e LOGIN_UTENTE
+            $procedure = $pdo->prepare("CALL creaUtente('$email','$hashed_password','$nome','$cognome','$annoNascita','$luogoNascita',0,@registrato)");
+            $procedure->execute();
 
-            while ($mail2control = $result->fetch()) {
-                
-                if ($mail2control['email'] == $email) {
-                    $found = true;
-                    break;
-                }
+            $risultato = $pdo->prepare("SELECT @registrato");
+            $risultato->execute();
 
-            } 
+            $controllo = $risultato->fetch();
 
-            if ($found == true) {
+            if ($controllo['@registrato'] == 0) { //La mail inserita è già registrata nel DB, messaggio di errore
                 header("Location:form_registration_user.php?error=Email già registrata su Your Survey, cambiala o vai alla sezione Sign in");
-                exit();;
-            } 
-            // Il nuovo utente può essere registrato
+                exit();
+            }
             else {
-                // Aggiungiamo una nuova istanza alla tabella UTENTE e LOGIN
-                $sql1 = "INSERT INTO UTENTE(Email,Nome,Cognome,AnnoNascita,LuogoNascita,TotaleBonus) VALUES('$email','$nome','$cognome','$annoNascita','$luogoNascita',0)";
-                $sql2 = "INSERT INTO LOGIN_USER(Email,Password,tipoAccesso) VALUES('$email','$hashed_password','user')";
-                
-                $pdo->exec($sql1);
-                $pdo->exec($sql2);
-
                 header("Location: form_login_user.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
             }
-
         } catch (PDOException $e) {
             echo $sql . "<br>" . $e->getMessage();
             exit();
@@ -62,4 +48,5 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     exit();
 }
 $pdo = null;
+
 ?>

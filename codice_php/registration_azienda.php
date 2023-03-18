@@ -23,36 +23,22 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         require_once('pdo.php'); // Connessione al DB
 
         try {
-            // Verifico che il codice fiscale inserito non sia già utilizzato da un altro
-            $sql = "SELECT codFiscale FROM AZIENDA";
-            $result = $pdo->prepare($sql);
-            $result->execute();
+            // Verifico con la stored procedure che il codice fiscale inserito non sia già registrato e creo la nuova istanza di AZIENDA e LOGIN_AZIENDA
+            $procedure = $pdo->prepare("CALL creaAzienda('$codFiscale','$nome','$sede','$email','$hashed_password',@registrato)");
+            $procedure->execute();
 
-            while ($codfis2control = $result->fetch()) {
-                
-                if ($codfis2control['codFiscale'] == $codFiscale) {
-                    $found = true;
-                    break;
-                }
+            $risultato = $pdo->prepare("SELECT @registrato");
+            $risultato->execute();
 
-            } 
+            $controllo = $risultato->fetch();
 
-            if ($found == true) {
+            if ($controllo['@registrato'] == 0) { // Il codice fiscale esiste già nel DB, messaggio di errore
                 header("Location:form_registration_azienda.php?error=Codice Fiscale già registrato su Your Survey, cambialo o vai alla sezione Sign in");
-                exit();;
-            } 
-            // La nuova azienda può essere registrata
+                exit();
+            }
             else {
-                // Aggiungiamo una nuova istanza alla tabella AZIENDA e LOGIN
-                $sql1 = "INSERT INTO AZIENDA(codFiscale,nome,sede,email) VALUES('$codFiscale','$nome','$sede','$email')";
-                $sql2 = "INSERT INTO LOGIN_AZIENDA(codFiscale,password) VALUES('$codFiscale','$hashed_password')";
-                
-                $pdo->exec($sql1);
-                $pdo->exec($sql2);
-
                 header("Location: form_login_azienda.php"); // Dopo la registrazione, l'azienda viene re-indirizzato con header alla pagina di login
             }
-
         } catch (PDOException $e) {
             echo $sql . "<br>" . $e->getMessage();
             exit();
