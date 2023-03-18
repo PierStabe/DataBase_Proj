@@ -9,8 +9,13 @@
 <body>
 
     <div class="domanda">
-        <label for="domanda">Domanda:</label>
-        <input type="text" name="domanda[]" required>
+        <label for="testoDomanda">Domanda:</label>
+        <input type="text" name="testoDomanda[]" required>
+
+        <label for="punteggio">Punteggio:</label>
+        <input type="number" id="punteggio" name="punteggio[]" value="0" placeholder="Inserire punteggio" min="0"
+            max="10">
+
 
         <label for="tipo-risposta">Tipo di risposta:</label>
         <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
@@ -42,9 +47,11 @@
     <form id="domande-form">
         <div id="domande-container"></div>
         <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
-        <button type="submit">Invia</button>
     </form>
 
+    <form action="sondaggio.php">
+        <button type="submit">Invia</button>
+    </form>
 
 
 
@@ -53,8 +60,12 @@
 
         <br>
         <div class="domanda">
-            <label for="domanda">Domanda:</label>
-            <input type="text" name="domanda[]" required>
+            <label for="testoDomanda">Domanda:</label>
+            <input type="text" name="testoDomanda[]" required>
+
+            <label for="punteggio">Punteggio:</label>
+            <input type="number" id="punteggio" name="punteggio[]" value="0" placeholder="Inserire punteggio" min="0"
+                max="10">
 
             <label for="tipo-risposta">Tipo di risposta:</label>
             <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
@@ -62,7 +73,7 @@
                 <option value="aperta">Aperta</option>
             </select>
 
-            
+
 
             <div class="opzioni-risposta">
                 <label for="opzioni-risposta">Opzioni di risposta:</label>
@@ -77,8 +88,8 @@
                 <textarea name="risposta[]"></textarea>
             </div>
             <div class="col-md-3 mb-3 d-grid">
-            <button class="btn btn-danger remove_item_btn">Remove</button>
-        </div>
+                <button class="btn btn-danger remove_item_btn">Remove</button>
+            </div>
         </div>
         <br>
     </template>
