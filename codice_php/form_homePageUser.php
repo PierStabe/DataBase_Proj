@@ -73,7 +73,7 @@ try {
         <h1 class="text-center">Benvenuto in Your Survey</h1>
         <hr>
         <p class="container text-center" style="max-width: 800px">Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere
-            scegliendolo tra la lista degli inviti cliccando sul bottone "Mostra Sondaggi"</p>
+            scegliendolo tra la lista degli inviti</p>
 
     </header>
 

@@ -6,7 +6,7 @@ $email = $_POST['email'];
 $codFiscale = $_POST['codFiscale'];
 $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
-$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+$hashed_password = md5($password);
 
 if (isset($_POST['email']) && isset($_POST['password'])) {
 
