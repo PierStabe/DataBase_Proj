@@ -128,7 +128,7 @@ try {
                                 <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
                             </div>
                             <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
-                                <small><a href="#" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                <small><a href="form_compilaSondaggio.php" style="color: #9900CC;">Vai al sondaggio</a></small>
                             </div>
                         </div>
                     </div>';
