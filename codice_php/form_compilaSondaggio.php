@@ -7,15 +7,23 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
     exit();
 }
 
+$codice = $_GET["codice"]; // Con il metodo GET prelevo dal link il parametro del sondaggio passato (il codice relativo allo specifico sondaggio)
+
 // Connetto il DB
 require_once('pdo.php');
 
 // Estraggo i dati del sondaggio per mostrarli all'utente
 try {
 
-    $sql_sondaggi = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
-    $res_sondaggi = $pdo->prepare($sql_sondaggi);
-    $res_sondaggi->execute();
+    $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
+    $res_sondaggio = $pdo->prepare($sql_sondaggio);
+    $res_sondaggio->execute();
+
+    $dati_sondaggio = $res_sondaggio->fetch();
+    $titolo = $dati_sondaggio['titolo'];
+    $dominio = $dati_sondaggio['parolaChiaveDominio'];
+    $descrizione = $dati_sondaggio['descrizione'];
+
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -80,9 +88,13 @@ try {
             <br><br>
             <div class="card container text-center" style="width: 50rem;">
                 <div class="card-body">
-                    <h5 class="card-title"><b>Sondaggio titolo</b></h5>
-                    <h6 class="card-subtitle mb-3"><b>Dominio sondaggio </b></h6>
-                    <p class="card-text">Descrizione</p>
+                    <?php
+                    echo '
+                    <h4 class="card-title"><b>' . $titolo . '</b></h4>
+                    <h6 class="card-subtitle mb-3"><b>' . $dominio . '</b></h6>
+                    <p class="card-text">' . $descrizione . '</p>
+                    ';
+                    ?>
                 </div>
             </div>
             

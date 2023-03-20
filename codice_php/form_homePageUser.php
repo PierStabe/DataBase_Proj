@@ -13,7 +13,7 @@ require_once('pdo.php');
 // Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
 try {
 
-    $sql_sondaggi = "SELECT titolo, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
+    $sql_sondaggi = "SELECT titolo, codice, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
     $res_sondaggi = $pdo->prepare($sql_sondaggi);
     $res_sondaggi->execute();
 } catch (PDOException $e) {
@@ -120,18 +120,18 @@ try {
 
                     // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
                     echo '
-                    <div class="col">
-                        <div class="card text-center">
-                            <div class="card-body" style="height: 10rem;">
-                                <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
-                                <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
+                        <div class="col">
+                            <div class="card text-center">
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
+                                    <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
+                                </div>
+                                <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
+                                    <small><a href="form_compilaSondaggio.php?codice=' . $dati_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                </div>
                             </div>
-                            <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
-                                <small><a href="form_compilaSondaggio.php" style="color: #9900CC;">Vai al sondaggio</a></small>
-                            </div>
-                        </div>
-                    </div>';
+                        </div>';
                 }
                 ?>
 
