@@ -106,8 +106,16 @@ try {
 
             <!-- Bottoni -->
             <div class="container text-center">
-                <a class="btn my-4" href="logout.php">Logout</a>
+                <a class="btn my-2" href="logout.php">Logout</a>
             </div>
+
+
+            <hr>
+            <div>
+                <h5><b>Lista degli inviti</b></h5><br>
+                <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
+                    Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
+            </div><br>
 
 
 
@@ -127,7 +135,8 @@ try {
                                     <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
                                     <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
                                 </div>
-                                <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
+                                <div class="card-footer"> 
+                                    <input class="btn my-2" type="submit" value="Rifiuta invito"><br>
                                     <small><a href="form_compilaSondaggio.php?codice=' . $dati_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
                                 </div>
                             </div>

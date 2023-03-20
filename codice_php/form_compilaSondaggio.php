@@ -24,6 +24,10 @@ try {
     $dominio = $dati_sondaggio['parolaChiaveDominio'];
     $descrizione = $dati_sondaggio['descrizione'];
 
+    // Prelevo le domande dal sondaggio selezionato
+    $sql_domande = "SELECT * FROM SONDAGGIO, DOMANDA, COMPOSIZIONE WHERE SONDAGGIO.codice = COMPOSIZIONE.codiceSondaggio AND COMPOSIZIONE.idDomanda = DOMANDA.id AND SONDAGGIO.codice = $codice";
+    $res_domande = $pdo->prepare($sql_domande);
+    $res_domande->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -97,22 +101,59 @@ try {
                     ?>
                 </div>
             </div>
-            
+
 
             <!-- ciclo while che preleva le domande e le relative risposte dal sondaggio -->
-            <br> 
-            <div class="card container" style="width: 50rem;">
-                <div class="card-body">
-                    <p class="card-text">Domanda</p>
-                    <p class="card-text">Risposte</p>
+            <?php
+            // Prendo iterativamente le domande ($res_domande dichiarato nella query iniziale)
+            while ($domande = $res_domande->fetch()) {
 
-                </div>
-            </div>
+                // Salvo l'id della domanda corrente
+                $domandaId = $domande['id'];
+
+                // Prelevo le possibili opzioni della domanda corrente
+                try {
+                    $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
+                    $res_risposte = $pdo->prepare($sql_risposte);
+                    $res_risposte->execute();
+                } catch (PDOException $e) {
+                    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                    exit();
+                }
+
+                $risposte = $res_risposte->fetch();
+                
+                echo '<p>' . $risposte . '</p>'; // TODO
+
+                echo '
+                    <br> 
+                    <div class="card container" style="width: 50rem;">
+                        <div class="card-body">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>
+                            <p class="card-text">
+                                <input type="radio" id="btnOpzione1" value="' . $risposte[0] . ' name="btnOpzione1"">
+                                <label for="btnOpzione1">' . $risposte[0] . '</label><br>
+
+                                <input type="radio" id="btnOpzione2" value="' . $risposte[1] . ' name="btnOpzione2"">
+                                <label for="btnOpzione2">' . $risposte[1] . '</label><br>
+
+                                <input type="radio" id="btnOpzione3" value="' . $risposte[2] . ' name="btnOpzione3"">
+                                <label for="btnOpzione3">' . $risposte[2] . '</label><br>
+
+                                <input type="radio" id="btnOpzione4" value="' . $risposte[3] . ' name="btnOpzione4"">
+                                <label for="btnOpzione4">' . $risposte[3] . '</label><br>
+                            </p>
+                        </div>
+                    </div>                        
+                ';              
+
+            }
+            ?>
 
 
-            <!-- Bottoni -->
+            <!-- Bottone per salvare le risposte date -->
             <div class="container text-center">
-                <a class="btn my-4" href=".php">Invia</a>
+                <input class="btn my-4" type='submit' value='Invia'>
             </div>
 
         </form>

@@ -104,8 +104,9 @@ try {
 
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btn" href="form_sondaggio.php">Crea Sondaggio</a><br>
-        <a class="btn my-4" href="logout.php">Logout</a><br>
+        <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
+        <a class="btn my-2" href="">Statistiche miei sondaggi</a><br>
+        <a class="btn my-2" href="logout.php">Logout</a><br>
       </div>
 
 
@@ -126,7 +127,7 @@ try {
                 <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
                 <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
               </div>
-              <div class="card-footer"> <!-- TODO Inserire il link al sondaggio -->
+              <div class="card-footer"> 
                 <small><a href="form_compilaSondaggio.php?codice=' . $dati_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
               </div>
             </div>
