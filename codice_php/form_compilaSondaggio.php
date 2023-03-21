@@ -111,6 +111,9 @@ try {
                 // Salvo l'id della domanda corrente
                 $domandaId = $domande['id'];
 
+                // TODO Per gestire la visualizzazione delle domande aperte o chiuse fare select in cui si guarda se l'id della domanda
+                // è dentro la tabella CHIUSA o APERTA e gestirla di conseguenza con i cicli IF
+
                 // Prelevo le possibili opzioni della domanda corrente
                 try {
                     $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
