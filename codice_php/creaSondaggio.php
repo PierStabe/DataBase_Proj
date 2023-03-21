@@ -1,7 +1,13 @@
 <?php
 
-require_once('pdo.php');
-
+// require_once('pdo.php');
+try {
+   $pdo = new PDO('mysql:host=localhost; dbname=ProgettoBasi', 'root', 'root');
+   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+   echo ("[ERRORE] Connessione al DB non riuscita. Errore: " . $e->getMessage());
+   exit();
+}
 
 // try {
 
@@ -26,39 +32,45 @@ require_once('pdo.php');
 try {
 
    for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
-      $domanda = "CALL InserisciDomanda('".$_POST["testoDomanda"][$i]."', ".$_POST["punteggioDomanda"][$i].")";
-      $res = $pdo->prepare($domanda);
-      $res->execute();
+
+      // session_start();
+      // $_SESSION['testo'][$i] = $;
+      // header("Location:prove.php");
 
 
-   // $row = $res-> fetch();
-   // $row = $res->fetch();
-   // $id->$row['id'];
-   // $id2 -> lastInsertId();
+      //Inserimento dentro la store procedure della domanda
+      $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+      $domanda->execute();
 
-   // session_start();
-   // $_SESSION['id'] = $res;
-   // header("Location: prove.php");
-
-   // $chiusa = "CALL InserisciRispostaChiusa('" . $id . "')";
-   // $res2 = $pdo->prepare($chiusa);
-   // $res2->execute();
+      //prendo l'ultimo id tramite l'output della store procedure
+      $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+      $lastId = $row['lastId'];
 
 
 
+      if ($_POST['tipoRisposta'][$i] == 'chiusa') {
 
-   // $sqlOpzione1 = "CALL InserisciOpzione('1','" .$id. "','" . $_POST["risposta1"][$i] . "')";
-   // $pdo -> exec($sqlOpzione1);
+         //Inserimento dentro tabella CHIUSA della domanda
+         $chiusa = $pdo->prepare("CALL InserisciRispostaChiusa('" . $lastId . "')");
+         $chiusa->execute();
 
-   // $sqlOpzione2 = "CALL InserisciOpzione('2','" .$id. "','" . $_POST["risposta2"][$i] . "')";
-   // $pdo -> exec($sqlOpzione2);
 
-   // $sqlOpzione3 = "CALL InserisciOpzione('3','" .$id. "','" . $_POST["risposta3"][$i] . "')";
-   // $pdo -> exec($sqlOpzione3);
+         $opz1 = $pdo->prepare("CALL InserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
+         $opz1->execute();
 
-   // $sqlOpzione4 = "CALL InserisciOpzione('4','" .$id. "','" . $_POST["risposta4"][$i] . "')";
-   // $pdo -> exec($sqlOpzione4);
+         $opz2 = $pdo->prepare("CALL InserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
+         $opz2->execute();
 
+         $opz3 = $pdo->prepare("CALL InserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
+         $opz3->execute();
+
+         $opz4 = $pdo->prepare("CALL InserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
+         $opz4->execute();
+
+      }else{
+         $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "')");
+         $aperta->execute();
+      }
 
    }
 

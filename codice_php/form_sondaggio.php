@@ -140,8 +140,8 @@ try {
                     <label for="punteggioDomanda">Punteggio:</label>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
-                    <b><label for="tipo-risposta">Tipo di risposta:</label></b>
-                    <select name="tipo-risposta[]" onchange="mostraOpzioni(this)" form="invio">
+                    <b><label for="tipoRisposta">Tipo di risposta:</label></b>
+                    <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
                         <option value="chiusa">Chiusa</option>
                         <option value="aperta">Aperta</option>
                     </select><br><br>
@@ -151,16 +151,16 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
                     </div>
 
 
@@ -195,8 +195,8 @@ try {
                     <label for="punteggioDomanda">Punteggio:</label>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
-                    <b><label for="tipo-risposta">Tipo di risposta:</label></b>
-                    <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
+                    <b><label for="tipoRisposta">Tipo di risposta:</label></b>
+                    <select name="tipoRisposta[]" onchange="mostraOpzioni(this)">
                         <option value="chiusa">Chiusa</option>
                         <option value="aperta">Aperta</option>
                     </select><br><br>
@@ -206,16 +206,16 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
                     </div>
 
 
