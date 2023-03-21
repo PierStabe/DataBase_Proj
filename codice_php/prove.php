@@ -31,7 +31,8 @@ try {
 <head>
     <meta charset="UTF-8">
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -61,7 +62,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                        class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -69,7 +71,8 @@ try {
 
         <h1 class="text-center">Creazione nuovo sondaggio</h1>
         <hr>
-        <p class="container text-center" style="max-width: 800px">Crea un nuovo sondaggio tramite il form proposto nella seguente pagina!</p>
+        <p class="container text-center" style="max-width: 800px">Crea un nuovo sondaggio tramite il form proposto nella
+            seguente pagina!</p>
 
     </header>
 
@@ -122,7 +125,8 @@ try {
                 <input type="text" name="testoDomanda[]" required form="invio">
 
                 <label for="punteggioDomanda">Punteggio:</label>
-                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
+                    placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
 
                 <label for="tipo-risposta">Tipo di risposta:</label>
@@ -136,16 +140,20 @@ try {
                     <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required
+                        form="invio"><br><br>
                 </div>
 
                 <div class="testo-risposta" style="display:none">
@@ -157,27 +165,34 @@ try {
                     <button class="btn btn-danger remove_item_btn" onclick="eliminaDomanda(this)">Remove</button>
                 </div>
             </div>
-            <br>
 
-
-            <div id="domande-container">
+            <!-- <div id="domande-container">
                 <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
-            </div>
+                </div>
 
-            <button type="submit" form="invio">Invia</button>
+                <button type="submit" form="invio">Invia</button> -->
+
+
+            <form id="domande-form">
+                <div id="domande-container"></div>
+                <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
+                <button type="submit">Invia</button>
+            </form>
+
 
         </form>
 
 
         <template id="domanda-template">
 
-            <br>
+            
             <div class="domanda">
                 <label for="testoDomanda">Domanda:</label>
                 <input type="text" name="testoDomanda[]" required form="invio">
 
                 <label for="punteggioDomanda">Punteggio:</label>
-                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
+                    placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
                 <label for="tipo-risposta">Tipo di risposta:</label>
                 <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
@@ -192,16 +207,20 @@ try {
                     <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required
+                        form="invio"><br><br>
 
                     <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required
+                        form="invio"><br><br>
                 </div>
 
 
@@ -216,8 +235,10 @@ try {
             </div>
 
         </template>
-    </main>
 
+
+
+    </main>
 
 </body>
 

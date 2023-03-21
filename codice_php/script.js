@@ -1,5 +1,5 @@
 function mostraOpzioni(select) {
-    
+
     var opzioniRisposta = select.parentNode.querySelector('.opzioni-risposta');
     var testoRisposta = select.parentNode.querySelector('.testo-risposta');
 
@@ -36,7 +36,6 @@ function mostraOpzioni(select) {
 
 
 function aggiungiDomanda() {
-
     var template = document.querySelector('#domanda-template');
     var container = document.querySelector('#domande-container');
     var clone = template.content.cloneNode(true);
@@ -46,6 +45,6 @@ function aggiungiDomanda() {
 
 
 
-function eliminaDomanda(button){
+function eliminaDomanda(button) {
     button.parentNode.parentNode.remove();
 }

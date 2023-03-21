@@ -61,17 +61,24 @@
         <br>
 
 
-        <div id="domande-container">
+        <!-- <div id="domande-container">
             <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
         </div>
 
-        <button type="submit" form="invio">Invia</button>
+        <button type="submit" form="invio">Invia</button> -->
+
+
+        <form id="domande-form">
+            <div id="domande-container"></div>
+            <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
+            <button type="submit">Invia</button>
+        </form>
 
     </form>
 
 
     <template id="domanda-template">
-        
+
         <br>
         <div class="domanda">
             <label for="testoDomanda">Domanda:</label>
@@ -94,20 +101,16 @@
                 <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
 
                 <input type="radio" disabled></input>
-                <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required
-                    form="invio"><br><br>
+                <input type="text" name="opzione[]" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
 
                 <input type="radio" disabled></input>
-                <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required
-                    form="invio"><br><br>
+                <input type="text" name="opzione[]" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
 
                 <input type="radio" disabled></input>
-                <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required
-                    form="invio"><br><br>
+                <input type="text" name="opzione[]" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
 
                 <input type="radio" disabled></input>
-                <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required
-                    form="invio"><br><br>
+                <input type="text" name="opzione[]" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
             </div>
 
 
