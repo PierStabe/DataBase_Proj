@@ -37,7 +37,7 @@ try {
 
       }else{
          //Inserimento dentro la tabella APERTA della domanda
-         $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "')");
+         $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "')");  //TODO mettere un input type="number" maxCaratteri
          $aperta->execute();
       }
 
