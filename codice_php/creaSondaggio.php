@@ -1,42 +1,10 @@
 <?php
 
-// require_once('pdo.php');
-try {
-   $pdo = new PDO('mysql:host=localhost; dbname=ProgettoBasi', 'root', 'root');
-   $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-   echo ("[ERRORE] Connessione al DB non riuscita. Errore: " . $e->getMessage());
-   exit();
-}
-
-// try {
-
-// $testo = $_POST['testoDomanda'][0];
-// $punteggio = $_POST['punteggioDomanda'][0];
-
-// $domanda = "CALL InserisciDomanda('".$_POST["testoDomanda"][$i]."', ".$_POST["punteggioDomanda"][$i].")";
-// $res = $pdo->prepare($domanda);
-// $res->execute();
-
-
-// session_start();
-// $_SESSION['testo'] = $testo;
-// $_SESSION['punteggio'] = $punteggio;
-// header("Location:prove.php");
-
-// } catch (PDOException $e) {
-//    echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-//    exit();
-// }
+require_once('pdo.php');
 
 try {
 
    for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
-
-      // session_start();
-      // $_SESSION['testo'][$i] = $;
-      // header("Location:prove.php");
-
 
       //Inserimento dentro la store procedure della domanda
       $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
@@ -54,7 +22,7 @@ try {
          $chiusa = $pdo->prepare("CALL InserisciRispostaChiusa('" . $lastId . "')");
          $chiusa->execute();
 
-
+         //Inserimento delle varie risposte chiuse
          $opz1 = $pdo->prepare("CALL InserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
          $opz1->execute();
 
@@ -68,6 +36,7 @@ try {
          $opz4->execute();
 
       }else{
+         //Inserimento dentro la tabella APERTA della domanda
          $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "')");
          $aperta->execute();
       }
