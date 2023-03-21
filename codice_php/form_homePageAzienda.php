@@ -53,6 +53,10 @@ try {
       font-size: 13px;
       cursor: pointer;
     }
+
+    .white-text {
+      color: #FFF;
+    }
   </style>
 
 </head>
@@ -138,8 +142,39 @@ try {
       </div>
 
     </form>
+    <br><br>
 
   </main>
+
+
+  <footer class="white-text">
+
+    <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 20px 8px;">
+
+      <div class="container text-center">
+        <div class="row align-items-start">
+          <div class="col">
+            <h5>Credits</h5>
+            <small>
+              <p>Roberto Mitugno 0000970439<br>Piero Stabellini 0000975120</p>
+            </small>
+
+            <h5>Contattaci</h5>
+            <small>
+              <p>roberto.mitugno@studio.unibo.it<br>piero.stabellini@studio.unibo.it</p>
+            </small>
+          </div>
+          <div class="col">
+            <br>
+            <h5>Informazioni sul corso</h5>
+            <small>
+              <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di Felice<br>Anno Accademico - 2022/23</p>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
 </body>
 

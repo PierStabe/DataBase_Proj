@@ -53,6 +53,10 @@ try {
       font-size: 13px;
       cursor: pointer;
     }
+
+    .white-text {
+      color: #FFF;
+    }
   </style>
 
 </head>
@@ -105,7 +109,7 @@ try {
 
       <!-- Bottoni -->
       <div class="container text-center">
-        <a class="btn my-2" href="form_sondaggio.php">Assegna Premio</a><br>
+        <a class="btn my-2" href="#todo">Assegna Premio</a><br>
         <a class="btn my-2" href="logout.php">Logout</a><br>
       </div>
 
@@ -114,7 +118,7 @@ try {
       <div>
         <h5><b>Lista degli inviti</b></h5><br>
         <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
-        Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
+          Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
       </div><br>
 
 
@@ -147,8 +151,39 @@ try {
       </div>
 
     </form>
+    <br><br>
 
   </main>
+
+
+  <footer class="white-text">
+
+    <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 20px 8px;">
+
+      <div class="container text-center">
+        <div class="row align-items-start">
+          <div class="col">
+            <h5>Credits</h5>
+            <small>
+              <p>Roberto Mitugno 0000970439<br>Piero Stabellini 0000975120</p>
+            </small>
+
+            <h5>Contattaci</h5>
+            <small>
+              <p>roberto.mitugno@studio.unibo.it<br>piero.stabellini@studio.unibo.it</p>
+            </small>
+          </div>
+          <div class="col">
+            <br>
+            <h5>Informazioni sul corso</h5>
+            <small>
+              <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di Felice<br>Anno Accademico - 2022/23</p>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
 </body>
 

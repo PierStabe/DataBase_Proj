@@ -54,6 +54,10 @@ try {
             font-size: 13px;
             cursor: pointer;
         }
+
+        .white-text {
+            color: #FFF;
+        }
     </style>
 </head>
 
@@ -236,29 +240,60 @@ try {
         <!-- Lista degli utenti da invitare -->
         <div class="container text-center" style="max-width: 700px;">
             <hr><br>
-            <b><h4>Lista degli Inviti</h4></b><br>
-            <p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l'invito di partecipazione al tuo sondaggio 
-            etichettando la relativa casella del checkbox accanto alle email</p><br>
+            <b>
+                <h4>Lista degli Inviti</h4>
+                </br><br>
+                <p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l'invito di partecipazione al tuo sondaggio
+                    etichettando la relativa casella del checkbox accanto alle email</p><br>
 
-            <ul class="list-group">
+                <ul class="list-group">
 
-                <?php
-                // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-                while ($utenti = $res_utenti_invito->fetch()) {
-                    echo '
+                    <?php
+                    // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+                    while ($utenti = $res_utenti_invito->fetch()) {
+                        echo '
                         <li class="list-group-item">
                             <input class="form-check-input me-1" type="checkbox" value=' . $utenti['email'] . ' id="checkbox">
                             <label class="form-check-label" for="checkbox">' . $utenti['email'] . '</label>
                         </li>
                     ';
-                }
-                ?>
+                    }
+                    ?>
 
-            </ul><br><br><br>
+                </ul><br><br><br>
         </div>
 
-
     </main>
+
+
+    <footer class="white-text">
+
+        <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 20px 8px;">
+
+            <div class="container text-center">
+                <div class="row align-items-start">
+                    <div class="col">
+                        <h5>Credits</h5>
+                        <small>
+                            <p>Roberto Mitugno 0000970439<br>Piero Stabellini 0000975120</p>
+                        </small>
+
+                        <h5>Contattaci</h5>
+                        <small>
+                            <p>roberto.mitugno@studio.unibo.it<br>piero.stabellini@studio.unibo.it</p>
+                        </small>
+                    </div>
+                    <div class="col">
+                        <br>
+                        <h5>Informazioni sul corso</h5>
+                        <small>
+                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di Felice<br>Anno Accademico - 2022/23</p>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
 </body>
 
