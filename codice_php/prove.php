@@ -31,8 +31,7 @@ try {
 <head>
     <meta charset="UTF-8">
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -62,8 +61,7 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
-                        class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -72,13 +70,15 @@ try {
         <h1 class="text-center">Creazione nuovo sondaggio</h1>
         <hr>
         <p class="container text-center" style="max-width: 800px">Crea un nuovo sondaggio tramite il form proposto nella
-            seguente pagina!</p>
+            seguente pagina!<br>Una volta compilati i campi relativi agli attributi del sondaggio e dopo aver inserito tutte le domande
+            con le relative risposte, premi il pulsante "CREA SONDAGGIO" collocato a fine pagina</p>
 
     </header>
 
 
     <main>
 
+        <!-- Sezione relativa agli attributi del sondaggio -->
         <div class="container text-center" style="max-width: 700px;">
             <form class="attributiSondaggio" action="creaSondaggio.php" method="POST">
 
@@ -115,127 +115,118 @@ try {
         </div>
 
 
-        <hr>
+        <div class="container text-center" style="max-width: 700px;">
 
-
-        <form action="creaSondaggio.php" method="post" id="invio">
-
-            <div class="domanda">
-                <label for="testoDomanda">Domanda:</label>
-                <input type="text" name="testoDomanda[]" required form="invio">
-
-                <label for="punteggioDomanda">Punteggio:</label>
-                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
-                    placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
-
-
-                <label for="tipo-risposta">Tipo di risposta:</label>
-                <select name="tipo-risposta[]" onchange="mostraOpzioni(this)" form="invio">
-                    <option value="chiusa">Chiusa</option>
-                    <option value="aperta">Aperta</option>
-                </select>
-
-
-                <div class="opzioni-risposta">
-                    <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required
-                        form="invio"><br><br>
-                </div>
-
-                <div class="testo-risposta" style="display:none">
-                    <label for="risposta">Risposta:</label>
-                    <textarea name="risposta[]" disabled></textarea>
-                </div>
-
-                <div class="col-md-3 mb-3 d-grid">
-                    <button class="btn btn-danger remove_item_btn" onclick="eliminaDomanda(this)">Remove</button>
-                </div>
+            <hr>
+            <div>
+                <p>Una volta creata la struttura del sondaggio, Inserisci nel form seguente le domande che vuoi aggiungere al tuo sondaggio!<br>
+                Puoi inserire domande a risposta chiusa o a risposta aperta e assegnare un punteggio a ciascuna domanda</p>
             </div>
 
-            <!-- <div id="domande-container">
-                <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
+            <!-- Sezione relativa all'inserimento delle domande e risposte del sondaggio -->
+            <form action="creaSondaggio.php" method="post" id="invio"><br>
+
+                <div class="domanda">
+                    <label for="testoDomanda">Domanda:</label>
+                    <input type="text" name="testoDomanda[]" required form="invio">
+
+                    <label for="punteggioDomanda">Punteggio:</label>
+                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+
+                    <label for="tipo-risposta">Tipo di risposta:</label>
+                    <select name="tipo-risposta[]" onchange="mostraOpzioni(this)" form="invio">
+                        <option value="chiusa">Chiusa</option>
+                        <option value="aperta">Aperta</option>
+                    </select>
+
+
+                    <div class="opzioni-risposta">
+                        <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
+
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                    </div>
+
+
+                    <div class="testo-risposta" style="display:none">
+                        <label for="risposta">Risposta:</label>
+                        <textarea name="risposta[]" disabled></textarea>
+                    </div>
+
+
+                    <div class="col-md-3 mb-3 d-grid">
+                        <button class="btn btn-danger remove_item_btn" onclick="eliminaDomanda(this)">Remove</button>
+                    </div>
                 </div>
+                <hr>
 
-                <button type="submit" form="invio">Invia</button> -->
 
+                <form id="domande-form">
+                    <div id="domande-container"></div>
+                    <button class="btn my-2" type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button><br>
+                    <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
+                </form>
 
-            <form id="domande-form">
-                <div id="domande-container"></div>
-                <button type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button>
-                <button type="submit">Invia</button>
             </form>
 
 
-        </form>
+            <!-- Template clonato alla pressione del pulsante "Aggiungi domanda", gestito nel file script.js -->
+            <template id="domanda-template"><br>
+
+                <div class="domanda">
+                    <label for="testoDomanda">Domanda:</label>
+                    <input type="text" name="testoDomanda[]" required form="invio">
+
+                    <label for="punteggioDomanda">Punteggio:</label>
+                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+
+                    <label for="tipo-risposta">Tipo di risposta:</label>
+                    <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
+                        <option value="chiusa">Chiusa</option>
+                        <option value="aperta">Aperta</option>
+                    </select>
 
 
-        <template id="domanda-template">
+                    <div class="opzioni-risposta">
+                        <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
 
-            
-            <div class="domanda">
-                <label for="testoDomanda">Domanda:</label>
-                <input type="text" name="testoDomanda[]" required form="invio">
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
 
-                <label for="punteggioDomanda">Punteggio:</label>
-                <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
-                    placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
 
-                <label for="tipo-risposta">Tipo di risposta:</label>
-                <select name="tipo-risposta[]" onchange="mostraOpzioni(this)">
-                    <option value="chiusa">Chiusa</option>
-                    <option value="aperta">Aperta</option>
-                </select>
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
 
+                        <input type="radio" disabled></input>
+                        <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                    </div>
 
 
+                    <div class="testo-risposta" style="display:none">
+                        <label for="risposta">Risposta:</label>
+                        <textarea name="risposta[]" disabled></textarea>
+                    </div>
 
-                <div class="opzioni-risposta">
-                    <label for="opzioni-risposta">Opzioni di risposta:</label><br><br>
 
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione1" placeholder="opzione 1" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione2" placeholder="opzione 2" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione3" placeholder="opzione 3" required
-                        form="invio"><br><br>
-
-                    <input type="radio" disabled></input>
-                    <input type="text" name="opzione[]" class="opzione" id="opzione4" placeholder="opzione 4" required
-                        form="invio"><br><br>
+                    <div class="col-md-3 mb-3 d-grid">
+                        <button class="btn btn-danger remove_item_btn" onclick="eliminaDomanda(this)">Remove</button>
+                    </div>
                 </div>
+                <hr>
 
-
-                <div class="testo-risposta" style="display:none">
-                    <label for="risposta">Risposta:</label>
-                    <textarea name="risposta[]" disabled></textarea>
-                </div>
-
-                <div class="col-md-3 mb-3 d-grid">
-                    <button class="btn btn-danger remove_item_btn" onclick="eliminaDomanda(this)">Remove</button>
-                </div>
-            </div>
-
-        </template>
-
+            </template>
+        </div>
 
 
     </main>
