@@ -10,12 +10,15 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
 // Connetto il DB
 require_once('pdo.php');
 
-// Estraggo i domini già registrati
+// Estraggo i domini già registrati e gli utenti per gli inviti
 try {
-
     $sql_dominio = "SELECT parolaChiave FROM DOMINIO";
     $res_domini = $pdo->prepare($sql_dominio);
     $res_domini->execute();
+
+    $sql_utenti_invito = "SELECT email FROM UTENTE";
+    $res_utenti_invito = $pdo->prepare($sql_utenti_invito);
+    $res_utenti_invito->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -175,12 +178,12 @@ try {
                     <button class="btn my-2" type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button><br>
                     <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
                 </form>
-                
+
             </form>
 
             <!-- Template clonato alla pressione del pulsante "Aggiungi domanda", gestito nel file script.js -->
             <template id="domanda-template"><br>
-            
+
                 <div class="domanda">
                     <b><label for="testoDomanda">Domanda:</label></b>
                     <input type="text" name="testoDomanda[]" required form="invio">
@@ -225,6 +228,33 @@ try {
                 <hr>
 
             </template>
+
+        </div>
+
+
+
+        <!-- Lista degli utenti da invitare -->
+        <div class="container text-center" style="max-width: 700px;">
+            <hr><br>
+            <b><h4>Lista degli Inviti</h4></b><br>
+            <p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l'invito di partecipazione al tuo sondaggio 
+            etichettando la relativa casella del checkbox accanto alle email</p><br>
+
+            <ul class="list-group">
+
+                <?php
+                // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+                while ($utenti = $res_utenti_invito->fetch()) {
+                    echo '
+                        <li class="list-group-item">
+                            <input class="form-check-input me-1" type="checkbox" value=' . $utenti['email'] . ' id="checkbox">
+                            <label class="form-check-label" for="checkbox">' . $utenti['email'] . '</label>
+                        </li>
+                    ';
+                }
+                ?>
+
+            </ul><br><br><br>
         </div>
 
 
