@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
+if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
   //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login_user.php');
   exit();
@@ -55,8 +55,10 @@ try {
       cursor: pointer;
     }
 
-    .white-text {
+    .footer-text {
       color: #FFF;
+      font-size: 12px;
+      font-style: italic;
     }
   </style>
 
@@ -158,9 +160,9 @@ try {
   </main>
 
 
-  <footer class="white-text">
+  <footer class="footer-text">
 
-    <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 20px 8px;">
+    <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
 
       <div class="container text-center">
         <div class="row align-items-start">

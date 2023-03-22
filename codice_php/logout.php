@@ -2,7 +2,8 @@
 
 session_start(); // Iniziamo la sessione
 
-unset($_SESSION['logged']);
+unset($_SESSION['loggedA']);
+unset($_SESSION['loggedU']);
 
 session_destroy(); // Eliminiamo la sessione corrente
 

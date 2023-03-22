@@ -1,8 +1,8 @@
 <?php
 
 session_start();
-if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
-    //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
+if ((!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) && (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true)) {
+    //Se nè l'utente nè l'azienda non sono settati o se hanno fatto il logout avviene il reindirizzato alla pagina di login
     header('Location: form_login_user.php');
     exit();
 }
@@ -55,8 +55,10 @@ try {
             cursor: pointer;
         }
 
-        .white-text {
+        .footer-text {
             color: #FFF;
+            font-size: 12px;
+            font-style: italic;
         }
     </style>
 </head>
@@ -240,35 +242,60 @@ try {
         <!-- Lista degli utenti da invitare -->
         <div class="container text-center" style="max-width: 700px;">
             <hr><br>
-            <b>
+            
                 <h4>Lista degli Inviti</h4>
                 </br><br>
-                <p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l'invito di partecipazione al tuo sondaggio
+
+                <!-- La generazione degli inviti è gestita in modo differente a seconda che il sondaggio venga creato da azienda o da utente -->
+                <?php
+
+                // Caso in cui il sondaggio viene creato da un utente:
+                if (isset($_SESSION['loggedU'])) {
+
+                    echo '<p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l\'invito di partecipazione al tuo sondaggio
                     etichettando la relativa casella del checkbox accanto alle email</p><br>
 
-                <ul class="list-group">
+                    <ul class="list-group">';
 
-                    <?php
-                    // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+                    //Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
                     while ($utenti = $res_utenti_invito->fetch()) {
                         echo '
                         <li class="list-group-item">
                             <input class="form-check-input me-1" type="checkbox" value=' . $utenti['email'] . ' id="checkbox">
                             <label class="form-check-label" for="checkbox">' . $utenti['email'] . '</label>
                         </li>
-                    ';
+                        ';
                     }
-                    ?>
+                    echo '</ul><br><br><br>';
+                }
 
-                </ul><br><br><br>
+                // Caso in cui il sondaggio viene creato da un azienda:
+                else {
+                    echo '
+                    <p>Non dimenticare di invitare gli utenti registrati nel sistema a partecipare al tuo nuovo sondaggio!<br>
+                    Premi il pulsante sottostante e verrà generata automaticamente una lista di utenti a cui verrà spedito l\'invito. 
+                    Gli utenti vengono selezionati in modo casuale.</p><br>
+
+                    <div><button class="btn my-4" type="submit">Invita Utenti</button></div>
+                    ';
+                }
+
+                ?>
+
+                
+
+
+
+
+
         </div>
 
     </main>
 
 
-    <footer class="white-text">
+    <footer class="footer-text">
 
-        <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 20px 8px;">
+        <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
 
             <div class="container text-center">
                 <div class="row align-items-start">

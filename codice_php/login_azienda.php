@@ -21,7 +21,8 @@ if (isset($_POST['codFiscale']) && isset($_POST['password'])) {
 
       if ($azienda != null) {
          session_start();
-         $_SESSION['logged'] = true;
+         unset($_SESSION['loggedU']); // Disattiviamo la variabile che controlla l'accesso dell'utente nel caso non dovesse essere stato effettuato il logout
+         $_SESSION['loggedA'] = true;
 
          $_SESSION['codFiscale'] = $azienda['codFiscale'];
          $_SESSION['nome'] = $azienda['nome'];

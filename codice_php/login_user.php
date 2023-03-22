@@ -21,7 +21,8 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
 
       if ($user != null) {
          session_start();
-         $_SESSION['logged'] = true;
+         unset($_SESSION['loggedA']); // Disattiviamo la variabile che controlla l'accesso dell'azienda nel caso non dovesse essere stato effettuato il logout
+         $_SESSION['loggedU'] = true;
 
          // Caso 1: Utente Admin
          if ($user['tipoAccesso'] == "admin") {
