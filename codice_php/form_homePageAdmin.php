@@ -85,50 +85,66 @@ try {
 
   <main>
 
-    <form>
+    <div>
+      <div class="container">
+        <div class="row align-items-start">
+          <!-- Riassunto dati Utente -->
+          <div class="col">
+            <b>
+              <h4 class="text-center">I tuoi dati</h4>
+            </b><br>
+            <p>
+              <?php
+              echo ("<b><p>Nome: " . $_SESSION['nome'] . "</p></b>");
+              echo ("<b><p>Cognome: " . $_SESSION['cognome'] . "</p></b>");
+              echo ("<b><p>Email: " . $_SESSION['emailAmministratore'] . "</p></b>");
+              echo ("<b><p>Punti Bonus: " . $_SESSION['totaleBonus'] . "</p></b>");
+              ?>
+            </p>
+          </div>
+          <!-- Visualizza Statistiche Sondaggi -->
+          <div class="col text-center">
+            <b>
+              <h4 class="text-center">Statistiche Sondaggi</h4>
+            </b>
+            <p>
+              <br><br>
+              <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
+              <a class="btn my-4" href=".php">Statistiche</a>
+            </p>
+          </div>
 
-      <!-- Riassunto dati Utente -->
-      <div>
-        <b>
-          <h4>I tuoi dati</h4>
-        </b>
-        <p>
-          <?php
-          echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
-          echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
-          echo ("<b><label>Email: " . $_SESSION['emailAmministratore'] . "</label></b><br>");
-          echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><hr>");
-          ?>
-        </p>
+        </div>
       </div>
+    </div>
 
 
 
-      <!-- Bottoni -->
-      <div class="container text-center">
-        <a class="btn my-2" href="#todo">Assegna Premio</a><br>
-        <a class="btn my-2" href="logout.php">Logout</a><br>
-      </div>
+    <!-- Bottoni -->
+    <div class="container text-center">
+      <a class="btn my-2" href="#todo">Assegna Premio</a><br>
+      <a class="btn my-2" href="logout.php">Logout</a><br>
+    </div>
 
 
-      <hr>
-      <div>
-        <h5><b>Lista degli inviti</b></h5><br>
-        <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
-          Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
-      </div><br>
+    <hr>
+    <div>
+      <h5><b>Lista degli inviti</b></h5><br>
+      <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
+        Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
+    </div><br>
 
 
 
-      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-      <div class="row row-cols-1 row-cols-md-3 g-4">
+    <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
 
-        <?php
-        // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-        while ($dati_sondaggi = $res_sondaggi->fetch()) {
+      <?php
+      // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+      while ($dati_sondaggi = $res_sondaggi->fetch()) {
 
-          // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-          echo '
+        // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+        echo '
           <div class="col">
             <div class="card text-center">
               <div class="card-body" style="height: 10rem;">
@@ -142,12 +158,11 @@ try {
               </div>
             </div>
           </div>';
-        }
-        ?>
+      }
+      ?>
 
-      </div>
+    </div>
 
-    </form>
     <br><br>
 
   </main>

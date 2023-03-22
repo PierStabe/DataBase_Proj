@@ -93,14 +93,25 @@ try {
                     <div class="col">
                         <b>
                             <h4 class="text-center">I tuoi dati</h4>
-                        </b>
+                        </b><br>
                         <p>
                             <?php
-                            echo ("<p>Nome:<b> " . $_SESSION['nome'] . "</b></p>");
-                            echo ("<p>Cognome:<b> " . $_SESSION['cognome'] . "</b></p>");
-                            echo ("<p>Email:<b> " . $_SESSION['email'] . "</b></p>");
-                            echo ("<p>Punti Bonus:<b> " . $_SESSION['totaleBonus'] . "</b></p>");
+                            echo ("<b><p>Nome: " . $_SESSION['nome'] . "</p></b>");
+                            echo ("<b><p>Cognome: " . $_SESSION['cognome'] . "</p></b>");
+                            echo ("<b><p>Email: " . $_SESSION['email'] . "</p></b>");
+                            echo ("<b><p>Punti Bonus: " . $_SESSION['totaleBonus'] . "</p></b>");
                             ?>
+                        </p>
+                    </div>
+                    <!-- Visualizza Statistiche Sondaggi -->
+                    <div class="col text-center">
+                        <b>
+                            <h4 class="text-center">Statistiche Sondaggi</h4>
+                        </b>
+                        <p>
+                            <br><br>
+                            <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
+                            <a class="btn my-4" href=".php">Statistiche</a>
                         </p>
                     </div>
                     <!-- Abbonamento a utente premium -->
@@ -126,8 +137,7 @@ try {
 
                                 <?php
                                 echo '
-                                    <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
-                                    <input type="text" name="maildelporcodio" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" disabled><br>
+                                    <input type="text" name="mail" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" readonly><br>
                                 ';
                                 ?>
                                 <b><label>50€ / anno</label></b>

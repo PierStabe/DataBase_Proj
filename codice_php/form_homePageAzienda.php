@@ -4,7 +4,7 @@ if (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true) {
   //Se l'azienda non è settata o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login_azienda.php');
   exit();
-} 
+}
 
 // Connetto il DB
 require_once('pdo.php');
@@ -84,43 +84,58 @@ try {
 
   <main>
 
-    <form>
+    <div>
+      <div class="container">
+        <div class="row align-items-start">
+          <!-- Riassunto dati Azienda -->
+          <div class="col">
+            <b>
+              <h4 class="text-center">I tuoi dati</h4>
+            </b><br>
+            <p>
+              <?php
+              echo ("<b><p>Codice Fiscale: " . $_SESSION['codFiscale'] . "</p></b>");
+              echo ("<b><p>Nome: " . $_SESSION['nome'] . "</p></b>");
+              echo ("<b><p>Sede: " . $_SESSION['sede'] . "</p></b>");
+              echo ("<b><p>Email: " . $_SESSION['email'] . "</p></b>");
+              ?>
+            </p>
+          </div>
+          <!-- Visualizza Statistiche Sondaggi -->
+          <div class="col text-center">
+            <b>
+              <h4 class="text-center">Statistiche Sondaggi</h4>
+            </b>
+            <p>
+              <br><br>
+              <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
+              <a class="btn my-4" href=".php">Statistiche</a>
+            </p>
+          </div>
 
-      <!-- Riassunto dati Azienda -->
-      <div>
-        <b>
-          <h4>I tuoi dati</h4>
-        </b>
-        <p>
-          <?php
-          echo ("<b><label>Codice Fiscale: " . $_SESSION['codFiscale'] . "</label></b><br>");
-          echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
-          echo ("<b><label>Sede: " . $_SESSION['sede'] . "</label></b><br>");
-          echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br><hr>");
-          ?>
-        </p>
+        </div>
       </div>
+    </div>
 
 
 
-      <!-- Bottoni -->
-      <div class="container text-center">
-        <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
-        <a class="btn my-2" href="">Statistiche miei sondaggi</a><br>
-        <a class="btn my-2" href="logout.php">Logout</a><br>
-      </div>
+    <!-- Bottoni -->
+    <div class="container text-center">
+      <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
+      <a class="btn my-2" href="logout.php">Logout</a><br>
+    </div>
 
 
 
-      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-      <div class="row row-cols-1 row-cols-md-3 g-4">
+    <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+    <div class="row row-cols-1 row-cols-md-3 g-4">
 
-        <?php
-        // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-        while ($dati_sondaggi = $res_sondaggi->fetch()) {
+      <?php
+      // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+      while ($dati_sondaggi = $res_sondaggi->fetch()) {
 
-          // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-          echo '
+        // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+        echo '
           <div class="col">
             <div class="card text-center">
               <div class="card-body" style="height: 10rem;">
@@ -133,12 +148,11 @@ try {
               </div>
             </div>
           </div>';
-        }
-        ?>
+      }
+      ?>
 
-      </div>
+    </div>
 
-    </form>
     <br><br>
 
   </main>
