@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 require_once('pdo.php');
 
 try {
@@ -62,26 +62,31 @@ try {
       header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
    }
 
+   if(isset($_SESSION['loggedPremium']) === true) {
+      //header("Location:pdo.php");
+      
+      //INVITO DA SONDAGGIO PREMIUM
+      if (isset($_POST['utenteInvitato'])) {
 
-   //INVITO DA SONDAGGIO PREMIUM
-   if (isset($_POST['utenteInvitato'])) {
+         try {
+            for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-      try {
-         for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
+               $inviti->execute();
 
-            $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
-            $inviti->execute();
-
+            }
+         } catch (PDOException $e) {
+            echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+            exit();
          }
-      } catch (PDOException $e) {
-         echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-         exit();
+
+      } else {
+         header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
       }
 
-   } else {
-      header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
+   }else{
+      header("Location:prove.php");
    }
-
 
 
 

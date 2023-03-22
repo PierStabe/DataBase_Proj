@@ -4,7 +4,7 @@ if (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true) {
   //Se l'azienda non è settata o se ha fatto il logout avviene il reindirizzato alla pagina di login
   header('Location: form_login_azienda.php');
   exit();
-}
+} 
 
 // Connetto il DB
 require_once('pdo.php');
