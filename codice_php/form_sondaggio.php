@@ -87,29 +87,30 @@ try {
 
     <main>
 
-        <!-- Sezione relativa agli attributi del sondaggio -->
         <div class="container text-center" style="max-width: 700px;">
-            <form class="attributiSondaggio" action="creaSondaggio.php" method="POST">
+
+            <!-- Sezione relativa a attributi del sondaggio e inserimento delle domande e risposte del sondaggio -->
+            <form action="creaSondaggio.php" method="post"><br>
 
                 <b><label for="titoloSondaggio">Titolo</label></b><br>
-                <input type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 300px;" required><br><br>
+                <input type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 300px;" required form="invio"><br><br>
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
-                <input type="date" name="dataChiusura" id="dataChiusura" style="width: 300px;"><br><br>
+                <input type="date" name="dataChiusura" id="dataChiusura" style="width: 300px;" required form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
-                <input type="number" name="maxUtenti" id="maxUtenti" min=1 max=20 style="width: 300px;"><br><br>
+                <input type="number" name="maxUtenti" id="maxUtenti" min=1 max=20 style="width: 300px;" required form="invio"><br><br>
 
                 <b><label for="parolaChiaveDominio">Dominio</label></b><br>
-                <input list="dominio" id="parolaChiaveDominio" name="parolaChiaveDominio" style="width: 300px;">
+                <input list="dominio" id="parolaChiaveDominio" name="parolaChiaveDominio" style="width: 300px;" required form="invio">
                 <datalist id="dominio">
 
                     <?php
                     // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
                     while ($dominio = $res_domini->fetch()) {
                         echo '
-                        <option value=' . $dominio['parolaChiave'] . '>
-                        ';
+                            <option value=' . $dominio['parolaChiave'] . '>
+                            ';
                     }
                     ?>
 
@@ -118,22 +119,15 @@ try {
                 <b><label for="descrizioneDominio">Descrizione breve del sondaggio</label></b><br>
                 <textarea name="descrizioneDominio" id="descrizioneDominio" cols="60" rows="3"></textarea><br><br>
 
-                <input class="btn" type="submit" value="Crea struttura"><br><br>
-
-            </form>
-        </div>
 
 
-        <div class="container text-center" style="max-width: 700px;">
+                <hr>
+                <div>
+                    <p>Una volta creata la struttura del sondaggio, Inserisci nel form seguente le domande che vuoi aggiungere al tuo sondaggio!<br>
+                        Puoi inserire domande a risposta chiusa o a risposta aperta e assegnare un punteggio a ciascuna domanda</p>
+                </div>
 
-            <hr>
-            <div>
-                <p>Una volta creata la struttura del sondaggio, Inserisci nel form seguente le domande che vuoi aggiungere al tuo sondaggio!<br>
-                    Puoi inserire domande a risposta chiusa o a risposta aperta e assegnare un punteggio a ciascuna domanda</p>
-            </div>
 
-            <!-- Sezione relativa all'inserimento delle domande e risposte del sondaggio -->
-            <form action="creaSondaggio.php" method="post" id="invio"><br>
 
                 <div class="domanda">
                     <b><label for="testoDomanda">Domanda:</label></b>
@@ -182,10 +176,11 @@ try {
                 <form id="domande-form">
                     <div id="domande-container"></div>
                     <button class="btn my-2" type="button" onclick="aggiungiDomanda()">Aggiungi domanda</button><br>
-                    <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
                 </form>
 
             </form>
+
+
 
             <!-- Template clonato alla pressione del pulsante "Aggiungi domanda", gestito nel file script.js -->
             <template id="domanda-template"><br>
@@ -242,53 +237,59 @@ try {
         <!-- Lista degli utenti da invitare -->
         <div class="container text-center" style="max-width: 700px;">
             <hr><br>
-            
-                <h4>Lista degli Inviti</h4>
-                </br><br>
 
-                <!-- La generazione degli inviti è gestita in modo differente a seconda che il sondaggio venga creato da azienda o da utente -->
-                <?php
+            <h4>Lista degli Inviti</h4>
+            </br><br>
 
-                // Caso in cui il sondaggio viene creato da un utente:
-                if (isset($_SESSION['loggedU'])) {
+            <!-- La generazione degli inviti è gestita in modo differente a seconda che il sondaggio venga creato da azienda o da utente -->
+            <?php
 
-                    echo '<p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l\'invito di partecipazione al tuo sondaggio
+            // Caso in cui il sondaggio viene creato da un utente:
+            if (isset($_SESSION['loggedU'])) {
+
+                echo '<p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l\'invito di partecipazione al tuo sondaggio
                     etichettando la relativa casella del checkbox accanto alle email</p><br>
 
                     <ul class="list-group">';
 
-                    //Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-                    while ($utenti = $res_utenti_invito->fetch()) {
-                        echo '
+                //Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+                while ($utenti = $res_utenti_invito->fetch()) {
+                    echo '
                         <li class="list-group-item">
                             <input class="form-check-input me-1" type="checkbox" value=' . $utenti['email'] . ' id="checkbox">
                             <label class="form-check-label" for="checkbox">' . $utenti['email'] . '</label>
                         </li>
                         ';
-                    }
-                    echo '</ul><br><br><br>';
                 }
+                echo '</ul><br><br><br>';
+            }
 
-                // Caso in cui il sondaggio viene creato da un azienda:
-                else {
-                    echo '
+            // Caso in cui il sondaggio viene creato da un azienda:
+            else {
+                echo '
                     <p>Non dimenticare di invitare gli utenti registrati nel sistema a partecipare al tuo nuovo sondaggio!<br>
                     Premi il pulsante sottostante e verrà generata automaticamente una lista di utenti a cui verrà spedito l\'invito. 
                     Gli utenti vengono selezionati in modo casuale.</p><br>
 
                     <div><button class="btn my-4" type="submit">Invita Utenti</button></div>
                     ';
-                }
+            }
 
-                ?>
-
-                
-
-
-
+            ?>
 
 
         </div>
+
+
+
+        <hr>
+
+        <form action="creaSondaggio.php" id="invio" method="post">
+            <div class="container text-center" style="max-width: 700px;">
+            <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
+        </div>
+        </form>
+        
 
     </main>
 
