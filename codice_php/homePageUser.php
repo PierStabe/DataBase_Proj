@@ -2,8 +2,10 @@
 
 require_once('pdo.php');
 
-$emailUtente = $_POST['mail'];
-echo 'email: ' . $emailUtente . '';
+$mail = $_POST['maildelporcodio'];
+$carta = $_POST['numCarta'];
+echo 'email: ' . $mail . '';
+echo 'carta: ' . $carta . '';
 
 // Creazione di un nuovo utente premium che ha sottoscritto l'abbonamento
 if (isset($_POST["creaAbbonamento"])) {

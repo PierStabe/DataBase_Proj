@@ -124,8 +124,12 @@ try {
 
                                 <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
 
-                                <input type="email" name="mail" id="mail" style="width: 300px;" value="<?php echo '' . $_SESSION['email'] . ''; ?>" disabled form="nuovoPremium"><br>
-
+                                <?php
+                                echo '
+                                    <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
+                                    <input type="text" name="maildelporcodio" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" disabled><br>
+                                ';
+                                ?>
                                 <b><label>50€ / anno</label></b>
 
                                 <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
