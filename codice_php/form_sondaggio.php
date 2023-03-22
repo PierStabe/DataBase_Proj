@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-if ((!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) && (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true)) {
+if ((!isset($_SESSION['loggedPremium']) || $_SESSION['loggedPremium'] !== true) && (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true)) {
     //Se nè l'utente nè l'azienda non sono settati o se hanno fatto il logout avviene il reindirizzato alla pagina di login
     header('Location: form_login_user.php');
     exit();
@@ -243,7 +243,7 @@ try {
             <?php
 
             // Caso in cui il sondaggio viene creato da un utente:
-            if (isset($_SESSION['loggedU'])) {
+            if (isset($_SESSION['loggedPremium'])) {
 
                 echo '<p>Ecco la lista degli utenti registrati nel sistema!<br>Seleziona gli utenti a cui spedire l\'invito di partecipazione al tuo sondaggio
                     etichettando la relativa casella del checkbox accanto alle email</p><br>
