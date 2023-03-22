@@ -12,12 +12,10 @@ require_once('pdo.php');
 
 // Estraggo i domini già registrati e gli utenti per gli inviti
 try {
-    $sql_dominio = "SELECT parolaChiave FROM DOMINIO";
-    $res_domini = $pdo->prepare($sql_dominio);
+    $res_domini = $pdo->prepare("SELECT parolaChiave FROM DOMINIO");
     $res_domini->execute();
 
-    $sql_utenti_invito = "SELECT email FROM UTENTE";
-    $res_utenti_invito = $pdo->prepare($sql_utenti_invito);
+    $res_utenti_invito = $pdo->prepare("SELECT email FROM UTENTE");
     $res_utenti_invito->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -254,10 +252,10 @@ try {
 
                 //Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
                 while ($utenti = $res_utenti_invito->fetch()) {
-                    echo '
+                    echo ' 
                         <li class="list-group-item">
-                            <input class="form-check-input me-1" type="checkbox" value=' . $utenti['email'] . ' id="checkbox">
-                            <label class="form-check-label" for="checkbox">' . $utenti['email'] . '</label>
+                            <input class="form-check-input me-1" type="checkbox" form="invio" name="utenteInvitato[]" value='.$utenti['email'].'></input>
+                            <label class="form-check-label" for="checkbox" form="invio">'.$utenti['email'].'</label>
                         </li>
                         ';
                 }
