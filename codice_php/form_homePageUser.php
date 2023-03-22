@@ -86,88 +86,83 @@ try {
 
     <main>
 
-        <form>
-
-            <div>
-                <div class="container">
-                    <div class="row align-items-start">
-                        <!-- Riassunto dati Utente -->
-                        <div class="col">
+        <div>
+            <div class="container">
+                <div class="row align-items-start">
+                    <!-- Riassunto dati Utente -->
+                    <div class="col">
+                        <b>
+                            <h4 class="text-center">I tuoi dati</h4>
+                        </b>
+                        <p>
+                            <?php
+                            echo ("<p>Nome:<b> " . $_SESSION['nome'] . "</b></p>");
+                            echo ("<p>Cognome:<b> " . $_SESSION['cognome'] . "</b></p>");
+                            echo ("<p>Email:<b> " . $_SESSION['email'] . "</b></p>");
+                            echo ("<p>Punti Bonus:<b> " . $_SESSION['totaleBonus'] . "</b></p>");
+                            ?>
+                        </p>
+                    </div>
+                    <!-- Abbonamento a utente premium -->
+                    <div class="col">
+                        <div class="text-center">
                             <b>
-                                <h4 class="text-center">I tuoi dati</h4>
+                                <h4>Diventa utente premium</h4>
                             </b>
-                            <p>
-                                <?php
-                                echo ("<p>Nome:<b> " . $_SESSION['nome'] . "</b></p>");
-                                echo ("<p>Cognome:<b> " . $_SESSION['cognome'] . "</b></p>");
-                                echo ("<p>Email:<b> " . $_SESSION['email'] . "</b></p>");
-                                echo ("<p>Punti Bonus:<b> " . $_SESSION['totaleBonus'] . "</b></p>");
-                                ?>
-                            </p>
-                        </div>
-                        <!-- Abbonamento a utente premium -->
-                        <div class="col">
-                            <div class="text-center">
-                                <b>
-                                    <h4>Diventa utente premium</h4>
-                                </b>
 
-                                <small>Crea nuovi sondaggi e invita tutte le persone che vuoi a prenderne parte!</small>
+                            <small>Crea nuovi sondaggi e invita tutte le persone che vuoi a prenderne parte!</small>
+                        </div>
+
+                        <form action="homePageUser.php" id="nuovoPremium" method="POST">
+                            <div class="container text-center">
+
+                                <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
+                                <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
+
+                                <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
+                                <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
+
+                                <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
+
+                                <input type="email" name="mail" id="mail" style="width: 300px;" value="<?php echo '' . $_SESSION['email'] . ''; ?>" disabled form="nuovoPremium"><br>
+
+                                <b><label>50€ / anno</label></b>
+
+                                <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
                             </div>
+                        </form>
 
-                            <form action="homePageUser.php" id="nuovoPremium" method="POST">
-                                <div class="container text-center">
-
-                                    <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
-                                    <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
-
-                                    <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
-                                    <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
-
-                                    <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
-                                    <select name="mail" id="mail" style="width: 300px;" required>
-                                        <?php
-                                        echo '<option value="user">' . $_SESSION['email'] . '</option>';
-                                        ?>
-                                    </select><br><br>
-
-                                    <b><label>50€ / anno</label></b>
-
-                                    <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI">
-                                </div>
-                            </form>
-
-                        </div>
                     </div>
                 </div>
             </div>
+        </div>
 
 
 
-            <!-- Bottoni -->
-            <div class="container text-center">
-                <a class="btn my-2" href="logout.php">Logout</a>
-            </div>
+        <!-- Bottoni -->
+        <div class="container text-center">
+            <a class="btn my-2" href="logout.php">Logout</a>
+        </div>
 
 
-            <hr>
-            <div>
-                <h5><b>Lista degli inviti</b></h5><br>
-                <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
-                    Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
-            </div><br>
+        <hr>
+        <div>
+            <h5><b>Lista degli inviti</b></h5><br>
+            <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
+                Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
+        </div><br>
 
 
 
-            <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-            <div class="row row-cols-1 row-cols-md-3 g-4">
+        <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+        <div class="row row-cols-1 row-cols-md-3 g-4">
 
-                <?php
-                // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-                while ($dati_sondaggi = $res_sondaggi->fetch()) {
+            <?php
+            // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+            while ($dati_sondaggi = $res_sondaggi->fetch()) {
 
-                    // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-                    echo '
+                // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+                echo '
                         <div class="col">
                             <div class="card text-center">
                                 <div class="card-body" style="height: 10rem;">
@@ -181,12 +176,11 @@ try {
                                 </div>
                             </div>
                         </div>';
-                }
-                ?>
+            }
+            ?>
 
-            </div>
+        </div>
 
-        </form>
         <br><br>
 
     </main>

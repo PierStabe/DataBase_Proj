@@ -24,16 +24,13 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          unset($_SESSION['loggedA']); // Disattiviamo la variabile che controlla l'accesso dell'azienda nel caso non dovesse essere stato effettuato il logout
          $_SESSION['loggedU'] = true;
 
-
          // Caso 1: Utente Admin
          if ($user['tipoAccesso'] == "admin") {
             $_SESSION['nome'] = $user['nome'];
             $_SESSION['cognome'] = $user['cognome'];
             $_SESSION['emailAmministratore'] = $user['emailAmministratore'];
             $_SESSION['totaleBonus'] = $user['totaleBonus'];
-
             $_SESSION['loggedAdmin'] = true;
-
             header("Location: form_homePageAdmin.php"); // L'utente viene indirizzato alla propria area homePage di utente Amministratore
          }
 
@@ -46,10 +43,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $_SESSION['dataInizioAbbonamento'] = $user['dataInizioAbbonamento'];
             $_SESSION['dataFineAbbonamento'] = $user['dataFineAbbonamento'];
             $_SESSION['numSondaggi'] = $user['numSondaggi'];
-
             $_SESSION['loggedPremium'] = true;
-
-
             header("Location: form_homePagePremium.php"); // L'utente viene indirizzato alla propria area homePage di utente Premium
          }
 
