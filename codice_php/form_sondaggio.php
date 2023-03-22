@@ -254,8 +254,8 @@ try {
                 while ($utenti = $res_utenti_invito->fetch()) {
                     echo ' 
                         <li class="list-group-item">
-                            <input class="form-check-input me-1" type="checkbox" form="invio" name="utenteInvitato[]" value='.$utenti['email'].'></input>
-                            <label class="form-check-label" for="checkbox" form="invio">'.$utenti['email'].'</label>
+                            <input class="form-check-input me-1" type="checkbox" form="invio" name="utenteInvitato[]" value=' . $utenti['email'] . '></input>
+                            <label class="form-check-label" for="checkbox" form="invio">' . $utenti['email'] . '</label>
                         </li>
                         ';
                 }
@@ -284,10 +284,10 @@ try {
 
         <form action="creaSondaggio.php" id="invio" method="post">
             <div class="container text-center" style="max-width: 700px;">
-            <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
-        </div>
+                <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
+            </div>
         </form>
-        
+
 
     </main>
 

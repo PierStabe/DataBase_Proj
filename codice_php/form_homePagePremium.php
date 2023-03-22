@@ -84,11 +84,6 @@ try {
   </header>
 
   <main>
-    <p>
-      <?php
-      echo ("<p>Benvenuto, " . $_SESSION['emailPremium'] . "!</p>");
-      ?>
-    </p>
 
     <form>
 

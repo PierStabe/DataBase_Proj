@@ -79,33 +79,67 @@ try {
         <h1 class="text-center">Benvenuto in Your Survey</h1>
         <hr>
         <p class="container text-center" style="max-width: 800px">Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere
-            scegliendolo tra la lista degli inviti</p>
+            scegliendolo tra la lista degli inviti</p><br>
 
     </header>
 
 
     <main>
-        <p>
-            <?php
-            echo ("<p>Benvenuto, " . $_SESSION['email'] . "!</p>");
-            ?>
-        </p>
 
         <form>
 
-            <!-- Riassunto dati Utente -->
             <div>
-                <b>
-                    <h4>I tuoi dati</h4>
-                </b>
-                <p>
-                    <?php
-                    echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
-                    echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
-                    echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
-                    echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><hr>");
-                    ?>
-                </p>
+                <div class="container">
+                    <div class="row align-items-start">
+                        <!-- Riassunto dati Utente -->
+                        <div class="col">
+                            <b>
+                                <h4 class="text-center">I tuoi dati</h4>
+                            </b>
+                            <p>
+                                <?php
+                                echo ("<p>Nome:<b> " . $_SESSION['nome'] . "</b></p>");
+                                echo ("<p>Cognome:<b> " . $_SESSION['cognome'] . "</b></p>");
+                                echo ("<p>Email:<b> " . $_SESSION['email'] . "</b></p>");
+                                echo ("<p>Punti Bonus:<b> " . $_SESSION['totaleBonus'] . "</b></p>");
+                                ?>
+                            </p>
+                        </div>
+                        <!-- Abbonamento a utente premium -->
+                        <div class="col">
+                            <div class="text-center">
+                                <b>
+                                    <h4>Diventa utente premium</h4>
+                                </b>
+
+                                <small>Crea nuovi sondaggi e invita tutte le persone che vuoi a prenderne parte!</small>
+                            </div>
+
+                            <form action="homePageUser.php" id="nuovoPremium" method="POST">
+                                <div class="container text-center">
+
+                                    <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
+                                    <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
+
+                                    <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
+                                    <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
+
+                                    <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
+                                    <select name="mail" id="mail" style="width: 300px;" required>
+                                        <?php
+                                        echo '<option value="user">' . $_SESSION['email'] . '</option>';
+                                        ?>
+                                    </select><br><br>
+
+                                    <b><label>50€ / anno</label></b>
+
+                                    <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI">
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
             </div>
 
 
