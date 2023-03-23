@@ -117,29 +117,38 @@ try {
                 // Salvo l'id della domanda corrente
                 $domandaId = $domande['id'];
 
-                // TODO Per gestire la visualizzazione delle domande aperte o chiuse fare select in cui si guarda se l'id della domanda
-                // è dentro la tabella CHIUSA o APERTA e gestirla di conseguenza con i cicli IF
-
-                // Prelevo le possibili opzioni della domanda corrente
+                // Per gestire la visualizzazione delle domande aperte o chiuse controllo se l'id della domanda corrente si trova dentro la tabella delle domande chiuse
                 try {
-                    $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
-                    $res_risposte = $pdo->prepare($sql_risposte);
-                    $res_risposte->execute();
+                    $sql_tipoDomanda = "SELECT count(*) AS 'counter' FROM DOMANDA, CHIUSA WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND $domandaId = CHIUSA.idDomandaChiusa";
+                    $domadaChiusa = $pdo->prepare($sql_tipoDomanda);
+                    $domadaChiusa->execute();
                 } catch (PDOException $e) {
                     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
                     exit();
                 }
 
-                $ris = [];
-                $i = 0;
 
-                while ($risposte_possibili = $res_risposte->fetch()) {
-                    $ris[$i] = $risposte_possibili['testo'];
-                    $i++;
-                }
-                               
+                // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
+                $tipoDomanda = $domadaChiusa->fetch();
+                if ($tipoDomanda['counter'] == 1) {
+                    // Prelevo le possibili opzioni della domanda corrente
+                    try {
+                        $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
+                        $res_risposte = $pdo->prepare($sql_risposte);
+                        $res_risposte->execute();
+                    } catch (PDOException $e) {
+                        echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                        exit();
+                    }
 
-                echo '
+                    $ris = [];
+                    $i = 0;
+                    while ($risposte_possibili = $res_risposte->fetch()) {
+                        $ris[$i] = $risposte_possibili['testo'];
+                        $i++;
+                    }
+
+                    echo '
                     <br> 
                     <div class="card container" style="width: 50rem;">
                         <div class="card-body">
@@ -161,6 +170,26 @@ try {
                         </div>
                     </div>                        
                 ';
+                }
+
+                // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
+                else {
+                    // Stampo la text area                    
+                    echo '
+                    <br> 
+                    <div class="card container" style="width: 50rem;">
+                        <div class="card-body">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>
+                            <p class="card-text">
+
+                                <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
+                                <textarea id="rispostaAperta" name="rispostaAperta" rows="5" cols="98"></textarea>
+                                
+                            </p>
+                        </div>
+                    </div>                        
+                ';
+                }
             }
             ?>
 
