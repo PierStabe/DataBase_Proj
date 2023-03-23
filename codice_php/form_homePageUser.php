@@ -186,7 +186,9 @@ try {
                         }
                         ?>
                     </ul>
-                </div><br><br>
+                </div><br>
+
+                <input class="btn my-2 mx-3" type="submit" name="confermaInteressi" value="Conferma Interessi" form="dominioInteresse"><br><br>
             </div>
         </form>
 

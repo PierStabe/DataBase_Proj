@@ -14,7 +14,7 @@ require_once('pdo.php');
 try {
 
    if (isset($_POST['titoloSondaggio'])) {
-      // TODO richiamo stored procedure
+      // TODO richiamo stored procedure per creare la struttura del sondaggio
    }
 
 
