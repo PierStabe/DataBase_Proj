@@ -2,6 +2,15 @@
 session_start();
 require_once('pdo.php');
 
+// if($_SESSION['loggedPremium'] === true) {
+
+// // echo 'premium : ' .$_SESSION['loggedPremium'];
+// // echo 'azienda : ' .$_SESSION['loggedA'];
+
+// } else {
+//    header("Location:prove.php");
+// }
+
 try {
 
    if (isset($_POST['titoloSondaggio'])) {
@@ -62,14 +71,62 @@ try {
       header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
    }
 
-   if(isset($_SESSION['loggedPremium']) === true) {
-      //header("Location:pdo.php");
-      
-      //INVITO DA SONDAGGIO PREMIUM
-      if (isset($_POST['utenteInvitato'])) {
+
+   try {
+
+      if (isset($_SESSION['loggedPremium']) === true) {
+
+         //INVITO DA SONDAGGIO PREMIUM
+         if (isset($_POST['utenteInvitato'])) {
+
+            try {
+               for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
+
+                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
+                  $inviti->execute();
+
+               }
+            } catch (PDOException $e) {
+               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+               exit();
+            }
+
+         } else {
+            header("Location:form_sondaggio.php");
+         }
+
+      } else {
+
+         $dominio = $_POST['parolaChiaveDominio'];
 
          try {
-            for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
+            $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = ".$dominio.");");
+            $emailInteressati->execute();
+         } catch (PDOException $e) {
+            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+            exit();
+         }
+
+         $array = [];
+         $i = 0;
+         while ($emailI = $emailInteressati->fetch()) {
+            $array[$i] = $emailI['emailUtente'];
+            $i++;
+         }
+
+
+
+         // It returns array of random keys
+         $keys = array_rand($array, $_POST['maxUtenti']);
+         $emailsRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
+
+         // Display the array element
+         echo $arr[$keys[0]] . " " . $arr[$keys[1]];
+
+
+
+         try {
+            for ($i = 0; $i < $_POST['maxUtenti']; $i++) {
 
                $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
                $inviti->execute();
@@ -80,18 +137,14 @@ try {
             exit();
          }
 
-      } else {
-         header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
+
+         //header("Location:prove.php");
       }
 
-   }else{
-      header("Location:prove.php");
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+      exit();
    }
-
-
-
-
-   header("Location:form_sondaggio.php");
 
 
 } catch (PDOException $e) {
