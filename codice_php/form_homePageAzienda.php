@@ -127,6 +127,14 @@ try {
 
 
 
+    <hr>
+
+
+
+    <div>
+      <h5><b>Sondaggi creati</b></h5><br>
+      <p>Nell'area sottostante puoi trovare la lista dei sondaggi creati.</p><br>
+    </div><br>
     <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
     <div class="row row-cols-1 row-cols-md-3 g-4">
 

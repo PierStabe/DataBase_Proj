@@ -9,12 +9,16 @@ if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
 // Connetto il DB
 require_once('pdo.php');
 
-// Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
 try {
-
+  // Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
   $sql_sondaggi = "SELECT titolo, codice, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
   $res_sondaggi = $pdo->prepare($sql_sondaggi);
   $res_sondaggi->execute();
+
+  // Estraggo i dati dei domini per mostrarli all'utente nella lista
+  $sql_domini = "SELECT parolaChiave FROM DOMINIO";
+  $res_domini = $pdo->prepare($sql_domini);
+  $res_domini->execute();
 } catch (PDOException $e) {
   echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
   exit();
@@ -128,6 +132,36 @@ try {
       <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
       <a class="btn my-2" href="logout.php">Logout</a><br>
     </div>
+
+
+
+    <hr>
+    <form action="homePageUser.php" id="dominioInteresse" method="POST">
+      <div>
+        <!-- Sezione Domini di Interesse -->
+        <h5><b>I Miei Interessi</b></h5><br>
+        <p>Seleziona i domini che preferisci per ricevere inviti di partecipazione a sondaggi di tuo interesse!</p><br>
+
+        <div>
+          <ul class="list-group">
+
+            <?php
+            //Prendo i domini da $res_domini (estratto con query iniziale)
+            while ($domini = $res_domini->fetch()) {
+              echo ' 
+                <li class="list-group-item">
+                  <input class="form-check-input me-1" type="checkbox" form="dominioInteresse" name="dominioSelezionato[]" value=' . $domini['parolaChiave'] . '></input>
+                  <label class="form-check-label" for="checkbox" form="dominioInteresse">' . $domini['parolaChiave'] . '</label>
+                </li>
+              ';
+            }
+            ?>
+          </ul>
+        </div><br><br>
+      </div>
+    </form>
+
+
 
     <hr>
     <div>
