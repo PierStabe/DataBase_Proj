@@ -117,44 +117,79 @@ try {
                 // Salvo l'id della domanda corrente
                 $domandaId = $domande['id'];
 
-                // TODO Per gestire la visualizzazione delle domande aperte o chiuse fare select in cui si guarda se l'id della domanda
-                // è dentro la tabella CHIUSA o APERTA e gestirla di conseguenza con i cicli IF
-
-                // Prelevo le possibili opzioni della domanda corrente
+                // Per gestire la visualizzazione delle domande aperte o chiuse controllo se l'id della domanda corrente si trova dentro la tabella delle domande chiuse
                 try {
-                    $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
-                    $res_risposte = $pdo->prepare($sql_risposte);
-                    $res_risposte->execute();
+                    $sql_tipoDomanda = "SELECT count(*) AS 'counter' FROM DOMANDA, CHIUSA WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND $domandaId = CHIUSA.idDomandaChiusa";
+                    $domadaChiusa = $pdo->prepare($sql_tipoDomanda);
+                    $domadaChiusa->execute();
                 } catch (PDOException $e) {
                     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
                     exit();
                 }
 
-                $risposte = $res_risposte->fetch();
 
-                echo '<p>' . $risposte . '</p>'; // TODO
+                // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
+                $tipoDomanda = $domadaChiusa->fetch();
+                if ($tipoDomanda['counter'] == 1) {
+                    // Prelevo le possibili opzioni della domanda corrente
+                    try {
+                        $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
+                        $res_risposte = $pdo->prepare($sql_risposte);
+                        $res_risposte->execute();
+                    } catch (PDOException $e) {
+                        echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                        exit();
+                    }
 
-                echo '
+                    $ris = [];
+                    $i = 0;
+                    while ($risposte_possibili = $res_risposte->fetch()) {
+                        $ris[$i] = $risposte_possibili['testo'];
+                        $i++;
+                    }
+
+                    echo '
                     <br> 
                     <div class="card container" style="width: 50rem;">
                         <div class="card-body">
                             <p class="card-text"><b>' . $domande['testo'] . '</b></p>
                             <p class="card-text">
-                                <input type="radio" id="btnOpzione1" value="' . $risposte[0] . ' name="btnOpzione1"">
-                                <label for="btnOpzione1">' . $risposte[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione2" value="' . $risposte[1] . ' name="btnOpzione2"">
-                                <label for="btnOpzione2">' . $risposte[1] . '</label><br>
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $risposte[2] . ' name="btnOpzione3"">
-                                <label for="btnOpzione3">' . $risposte[2] . '</label><br>
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $risposte[3] . ' name="btnOpzione4"">
-                                <label for="btnOpzione4">' . $risposte[3] . '</label><br>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[2] . '</label><br>
+
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[3] . '</label><br>
                             </p>
                         </div>
                     </div>                        
                 ';
+                }
+
+                // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
+                else {
+                    // Stampo la text area                    
+                    echo '
+                    <br> 
+                    <div class="card container" style="width: 50rem;">
+                        <div class="card-body">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>
+                            <p class="card-text">
+
+                                <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
+                                <textarea id="rispostaAperta" name="rispostaAperta" rows="5" cols="98"></textarea>
+                                
+                            </p>
+                        </div>
+                    </div>                        
+                ';
+                }
             }
             ?>
 
