@@ -130,9 +130,14 @@ try {
                     exit();
                 }
 
-                $risposte = $res_risposte->fetch();
+                $ris = [];
+                $i = 0;
 
-                echo '<p>' . $risposte . '</p>'; // TODO
+                while ($risposte_possibili = $res_risposte->fetch()) {
+                    $ris[$i] = $risposte_possibili['testo'];
+                    $i++;
+                }
+                               
 
                 echo '
                     <br> 
@@ -140,17 +145,18 @@ try {
                         <div class="card-body">
                             <p class="card-text"><b>' . $domande['testo'] . '</b></p>
                             <p class="card-text">
-                                <input type="radio" id="btnOpzione1" value="' . $risposte[0] . ' name="btnOpzione1"">
-                                <label for="btnOpzione1">' . $risposte[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione2" value="' . $risposte[1] . ' name="btnOpzione2"">
-                                <label for="btnOpzione2">' . $risposte[1] . '</label><br>
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $risposte[2] . ' name="btnOpzione3"">
-                                <label for="btnOpzione3">' . $risposte[2] . '</label><br>
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $risposte[3] . ' name="btnOpzione4"">
-                                <label for="btnOpzione4">' . $risposte[3] . '</label><br>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[2] . '</label><br>
+
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="btnOpzione"/>
+                                <label for="btnOpzione">' . $ris[3] . '</label><br>
                             </p>
                         </div>
                     </div>                        
