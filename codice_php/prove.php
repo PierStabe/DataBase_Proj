@@ -3,72 +3,77 @@
 session_start();
 require_once('pdo.php');
 
-// echo 'tipo : ' .$_SESSION['loggedA'];
-// echo 'domanda : ';
-
-
-// $dominio = $_POST['parolaChiaveDominio'];
-
-$dominio = 'Calcio';
-
+// Estraggo i domini già registrati e gli utenti per gli inviti
 try {
-    $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $dominio . "'");
-    $emailInteressati->execute();
+    $res_domini = $pdo->prepare("SELECT parolaChiave FROM DOMINIO");
+    $res_domini->execute();
+
+    $res_utenti_invito = $pdo->prepare("SELECT email FROM UTENTE");
+    $res_utenti_invito->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
 }
 
-$arrayEmail = [];
-$i = 0;
-while ($email = $emailInteressati->fetch()) {
-    $arrayEmail[$i] = $email['emailUtente'];
-    $i++;
-}
-
-for ($i = 0; $i < count($arrayEmail); $i++) {
-
-    //echo 'email : ' .$arrayEmail[$i];
-
-}
-
-// $_POST['maxUtenti']
-
-$numInvitati = 3;
-
-
-if ($numInvitati < count($arrayEmail)) {
-    // It returns array of random keys
-    $emailsRandom = array_rand($arrayEmail, $numInvitati);
-
-
-
-    // for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
-
-
-    try {
-        for ($i = 0; $i < count($emailsRandom); $i++) {
-
-            // $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailsRandom[$i]] . "', 1);");
-            // $inviti->execute();
-            echo 'email : ' . $arrayEmail[$emailsRandom[$i]];
-
-        }
-    } catch (PDOException $e) {
-        echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-        exit();
-    }
-
-} else {
-    //echo 'else';
-
-    for ($i = 0; $i < count($arrayEmail); $i++) {
-
-        $inviti = $pdo->prepare("CALL InserisciInvito('" .$arrayEmail[$i]. "', 1);");
-        $inviti->execute();
-        //echo 'email : ' . $arrayEmail[$emailsRandom[$i]];
-
-    }
-}
-
 ?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+
+    <script>
+        function riempiDescrizione() {
+            var select = document.getElementById("parolaChiaveDominio");
+            
+            document.cookie = 'variabile='+select.value;
+            
+            //var valoreOpzione = select.value;
+            
+            <?php
+            $x = $_COOKIE['variabile'];
+            $result = $pdo->prepare("SELECT descrizione FROM DOMINIO WHERE parolaChiave = '" .$x. "';");
+            $result->execute();
+
+            $row = $result->fetch();
+            $valore = $row['descrizione'];
+            //$valore = 'comdoo';
+
+            ?>
+            var input = document.getElementById("descrizioneDominio");
+
+            input.value = "<?php echo $valore; ?>";
+        }
+    </script> 
+</head>
+
+<body>
+    <b><label for="parolaChiaveDominio">Dominio</label></b><br>
+    <input list="dominio" id="parolaChiaveDominio" name="parolaChiaveDominio" style="width: 300px;"
+        onchange="riempiDescrizione()" required form="invio">
+    <datalist id="dominio">
+
+        <?php
+        // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
+        while ($dominio = $res_domini->fetch()) {
+            echo '
+                <option value=' . $dominio['parolaChiave'] . '>
+            ';
+        }
+        ?>
+
+    </datalist><br><br>
+
+    <b><label for="descrizioneDominio">Descrizione breve del sondaggio</label></b><br>
+    <textarea name="descrizioneDominio" id="descrizioneDominio" cols="60" rows="3"></textarea><br><br>
+</body>
+
+</html>
