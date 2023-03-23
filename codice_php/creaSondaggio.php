@@ -72,61 +72,17 @@ try {
    }
 
 
+
+   //INSERIMENTO DEGLI INIVITI
+
+
    try {
 
       if (isset($_SESSION['loggedPremium']) === true) {
 
          //INVITO DA SONDAGGIO PREMIUM
-         if (isset($_POST['utenteInvitato'])) {
-
-            try {
-               for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
-
-                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
-                  $inviti->execute();
-
-               }
-            } catch (PDOException $e) {
-               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
-               exit();
-            }
-
-         } else {
-            header("Location:form_sondaggio.php");
-         }
-
-      } else {
-
-         $dominio = $_POST['parolaChiaveDominio'];
-
          try {
-            $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = ".$dominio.");");
-            $emailInteressati->execute();
-         } catch (PDOException $e) {
-            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-            exit();
-         }
-
-         $array = [];
-         $i = 0;
-         while ($emailI = $emailInteressati->fetch()) {
-            $array[$i] = $emailI['emailUtente'];
-            $i++;
-         }
-
-
-
-         // It returns array of random keys
-         $keys = array_rand($array, $_POST['maxUtenti']);
-         $emailsRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
-
-         // Display the array element
-         echo $arr[$keys[0]] . " " . $arr[$keys[1]];
-
-
-
-         try {
-            for ($i = 0; $i < $_POST['maxUtenti']; $i++) {
+            for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
                $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
                $inviti->execute();
@@ -138,8 +94,58 @@ try {
          }
 
 
-         //header("Location:prove.php");
+         header("Location:form_sondaggio.php");
+
+
+      } else {
+
+         try {
+            $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $_POST['parolaChiaveDominio'] . "'");
+            $emailInteressati->execute();
+         } catch (PDOException $e) {
+            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+            exit();
+         }
+
+         $arrayEmail = [];
+         $i = 0;
+         while ($email = $emailInteressati->fetch()) {
+            $arrayEmail[$i] = $email['emailUtente'];
+            $i++;
+         }
+
+
+         if ($_POST['maxUtenti'] < count($arrayEmail)) { //se il numero di partecipanti con quell'interesse < numero di utenti che hanno quell'interesse [prendi in modo random]
+
+            $emailRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
+
+            try {
+               for ($i = 0; $i < count($emailRandom); $i++) {
+
+                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', 1);");
+                  $inviti->execute();
+
+               }
+            } catch (PDOException $e) {
+               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+               exit();
+            }
+
+         } else {
+
+            for ($i = 0; $i < count($arrayEmail); $i++) {
+
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', 1);");
+               $inviti->execute();
+
+            }
+
+         }
+
       }
+
+
+      header("Location:form_sondaggio.php");
 
    } catch (PDOException $e) {
       echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());

@@ -49,9 +49,9 @@ if ($numInvitati < count($arrayEmail)) {
     try {
         for ($i = 0; $i < count($emailsRandom); $i++) {
 
-            $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailsRandom[$i]] . "', 1);");
-            $inviti->execute();
-            //echo 'email : ' . $arrayEmail[$emailsRandom[$i]];
+            // $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailsRandom[$i]] . "', 1);");
+            // $inviti->execute();
+            echo 'email : ' . $arrayEmail[$emailsRandom[$i]];
 
         }
     } catch (PDOException $e) {
