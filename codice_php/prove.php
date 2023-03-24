@@ -1,15 +1,14 @@
 <?php
 
-session_start();
+//session_start();
 require_once('pdo.php');
 
 // Estraggo i domini già registrati e gli utenti per gli inviti
 try {
-    $res_domini = $pdo->prepare("SELECT parolaChiave FROM DOMINIO");
-    $res_domini->execute();
+    $dominio = $pdo->prepare("SELECT * FROM DOMINIO");
+    $dominio->execute();
 
-    $res_utenti_invito = $pdo->prepare("SELECT email FROM UTENTE");
-    $res_utenti_invito->execute();
+
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -30,30 +29,68 @@ try {
 
 
 
-    <script>
+    <!-- <script>
+
         function riempiDescrizione() {
+
             var select = document.getElementById("parolaChiaveDominio");
-            
-            document.cookie = 'variabile='+select.value;
-            
-            //var valoreOpzione = select.value;
-            
+
+            //document.cookie = 'variabile=' + select.value;
+
+            var valoreOpzione = select.value;
+
             <?php
-            $x = $_COOKIE['variabile'];
-            $result = $pdo->prepare("SELECT descrizione FROM DOMINIO WHERE parolaChiave = '" .$x. "';");
-            $result->execute();
 
-            $row = $result->fetch();
-            $valore = $row['descrizione'];
+            //$x = $_COOKIE['variabile'];
+            // $result = $pdo->prepare("SELECT descrizione FROM DOMINIO WHERE parolaChiave = '" +  valoreOpzione + "';");
+            // $result->execute();
+
+            // $row = $result->fetch();
+            // $valore = $row['descrizione'];
             //$valore = 'comdoo';
-
+            
             ?>
+
             var input = document.getElementById("descrizioneDominio");
 
             input.value = "<?php echo $valore; ?>";
         }
-    </script> 
+
+        
+    </script>  -->
+
+
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js" type="text/javascript"></script>
+    <script>
+        $(document).ready(function () {
+            $("#search-box").keyup(function () {
+                $.ajax({
+                    type: "POST",
+                    url: "readCountry.php",
+                    data: 'keyword=' + $(this).val(),
+                    beforeSend: function () {
+                        $("#search-box").css("background", "#FFF url(LoaderIcon.gif) no-repeat 165px");
+                    },
+                    success: function (data) {
+                        $("#suggesstion-box").show();
+                        $("#suggesstion-box").html(data);
+                        $("#search-box").css("background", "#FFF");
+                    }
+                });
+            });
+        });
+        function selectCountry(val) {
+            $("#search-box").val(val);
+            $("#suggesstion-box").hide();
+        }
+    </script>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+
 </head>
+
+
 
 <body>
     <b><label for="parolaChiaveDominio">Dominio</label></b><br>
@@ -71,6 +108,10 @@ try {
         ?>
 
     </datalist><br><br>
+
+
+
+
 
     <b><label for="descrizioneDominio">Descrizione breve del sondaggio</label></b><br>
     <textarea name="descrizioneDominio" id="descrizioneDominio" cols="60" rows="3"></textarea><br><br>

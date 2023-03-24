@@ -62,6 +62,31 @@ try {
     </style>
 
 
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#dominio").keyup(function () {        //
+                $.ajax({
+                    type: "POST",
+                    url: "ricercaDominio.php",
+                    data: 'keyword=' + $(this).val(),
+                    beforeSend: function () {
+                        $("#dominio").css("background", "#FFF no-repeat 165px");
+                    },
+                    success: function (data) {
+                        $("#descrizione").show();
+                        $("#descrizione").attr('value', data);
+                        if (data != '') {
+                            $("#descrizione").attr('readonly', data);
+                        }
+                        $("#dominio").css("background", "#FFF");
+                    }
+                });
+            });
+        });
+    </script>
+
+
 
 </head>
 
@@ -108,24 +133,11 @@ try {
                 <input type="number" name="maxUtenti" id="maxUtenti" min=1 max=20 style="width: 300px;" required
                     form="invio"><br><br>
 
-                <b><label for="parolaChiaveDominio">Dominio</label></b><br>
-                <input list="dominio" id="parolaChiaveDominio" name="parolaChiaveDominio" style="width: 300px;" required
-                    form="invio">
-                <datalist id="dominio">
-
-                    <?php
-                    // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-                    while ($dominio = $res_domini->fetch()) {
-                        echo '
-                            <option value=' . $dominio['parolaChiave'] . '>
-                            ';
-                    }
-                    ?>
-
-                </datalist><br><br>
-
-                <b><label for="descrizioneDominio">Descrizione breve del sondaggio</label></b><br>
-                <textarea name="descrizioneDominio" id="descrizioneDominio" cols="60" rows="3"></textarea><br><br>
+                <b><label for="dominio">Dominio</label></b><br>
+                <input type="text" name="dominio" id="dominio" style="width: 300px;" form="invio"/><br><br>
+                
+                <b><label for="descrizione">Descrizione dominio:</label></b> <br>
+                <input type="text" name="descrizione" id="descrizione" style="width:500px" form="invio"/><br><br>
 
 
 
