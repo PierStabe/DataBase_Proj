@@ -42,7 +42,7 @@ try {
                $domandaAzienda = $pdo->prepare("call InserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
                $domandaAzienda->execute();
             }
-            
+
             // Prendo l'ultimo id tramite l'output della store procedure
             $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
             $lastId = $row['lastId'];
@@ -72,35 +72,32 @@ try {
                $aperta->execute();
             }
          }
-
       } catch (PDOException $e) {
          echo ("[ERRORE] Dati sondaggio non estrapolati. Errore: " . $e->getMessage());
          exit();
       }
-
-      // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
-      if (isset($_SESSION['loggedPremium'])) {
-         header("Location:form_homePagePremium.php");
-      }
-      // Altrimenti alla homepage dell'azienda
-      else {
-         header("Location:form_homePageAzienda.php");
-      }
-
    } else {
       header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
    }
 
 
+   // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage 
+   if (isset($_SESSION['loggedPremium'])) {
+      header("Location:form_homePagePremium.php");
+   }
+   // Altrimenti alla homepage dell'azienda
+   else {
+      header("Location:form_homePageAzienda.php");
+   }
 
-   //INSERIMENTO DEGLI INIVITI
 
 
+   // INSERIMENTO DEGLI INIVITI
    try {
 
+      // Invito mandato da un utente premium
       if (isset($_SESSION['loggedPremium']) === true) {
 
-         //INVITO DA SONDAGGIO PREMIUM
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
@@ -111,10 +108,10 @@ try {
             echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
             exit();
          }
+      }
 
-
-         header("Location:form_sondaggio.php");
-      } else {
+      // Invito mandato da una azienda
+      else {
 
          try {
             $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $_POST['parolaChiaveDominio'] . "'");
@@ -131,14 +128,11 @@ try {
             $i++;
          }
 
-
          if ($_POST['maxUtenti'] < count($arrayEmail)) { //se il numero di partecipanti con quell'interesse < numero di utenti che hanno quell'interesse [prendi in modo random]
-
             $emailRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
 
             try {
                for ($i = 0; $i < count($emailRandom); $i++) {
-
                   $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', 1);");
                   $inviti->execute();
                }
@@ -155,9 +149,6 @@ try {
             }
          }
       }
-
-
-      header("Location:form_sondaggio.php");
    } catch (PDOException $e) {
       echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
       exit();
@@ -165,4 +156,15 @@ try {
 } catch (PDOException $e) {
    echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
    exit();
+}
+
+
+
+// Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
+if (isset($_SESSION['loggedPremium'])) {
+   header("Location:form_homePagePremium.php");
+}
+// Altrimenti alla homepage dell'azienda
+else {
+   header("Location:form_homePageAzienda.php");
 }
