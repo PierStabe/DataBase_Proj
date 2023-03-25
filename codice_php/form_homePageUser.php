@@ -16,10 +16,17 @@ try {
     $res_sondaggi = $pdo->prepare($sql_sondaggi);
     $res_sondaggi->execute();
 
-    // Estraggo i dati dei domini per mostrarli all'utente nella lista
-    $sql_domini = "SELECT parolaChiave FROM DOMINIO";
+    $mail = $_SESSION['email'];
+
+    // Estraggo i dati dei domini a cui l'utente non è interessato per mostrarli all'utente nella lista
+    $sql_domini = "SELECT parolaChiave FROM DOMINIO WHERE parolaChiave NOT IN (SELECT parolaChiaveDominio FROM INTERESSE WHERE (emailUtente = '$mail'))";
     $res_domini = $pdo->prepare($sql_domini);
     $res_domini->execute();
+
+    // Estraggo i dati dei domini di interesse dell'utente che ha fatto il login per mostrarglieli
+    $sql_interessi = "SELECT * FROM DOMINIO, INTERESSE WHERE parolaChiave = parolaChiaveDominio AND emailUtente = '$mail'";
+    $res_interessi = $pdo->prepare($sql_interessi);
+    $res_interessi->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -128,27 +135,27 @@ try {
                             <small>Crea nuovi sondaggi e invita tutte le persone che vuoi a prenderne parte!</small>
                         </div>
 
-                        <form action="homePageUser.php" id="nuovoPremium" method="POST">
-                            <div class="container text-center">
+                        <form action="homePageUser.php" id="nuovoPremium" method="POST"></form>
+                        <div class="container text-center">
 
-                                <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
-                                <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
+                            <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
+                            <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
 
-                                <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
-                                <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
+                            <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
+                            <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
 
-                                <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
+                            <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
 
-                                <?php
-                                echo '
-                                    <input type="text" name="mail" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" readonly><br>
+                            <?php
+                            echo '
+                                    <input type="text" name="mail" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" form="nuovoPremium" readonly><br>
                                 ';
-                                ?>
-                                <b><label>50€ / anno</label></b>
+                            ?>
+                            <b><label>50€ / anno</label></b>
 
-                                <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
-                            </div>
-                        </form>
+                            <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
+                        </div>
+
 
                     </div>
                 </div>
@@ -165,32 +172,62 @@ try {
 
 
         <hr>
-        <form action="homePageUser.php" id="dominioInteresse" method="POST">
-            <div>
-                <!-- Sezione Domini di Interesse -->
-                <h5><b>I Miei Interessi</b></h5><br>
-                <p>Seleziona i domini che preferisci per ricevere inviti di partecipazione a sondaggi di tuo interesse!</p><br>
+        <form action="homePageUser.php" id="dominioInteresse" method="POST"></form>
 
-                <div>
-                    <ul class="list-group">
+        <div>
+            <!-- Sezione Domini di Interesse -->
+            <h5><b>I Miei Interessi</b></h5><br>
+            <p>Seleziona i domini che preferisci per ricevere inviti di partecipazione a sondaggi di tuo interesse!</p>
 
-                        <?php
-                        //Prendo i domini da $res_domini (estratto con query iniziale)
-                        while ($domini = $res_domini->fetch()) {
-                            echo ' 
-                            <li class="list-group-item">
-                                <input class="form-check-input me-1" type="checkbox" form="dominioInteresse" name="dominioSelezionato[]" value=' . $domini['parolaChiave'] . '></input>
-                                <label class="form-check-label" for="checkbox" form="dominioInteresse">' . $domini['parolaChiave'] . '</label>
-                            </li>
-                            ';
-                        }
-                        ?>
-                    </ul>
-                </div><br>
+            <?php
+            echo '
+                <input type="text" name="mail" id="mail" style="width: 300px;" value="' . $_SESSION['email'] . '" form="dominioInteresse" hidden><br>
+                ';
+            ?>
 
-                <input class="btn my-2 mx-3" type="submit" name="confermaInteressi" value="Conferma Interessi" form="dominioInteresse"><br><br>
+            <div class="row align-items-start">
+                <div class="col">
+                    <p><b>Domini disponibili</b><br>Seleziona i domini dei sondaggi a cui ti piacerebbe partecipare per ricevere inviti di partecipazione che rispecchino i tuoi gusti</p>
+                    <div>
+                        <ul class="list-group">
+                            <?php
+                            //Prendo i domini da $res_domini (estratto con query iniziale)
+                            while ($domini = $res_domini->fetch()) {
+                                echo ' 
+                                        <li class="list-group-item">
+                                            <input class="form-check-input me-1" type="checkbox" form="dominioInteresse" name="dominioSelezionato[]" value=' . $domini['parolaChiave'] . '></input>
+                                            <label class="form-check-label" for="checkbox" form="dominioInteresse">' . $domini['parolaChiave'] . '</label>
+                                        </li>
+                                    ';
+                            }
+                            ?>
+                        </ul>
+                    </div><br>
+                    <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi" form="dominioInteresse"><br><br>
+                </div>
+
+                <div class="col">
+                    <p><b>I miei interessi preferiti</b><br>Seleziona i domini dei sondaggi che non ti interessano più, ricordati di selezionare nuovi interessi dalla colonna a sinistra!</p>
+                    <div>
+                        <ul class="list-group">
+                            <?php
+                            //Prendo i domini da $res_domini (estratto con query iniziale)
+                            while ($interessi = $res_interessi->fetch()) {
+                                echo ' 
+                                        <li class="list-group-item">
+                                            <input class="form-check-input me-1" type="checkbox" form="dominioInteresse" name="interesseSelezionato[]" value=' . $interessi['parolaChiave'] . '></input>
+                                            <label class="form-check-label" for="checkbox" form="dominioInteresse">' . $interessi['parolaChiave'] . '</label>
+                                        </li>
+                                    ';
+                            }
+                            ?>
+                        </ul>
+                    </div><br>
+                    <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi" form="dominioInteresse"><br><br>
+                </div>
+
             </div>
-        </form>
+        </div>
 
 
 

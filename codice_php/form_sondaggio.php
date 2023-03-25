@@ -65,7 +65,7 @@ try {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            $("#dominio").keyup(function () {
+            $("#dominio").keyup(function () { 
                 $.ajax({
                     type: "POST",
                     url: "ricercaDominio.php",
