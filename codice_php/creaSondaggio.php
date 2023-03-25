@@ -15,7 +15,7 @@ try {
 
    if (isset($_POST['titoloSondaggio'])) {
       // TODO richiamo stored procedure per creare la struttura del sondaggio
-      
+
       try {
          $count = $pdo->prepare("SELECT COUNT(*) AS contatore FROM DOMINIO WHERE parolaChiave = '" . $_POST['dominio'] . "'");
          $count->execute();
@@ -43,7 +43,7 @@ try {
             // Caso in cui il sondaggio è inserito da utente metto il parametro creatore della procedure = 0
             if (isset($_SESSION['loggedPremium'])) {
 
-               if ($_FILES["image"]["error"] === 4) {
+               if ($_FILES["foto"]["error"][$i] === 4) { //SE NON è PRESENTE L'IMMAGINE
                   $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
                   // Prendo l'ultimo id tramite l'output della store procedure
@@ -51,28 +51,29 @@ try {
                   $lastIdDom = $row['lastId'];
                   $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
                   $domandaUser->execute();
-               } else {
-                  $fileName = $_FILES["image"]["name"];
-                  $fileSize = $_FILES["image"]["size"];
-                  $tmpName = $_FILES["image"]["tmp_name"];
+               } else { //SE è PRESENTE L'IMMAGINE
+                  $nomeFile = $_FILES["foto"]["name"][$i];
+                  $grandezzaFile = $_FILES["foto"]["size"][$i];
+                  $nomeTmp = $_FILES["foto"]["tmp_name"][$i];
 
-                  $validImageExtension = ['jpg', 'jpeg', 'png'];
-                  $imageExtension = explode('.', $fileName);
-                  $imageExtension = strtolower(end($imageExtension));
-                  if (!in_array($imageExtension, $validImageExtension)) {
+                  $estensioni = ['jpg', 'jpeg', 'png'];
+                  $estesioneFoto = explode('.', $nomeFile);
+                  $estesioneFoto = strtolower(end($estesioneFoto));
+                  if (!in_array($estesioneFoto, $estensioni)) {
                      echo
-                        "<script> alert('Invalid Image Extension'); </script>";
+                        "<script> alert('Estensione foto non valida'); </script>";
 
-                  } else if ($fileSize > 1000000) {
+                  } else if ($grandezzaFile > 1000000) {
                      echo
-                        "<script> alert('Image Size is Too Large'); </script>";
+                        "<script> alert('Grandezza della foto troppo grande'); </script>";
 
                   } else {
-                     $newImageName = uniqid();
-                     $newImageName .= '.' . $imageExtension;
+                     $foto = uniqid();
+                     $foto .= '.' . $estesioneFoto;
 
-                     move_uploaded_file($tmpName, 'img/'.$newImageName);
-                     $domanda = $pdo->prepare("CALL InserisciDomandaFoto('" . $_POST["testoDomanda"][$i] . "','" . $newImageName . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     move_uploaded_file($nomeTmp, '../foto/' . $foto);
+
+                     $domanda = $pdo->prepare("CALL InserisciDomandaFoto('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
                      // Prendo l'ultimo id tramite l'output della store procedure
                      $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
@@ -98,7 +99,7 @@ try {
             $lastId = $row['lastId'];
 
 
-            if ($_POST['tipoRisposta'][$i] == 'chiusa') {
+            if ($_POST['tipoRisposta'][$i] === 'chiusa') {
 
                // Inserimento dentro tabella CHIUSA della domanda
                $chiusa = $pdo->prepare("CALL InserisciRispostaChiusa('" . $lastId . "')");

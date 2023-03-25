@@ -65,7 +65,7 @@ try {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            $("#dominio").keyup(function () { 
+            $("#dominio").keyup(function () {
                 $.ajax({
                     type: "POST",
                     url: "ricercaDominio.php",
@@ -159,8 +159,8 @@ try {
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
                         placeholder="Inserire punteggio" min=0 max=10 form="invio"></input> <br><br>
 
-                    <b><label for="image">Image : </label></b>
-                    <input type="file" name="image" id="image" form="invio"><br><br>
+                    <b><label for="foto">Foto:</label></b>
+                    <input type="file" name="foto[]" id="foto" form="invio"><br><br>
 
                     <b><label for="tipoRisposta">Tipo di risposta:</label></b>
                     <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
@@ -222,6 +222,9 @@ try {
                     <label for="punteggioDomanda">Punteggio:</label>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
                         placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+
+                    <b><label for="foto">Foto:</label></b>
+                    <input type="file" name="foto[]" id="foto" form="invio"><br><br>
 
                     <b><label for="tipoRisposta">Tipo di risposta:</label></b>
                     <select name="tipoRisposta[]" onchange="mostraOpzioni(this)">

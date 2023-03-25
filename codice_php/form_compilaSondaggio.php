@@ -46,7 +46,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -80,7 +81,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                        class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -128,6 +130,8 @@ try {
                 }
 
 
+
+
                 // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
                 $tipoDomanda = $domadaChiusa->fetch();
                 if ($tipoDomanda['counter'] == 1) {
@@ -153,8 +157,13 @@ try {
                     <div class="card container" style="width: 50rem;">
                         <div class="card-body">
                             <p class="card-text"><b>' . $domande['testo'] . '</b></p>
-                            <p class="card-text">
+                            <p class="card-text">';
 
+                    if ($domande['foto']) {
+                        echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                    }
+
+                    echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="btnOpzione"/>
                                 <label for="btnOpzione">' . $ris[0] . '</label><br>
 
@@ -225,7 +234,8 @@ try {
                         <br>
                         <h5>Informazioni sul corso</h5>
                         <small>
-                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di Felice<br>Anno Accademico - 2022/23</p>
+                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di
+                                Felice<br>Anno Accademico - 2022/23</p>
                         </small>
                     </div>
                 </div>
