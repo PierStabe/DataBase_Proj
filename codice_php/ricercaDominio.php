@@ -9,8 +9,8 @@ try {
 
 if (!empty($_POST["keyword"])) {
 
-    $res_domini = $pdo->prepare("SELECT * FROM DOMINIO WHERE parolaChiave=:luziGang");
-    $res_domini->bindValue(":luziGang", $_POST["keyword"]);
+    $res_domini = $pdo->prepare("SELECT * FROM DOMINIO WHERE parolaChiave=:parola");
+    $res_domini->bindValue(":parola", $_POST["keyword"]);
     $res_domini->execute();
 
     if ($res_domini) {
