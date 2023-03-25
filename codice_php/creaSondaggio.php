@@ -21,17 +21,18 @@ try {
 
 
 
-      
+
       try {
          $count = $pdo->prepare("SELECT COUNT(*) AS contatore FROM DOMINIO WHERE parolaChiave = '" . $_POST['dominio'] . "'");
-         $count -> execute();
+         $count->execute();
 
          $row = $count->fetch();
       } catch (PDOException $e) {
          echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
          exit();
       }
-      if($row['contatore'] == 0){
+
+      if ($row['contatore'] == 0) {
          $domanda = $pdo->prepare("CALL inserisciDominio('" . $_POST["dominio"] . "', '" . $_POST["descrizione"] . "');");
          $domanda->execute();
       }
@@ -50,13 +51,47 @@ try {
             // Inserimento dentro la store procedure della domanda
             // Caso in cui il sondaggio è inserito da utente metto il parametro creatore della procedure = 0
             if (isset($_SESSION['loggedPremium'])) {
-               $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
-               $domanda->execute();
-               // Prendo l'ultimo id tramite l'output della store procedure
-               $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
-               $lastIdDom = $row['lastId'];
-               $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
-               $domandaUser->execute();
+
+               if ($_FILES["image"]["error"] === 4) {
+                  $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda->execute();
+                  // Prendo l'ultimo id tramite l'output della store procedure
+                  $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+                  $lastIdDom = $row['lastId'];
+                  $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
+                  $domandaUser->execute();
+               } else {
+                  $fileName = $_FILES["image"]["name"];
+                  $fileSize = $_FILES["image"]["size"];
+                  $tmpName = $_FILES["image"]["tmp_name"];
+
+                  $validImageExtension = ['jpg', 'jpeg', 'png'];
+                  $imageExtension = explode('.', $fileName);
+                  $imageExtension = strtolower(end($imageExtension));
+                  if (!in_array($imageExtension, $validImageExtension)) {
+                     echo
+                        "<script> alert('Invalid Image Extension'); </script>";
+
+                  } else if ($fileSize > 1000000) {
+                     echo
+                        "<script> alert('Image Size is Too Large'); </script>";
+
+                  } else {
+                     $newImageName = uniqid();
+                     $newImageName .= '.' . $imageExtension;
+
+                     move_uploaded_file($tmpName, 'img/'.$newImageName);
+                     $domanda = $pdo->prepare("CALL InserisciDomandaFoto('" . $_POST["testoDomanda"][$i] . "','" . $newImageName . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda->execute();
+                     // Prendo l'ultimo id tramite l'output della store procedure
+                     $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+                     $lastIdDom = $row['lastId'];
+                     $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
+                     $domandaUser->execute();
+                  }
+               }
+
+
             } else { // Caso in cui il sondaggio è inserito da azienda metto il parametro creatore della procedure = 1
                $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                $domanda->execute();

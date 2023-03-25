@@ -65,7 +65,7 @@ try {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
-            $("#dominio").keyup(function () {        //
+            $("#dominio").keyup(function () {
                 $.ajax({
                     type: "POST",
                     url: "ricercaDominio.php",
@@ -134,10 +134,10 @@ try {
                     form="invio"><br><br>
 
                 <b><label for="dominio">Dominio</label></b><br>
-                <input type="text" name="dominio" id="dominio" style="width: 300px;" form="invio"/><br><br>
-                
+                <input type="text" name="dominio" id="dominio" style="width: 300px;" form="invio" /><br><br>
+
                 <b><label for="descrizione">Descrizione dominio:</label></b> <br>
-                <input type="text" name="descrizione" id="descrizione" style="width:500px" form="invio"/><br><br>
+                <input type="text" name="descrizione" id="descrizione" style="width:500px" form="invio" /><br><br>
 
 
 
@@ -157,7 +157,10 @@ try {
 
                     <label for="punteggioDomanda">Punteggio:</label>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
-                        placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+                        placeholder="Inserire punteggio" min=0 max=10 form="invio"></input> <br><br>
+
+                    <b><label for="image">Image : </label></b>
+                    <input type="file" name="image" id="image" form="invio"><br><br>
 
                     <b><label for="tipoRisposta">Tipo di risposta:</label></b>
                     <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
@@ -316,7 +319,7 @@ try {
 
         <hr>
 
-        <form action="creaSondaggio.php" id="invio" method="post">
+        <form action="creaSondaggio.php" id="invio" method="post" enctype="multipart/form-data">
             <div class="container text-center" style="max-width: 700px;">
                 <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
             </div>
