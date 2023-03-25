@@ -15,12 +15,6 @@ try {
 
    if (isset($_POST['titoloSondaggio'])) {
       // TODO richiamo stored procedure per creare la struttura del sondaggio
-
-
-
-
-
-
       
       try {
          $count = $pdo->prepare("SELECT COUNT(*) AS contatore FROM DOMINIO WHERE parolaChiave = '" . $_POST['dominio'] . "'");
@@ -35,9 +29,6 @@ try {
          $domanda = $pdo->prepare("CALL inserisciDominio('" . $_POST["dominio"] . "', '" . $_POST["descrizione"] . "');");
          $domanda->execute();
       }
-
-
-
 
    }
 
@@ -78,7 +69,7 @@ try {
                $chiusa = $pdo->prepare("CALL InserisciRispostaChiusa('" . $lastId . "')");
                $chiusa->execute();
 
-               // Inserimento delle varie risposte chiuse
+               // Inserimento delle varie opzioni alla domanda chiusa
                $opz1 = $pdo->prepare("CALL InserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
                $opz1->execute();
 
@@ -125,11 +116,11 @@ try {
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);");
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);"); // TODO il codice sondaggio è da modificare, non è = 1 (ultimo parametro della stored procedure)
                $inviti->execute();
             }
          } catch (PDOException $e) {
-            echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
             exit();
          }
       }
