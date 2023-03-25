@@ -28,8 +28,9 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          if ($user['tipoAccesso'] == "admin") {
             $_SESSION['nome'] = $user['nome'];
             $_SESSION['cognome'] = $user['cognome'];
-            $_SESSION['emailAmministratore'] = $user['emailAmministratore'];
+            $_SESSION['email'] = $user['emailAmministratore'];
             $_SESSION['totaleBonus'] = $user['totaleBonus'];
+            unset($_SESSION['loggedPremium']);
             $_SESSION['loggedAdmin'] = true;
             header("Location: form_homePageAdmin.php"); // L'utente viene indirizzato alla propria area homePage di utente Amministratore
          }
@@ -38,11 +39,12 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          else if ($user['tipoAccesso'] == "premium") {
             $_SESSION['nome'] = $user['nome'];
             $_SESSION['cognome'] = $user['cognome'];
-            $_SESSION['emailPremium'] = $user['emailPremium'];
+            $_SESSION['email'] = $user['emailPremium'];
             $_SESSION['totaleBonus'] = $user['totaleBonus'];
             $_SESSION['dataInizioAbbonamento'] = $user['dataInizioAbbonamento'];
             $_SESSION['dataFineAbbonamento'] = $user['dataFineAbbonamento'];
             $_SESSION['numSondaggi'] = $user['numSondaggi'];
+            unset($_SESSION['loggedAdmin']);
             $_SESSION['loggedPremium'] = true;
             header("Location: form_homePagePremium.php"); // L'utente viene indirizzato alla propria area homePage di utente Premium
          }
@@ -53,6 +55,8 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $_SESSION['cognome'] = $user['cognome'];
             $_SESSION['email'] = $user['email'];
             $_SESSION['totaleBonus'] = $user['totaleBonus'];
+            unset($_SESSION['loggedAdmin']);
+            unset($_SESSION['loggedPremium']);
             header("Location: form_homePageUser.php"); // L'utente viene indirizzato alla propria area homePage di utente Basico
          }
       } else { // Il risultato della stored procedure è una riga vuota, l'utente non è registrato con le credenziali inserite

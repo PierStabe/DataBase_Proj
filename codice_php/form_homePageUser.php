@@ -16,13 +16,14 @@ try {
     $res_sondaggi = $pdo->prepare($sql_sondaggi);
     $res_sondaggi->execute();
 
-    // Estraggo i dati dei domini per mostrarli all'utente nella lista
-    $sql_domini = "SELECT parolaChiave FROM DOMINIO";
+    $mail = $_SESSION['email'];
+
+    // Estraggo i dati dei domini a cui l'utente non è interessato per mostrarli all'utente nella lista
+    $sql_domini = "SELECT parolaChiave FROM DOMINIO WHERE parolaChiave NOT IN (SELECT parolaChiaveDominio FROM INTERESSE WHERE (emailUtente = '$mail'))";
     $res_domini = $pdo->prepare($sql_domini);
     $res_domini->execute();
 
     // Estraggo i dati dei domini di interesse dell'utente che ha fatto il login per mostrarglieli
-    $mail = $_SESSION['email'];
     $sql_interessi = "SELECT * FROM DOMINIO, INTERESSE WHERE parolaChiave = parolaChiaveDominio AND emailUtente = '$mail'";
     $res_interessi = $pdo->prepare($sql_interessi);
     $res_interessi->execute();
@@ -227,7 +228,6 @@ try {
 
             </div>
         </div>
-
 
 
 

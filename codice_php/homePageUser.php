@@ -1,14 +1,16 @@
 <?php
 
 require_once('pdo.php');
+session_start();
+
 
 // Gestione INTERESSI selezionati dal checkbox
 if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma interessi sia stato premuto
-   
+
    $mail = $_POST['mail'];
    try {
       for ($i = 0; $i < count($_POST['dominioSelezionato']); $i++) {
-         $interessi = $pdo->prepare("CALL InserisciInteresse('$mail', '" . $_POST['dominioSelezionato'][$i] . "');"); 
+         $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . $_POST['dominioSelezionato'][$i] . "');");
          $interessi->execute();
       }
    } catch (PDOException $e) {
@@ -16,8 +18,40 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
       exit();
    }
 
-   // TODO guarda il tipoUtente per il reindirizzamento alla pagina
-   header("Location:form_homePageUser.php");
+   // Reindirizzamento alla homePage in base al tipo utente
+   if (isset($_SESSION['loggedAdmin'])) {
+      header("Location:form_homePageAdmin.php");
+   } else if (isset($_SESSION['loggedPremium'])) {
+      header("Location:form_homePagePremium.php");
+   } else {
+      header("Location:form_homePageUser.php");
+   }
+}
+
+
+
+// Gestione INTERESSI eliminati dal checkbox
+if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di conferma interessi sia stato premuto
+
+   $mail = $_POST['mail'];
+   try {
+      for ($i = 0; $i < count($_POST['interesseSelezionato']); $i++) {
+         $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . $_POST['interesseSelezionato'][$i] . "')");
+         $interessi->execute();
+      }
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      exit();
+   }
+
+   // Reindirizzamento alla homePage in base al tipo utente
+   if (isset($_SESSION['loggedAdmin'])) {
+      header("Location:form_homePageAdmin.php");
+   } else if (isset($_SESSION['loggedPremium'])) {
+      header("Location:form_homePagePremium.php");
+   } else {
+      header("Location:form_homePageUser.php");
+   }
 }
 
 
@@ -26,20 +60,16 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
 // Gestione ABBONAMENTO: Creazione di un nuovo utente premium che ha sottoscritto l'abbonamento
 if (isset($_POST["creaAbbonamento"])) {
 
-    $mail = $_POST['mail'];
-
-    try {
-        $nuovo_uPremium = $pdo->prepare("CALL creaUtentePremium('$mail');");
-        $nuovo_uPremium->execute();
-    } 
-    catch (PDOException $e) {
-       echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
-       exit();
-    }
-    header("Location:form_login_user.php");
-
- } 
- 
+   $mail = $_POST['mail'];
+   try {
+      $nuovo_uPremium = $pdo->prepare("CALL creaUtentePremium('$mail');");
+      $nuovo_uPremium->execute();
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      exit();
+   }
+   header("Location:form_login_user.php");
+}
 
 
 ?>
