@@ -98,3 +98,5 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
       header("Location:form_homePageUser.php");
    }
 }
+
+?>

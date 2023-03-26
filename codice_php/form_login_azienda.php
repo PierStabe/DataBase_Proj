@@ -51,7 +51,6 @@
 
   <main>
     <form class="contenitoreSignIn" action='login_azienda.php' method="POST"> <br>
-
       <fieldset>
         <legend>Login Azienda</legend>
 
@@ -75,11 +74,8 @@
         <p>Sei un utente? <a href="form_login_user.php">Accedi da qui</a></p>
 
       </fieldset>
-
     </form>
-
   </main>
-
 </body>
 
 </html>
