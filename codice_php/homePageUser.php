@@ -78,9 +78,13 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
    $mail = $_SESSION['email'];
    try {
       for ($i = 0; $i < count($_POST['sondaggioRifiutato']); $i++) {
-         if ($_POST['sondaggioRifiutato'][$i] === $_POST['codiceSondaggio']) {
-            $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail'," . $_POST['codiceSondaggio'] + 1 . ")");
-            $eliminaInvito->execute();
+         echo "array : " .$_POST['sondaggioRifiutato'][$i]; 
+            echo " codiceSondaggio : ".$_POST['codiceSondaggio'] ;
+         if (($_POST['sondaggioRifiutato'][$i] ) == ($_POST['codiceSondaggio'] +1 )) {
+            echo "array : " .$_POST['sondaggioRifiutato'][$i]; 
+            echo " codiceSondaggio : ".$_POST['codiceSondaggio'] ;
+            // $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail'," .$_POST['codiceSondaggio'].")");
+            // $eliminaInvito->execute();
          }
       }
 
@@ -90,11 +94,11 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
    }
 
    // Reindirizzamento alla homePage in base al tipo utente
-   if (isset($_SESSION['loggedAdmin'])) {
-      header("Location:form_homePageAdmin.php");
-   } else if (isset($_SESSION['loggedPremium'])) {
-      header("Location:form_homePagePremium.php");
-   } else {
-      header("Location:form_homePageUser.php");
-   }
+   // if (isset($_SESSION['loggedAdmin'])) {
+   //    header("Location:form_homePageAdmin.php");
+   // } else if (isset($_SESSION['loggedPremium'])) {
+   //    header("Location:form_homePagePremium.php");
+   // } else {
+   //    header("Location:form_homePageUser.php");
+   // }
 }
