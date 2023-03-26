@@ -75,30 +75,27 @@ if (isset($_POST["creaAbbonamento"])) { // Controllo che il btn di creazione abb
 // Gestione INVITI rifiutati
 if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'invito sia stato premuto
 
+   $index = $_POST['codiceSondaggio'][$_POST['rifiutaInvitoBtn']];
+   // Ottenere il codice dell'invito rifiutato
+   $codiceInvito = $_POST['sondaggioRifiutato'][$index];
+   //echo $codiceSondaggioRifiutato = $_POST['sondaggioRifiutato'][$_POST['codiceSondaggio'][$_POST['rifiutaInvitoBtn']]]
+   
    $mail = $_SESSION['email'];
-   try {
-      for ($i = 0; $i < count($_POST['sondaggioRifiutato']); $i++) {
-         echo "array : " .$_POST['sondaggioRifiutato'][$i]; 
-            echo " codiceSondaggio : ".$_POST['codiceSondaggio'] ;
-         if (($_POST['sondaggioRifiutato'][$i] ) == ($_POST['codiceSondaggio'] +1 )) {
-            echo "array : " .$_POST['sondaggioRifiutato'][$i]; 
-            echo " codiceSondaggio : ".$_POST['codiceSondaggio'] ;
-            // $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail'," .$_POST['codiceSondaggio'].")");
-            // $eliminaInvito->execute();
-         }
-      }
 
+   try {
+      $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail',$codiceInvito)");
+      $eliminaInvito->execute();
    } catch (PDOException $e) {
       echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
       exit();
    }
 
-   // Reindirizzamento alla homePage in base al tipo utente
-   // if (isset($_SESSION['loggedAdmin'])) {
-   //    header("Location:form_homePageAdmin.php");
-   // } else if (isset($_SESSION['loggedPremium'])) {
-   //    header("Location:form_homePagePremium.php");
-   // } else {
-   //    header("Location:form_homePageUser.php");
-   // }
+   //Reindirizzamento alla homePage in base al tipo utente
+   if (isset($_SESSION['loggedAdmin'])) {
+      header("Location:form_homePageAdmin.php");
+   } else if (isset($_SESSION['loggedPremium'])) {
+      header("Location:form_homePagePremium.php");
+   } else {
+      header("Location:form_homePageUser.php");
+   }
 }

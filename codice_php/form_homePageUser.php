@@ -46,7 +46,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -80,7 +81,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                        class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -88,7 +90,8 @@ try {
 
         <h1 class="text-center">Benvenuto in Your Survey</h1>
         <hr>
-        <p class="container text-center" style="max-width: 800px">Questa è la tua home page, seleziona il sondaggio a cui vuoi rispondere
+        <p class="container text-center" style="max-width: 800px">Questa è la tua home page, seleziona il sondaggio a
+            cui vuoi rispondere
             scegliendolo tra la lista degli inviti</p><br>
 
     </header>
@@ -120,7 +123,8 @@ try {
                         </b>
                         <p>
                             <br><br>
-                            <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
+                            <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100"
+                                height="100"><br>
                             <a class="btn my-4" href=".php">Statistiche</a>
                         </p>
                     </div>
@@ -138,10 +142,12 @@ try {
                         <div class="container text-center">
 
                             <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
-                            <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
+                            <input type="text" name="titolareCarta" id="titolareCarta"
+                                placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
 
                             <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
-                            <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" required><br>
+                            <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000"
+                                style="width: 300px;" required><br>
 
                             <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
 
@@ -152,7 +158,8 @@ try {
                             ?>
                             <b><label>50€ / anno</label></b>
 
-                            <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
+                            <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI"
+                                form="nuovoPremium">
                         </div>
 
 
@@ -186,7 +193,8 @@ try {
 
             <div class="row align-items-start">
                 <div class="col">
-                    <p><b>Domini disponibili</b><br>Seleziona i domini dei sondaggi a cui ti piacerebbe partecipare per ricevere inviti di partecipazione che rispecchino i tuoi gusti</p>
+                    <p><b>Domini disponibili</b><br>Seleziona i domini dei sondaggi a cui ti piacerebbe partecipare per
+                        ricevere inviti di partecipazione che rispecchino i tuoi gusti</p>
                     <div>
                         <ul class="list-group">
                             <?php
@@ -202,11 +210,13 @@ try {
                             ?>
                         </ul>
                     </div><br>
-                    <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi" form="dominioInteresse"><br><br>
+                    <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi"
+                        form="dominioInteresse"><br><br>
                 </div>
 
                 <div class="col">
-                    <p><b>I miei interessi preferiti</b><br>Seleziona i domini dei sondaggi che non ti interessano più, ricordati di selezionare nuovi interessi dalla colonna a sinistra!</p>
+                    <p><b>I miei interessi preferiti</b><br>Seleziona i domini dei sondaggi che non ti interessano più,
+                        ricordati di selezionare nuovi interessi dalla colonna a sinistra!</p>
                     <div>
                         <ul class="list-group">
                             <?php
@@ -222,7 +232,8 @@ try {
                             ?>
                         </ul>
                     </div><br>
-                    <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi" form="dominioInteresse"><br><br>
+                    <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi"
+                        form="dominioInteresse"><br><br>
                 </div>
 
             </div>
@@ -234,44 +245,73 @@ try {
         <div>
             <h5><b>Lista degli inviti</b></h5><br>
             <p>Nell'area sottostante puoi trovare la lista dei sondaggi a cui sei stato invitato a partecipare. <br>
-                Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando l'apposito bottone</p>
+                Puoi accettare l'invito di partecipazione cliccando sul link "Vai al sondaggio", o rifiutarlo cliccando
+                l'apposito bottone</p>
         </div><br>
 
-
+        
 
         <form action="homePageUser.php" id="inviti" method="POST">
-            <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
             <div class="row row-cols-1 row-cols-md-3 g-4">
-
                 <?php
                 $counter = 0;
-                // Prendo i dati dei sondaggi a cui l'utente è stato invitato (estratto con query iniziale)
                 while ($res_inviti = $procedure_inviti->fetch()) {
-                    // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
                     echo '
-                        <div class="col">
-                            <div class="card text-center">
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
-                                    <p class="card-text">' . $res_inviti['descrizione'] . '</p>
-                                    <input name="sondaggioRifiutato[' . $counter . ']" form="inviti" value="' . $res_inviti['codice'] . '" hidden></input> 
-                                    <input name="codiceSondaggio" form="inviti" value="' . $counter . '" hidden></input>
-                                </div>
-                                <div class="card-footer"> 
-                                    <input class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="Rifiuta invito" form="inviti"><br>
-                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
-                                </div>
-                            </div>
-                        </div>';
+            <div class="col">
+                <div class="card text-center">
+                    <div class="card-body" style="height: 10rem;">
+                        <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
+                        <p class="card-text">' . $res_inviti['descrizione'] . '</p>
+                        <input type="hidden" name="sondaggioRifiutato[]" value="' . $res_inviti['codice'] . '">
+                        <input type="hidden" name="codiceSondaggio[]" value="' . $counter . '">
+                    </div>
+                    <div class="card-footer"> 
+                        <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
+                        <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                    </div>
+                </div>
+            </div>';
                     $counter++;
                 }
                 ?>
-
             </div>
         </form>
 
-        <br><br>
+
+        <!-- <form action="homePageUser.php" id="inviti" method="POST"> -->
+        <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+        <!-- <div class="row row-cols-1 row-cols-md-3 g-4"> -->
+
+            <?php
+            // $counter = 0;
+            // // Prendo i dati dei sondaggi a cui l'utente è stato invitato (estratto con query iniziale)
+            // while ($res_inviti = $procedure_inviti->fetch()) {
+            //     // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+            //     echo '
+            //         <div class="col">
+            //             <div class="card text-center">
+            //                 <div class="card-body" style="height: 10rem;">
+            //                     <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
+            //                     <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
+            //                     <p class="card-text">' . $res_inviti['descrizione'] . '</p>
+            //                     <input name="sondaggioRifiutato[]" value="' . $res_inviti['codice'] . '" hidden></input> 
+            //                     <input name="codiceSondaggio[]" value="' . $counter . '" hidden></input>
+            //                 </div>
+            //                 <div class="card-footer"> 
+            //                     <input class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="Rifiuta invito"><br>
+            //                     <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+            //                 </div>
+            //             </div>
+            //         </div>';
+            //     $counter++;
+            // }
+            ?>
+            <!-- 
+            </div>
+        </form> -->
+
+            <br><br>
 
     </main>
 
@@ -297,7 +337,8 @@ try {
                         <br>
                         <h5>Informazioni sul corso</h5>
                         <small>
-                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di Felice<br>Anno Accademico - 2022/23</p>
+                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di
+                                Felice<br>Anno Accademico - 2022/23</p>
                         </small>
                     </div>
                 </div>
