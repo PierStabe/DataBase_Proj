@@ -125,7 +125,7 @@ try {
                             <br><br>
                             <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100"
                                 height="100"><br>
-                            <a class="btn my-4" href=".php">Statistiche</a>
+                            <a class="btn my-4" href="form_statistiche.php">Statistiche</a>
                         </p>
                     </div>
                     <!-- Abbonamento a utente premium -->
@@ -172,6 +172,8 @@ try {
 
         <!-- Bottoni -->
         <div class="container text-center">
+            <a class="btn my-2" href="form_premiClassifiche.php">Premi e Classifiche</a><br>
+            <a class="btn my-2" href="form_sondaggiPartecipati.php">Sondaggi a cui ho partecipato</a><br>
             <a class="btn my-2" href="logout.php">Logout</a>
         </div>
 
