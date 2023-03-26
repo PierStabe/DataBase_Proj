@@ -32,6 +32,7 @@ try {
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
+
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -56,6 +57,7 @@ try {
 
                      $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
+
                   }
 
                }

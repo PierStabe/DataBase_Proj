@@ -78,7 +78,6 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
    $index = $_POST['codiceSondaggio'][$_POST['rifiutaInvitoBtn']];
    // Ottenere il codice dell'invito rifiutato
    $codiceInvito = $_POST['sondaggioRifiutato'][$index];
-   //echo $codiceSondaggioRifiutato = $_POST['sondaggioRifiutato'][$_POST['codiceSondaggio'][$_POST['rifiutaInvitoBtn']]]
    
    $mail = $_SESSION['email'];
 

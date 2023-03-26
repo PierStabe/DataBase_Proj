@@ -209,34 +209,31 @@ try {
 
 
     <form action="homePageUser.php" id="inviti" method="POST">
-      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-      <div class="row row-cols-1 row-cols-md-3 g-4">
-
-        <?php
-        // Prendo i dati dei sondaggi a cui l'utente è stato invitato (estratto con query iniziale)
-        while ($res_inviti = $procedure_inviti->fetch()) {
-
-          // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-          echo '
-          <div class="col">
-            <div class="card text-center">
-              <div class="card-body" style="height: 10rem;">
-                <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
-                <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
-                <p class="card-text">' . $res_inviti['descrizione'] . '</p>
-                <input name="sondaggioRifiutato" form="inviti" value="' . $res_inviti['codice'] . '" hidden></input> 
-              </div>
-              <div class="card-footer"> 
-                <input class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="Rifiuta invito" form="inviti"><br>
-                <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
-              </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                $counter = 0;
+                while ($res_inviti = $procedure_inviti->fetch()) {
+                    echo '
+                        <div class="col">
+                            <div class="card text-center">
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
+                                    <p class="card-text">' . $res_inviti['descrizione'] . '</p>
+                                    <input type="hidden" name="sondaggioRifiutato[]" value="' . $res_inviti['codice'] . '">
+                                    <input type="hidden" name="codiceSondaggio[]" value="' . $counter . '">
+                                </div>
+                                <div class="card-footer"> 
+                                    <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
+                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                </div>
+                            </div>
+                        </div>';
+                    $counter++;
+                }
+                ?>
             </div>
-          </div>';
-        }
-        ?>
-
-      </div>
-    </form>
+        </form>
 
     <br><br>
 
