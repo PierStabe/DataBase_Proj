@@ -39,11 +39,11 @@ try {
       try {
          for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
 
-            // Inserimento dentro la store procedure della domanda
+            // Inserimento dentro la store procedure della DOMANDA
             // Caso in cui il sondaggio è inserito da utente metto il parametro creatore della procedure = 0
             if (isset($_SESSION['loggedPremium'])) {
 
-               if ($_FILES["foto"]["error"][$i] === 4) { //SE NON è PRESENTE L'IMMAGINE
+               if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
                   // Prendo l'ultimo id tramite l'output della store procedure
@@ -51,7 +51,7 @@ try {
                   $lastIdDom = $row['lastId'];
                   $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
                   $domandaUser->execute();
-               } else { //SE è PRESENTE L'IMMAGINE
+               } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
                   $nomeTmp = $_FILES["foto"]["tmp_name"][$i];
@@ -143,7 +143,7 @@ try {
 
 
 
-   // INSERIMENTO DEGLI INIVITI
+   // INSERIMENTO DEGLI INVITI
    try {
 
       // Invito mandato da un utente premium

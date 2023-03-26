@@ -10,11 +10,6 @@ if (!isset($_SESSION['loggedAdmin']) || $_SESSION['loggedAdmin'] !== true) {
 require_once('pdo.php');
 
 try {
-  // Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
-  $sql_sondaggi = "SELECT titolo, codice, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
-  $res_sondaggi = $pdo->prepare($sql_sondaggi);
-  $res_sondaggi->execute();
-
   $mail = $_SESSION['email'];
 
   // Estraggo i dati dei domini a cui l'utente non è interessato per mostrarli all'utente nella lista
@@ -26,6 +21,10 @@ try {
   $sql_interessi = "SELECT * FROM DOMINIO, INTERESSE WHERE parolaChiave = parolaChiaveDominio AND emailUtente = '$mail'";
   $res_interessi = $pdo->prepare($sql_interessi);
   $res_interessi->execute();
+
+  // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+  $procedure_inviti = $pdo->prepare("CALL mostraSondaggiInviti('$mail')");
+  $procedure_inviti->execute();
 } catch (PDOException $e) {
   echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
   exit();
@@ -207,32 +206,35 @@ try {
 
 
 
-    <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-    <div class="row row-cols-1 row-cols-md-3 g-4">
+    <form action="homePageUser.php" id="inviti" method="POST">
+      <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
+      <div class="row row-cols-1 row-cols-md-3 g-4">
 
-      <?php
-      // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-      while ($dati_sondaggi = $res_sondaggi->fetch()) {
+        <?php
+        // Prendo i dati dei sondaggi a cui l'utente è stato invitato (estratto con query iniziale)
+        while ($res_inviti = $procedure_inviti->fetch()) {
 
-        // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-        echo '
+          // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
+          echo '
           <div class="col">
             <div class="card text-center">
               <div class="card-body" style="height: 10rem;">
-                <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
-                <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
-                <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
+                <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
+                <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
+                <p class="card-text">' . $res_inviti['descrizione'] . '</p>
+                <input name="sondaggioRifiutato" form="inviti" value="' . $res_inviti['codice'] . '" hidden></input> 
               </div>
               <div class="card-footer"> 
-                <input class="btn my-2" type="submit" value="Rifiuta invito"><br>
-                <small><a href="form_compilaSondaggio.php?codice=' . $dati_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                <input class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="Rifiuta invito" form="inviti"><br>
+                <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
               </div>
             </div>
           </div>';
-      }
-      ?>
+        }
+        ?>
 
-    </div>
+      </div>
+    </form>
 
     <br><br>
 
