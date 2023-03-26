@@ -227,7 +227,7 @@ try {
                     <input type="file" name="foto[]" id="foto" form="invio"><br><br>
 
                     <b><label for="tipoRisposta">Tipo di risposta:</label></b>
-                    <select name="tipoRisposta[]" onchange="mostraOpzioni(this)">
+                    <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
                         <option value="chiusa">Chiusa</option>
                         <option value="aperta">Aperta</option>
                     </select><br><br>

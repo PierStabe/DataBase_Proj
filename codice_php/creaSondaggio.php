@@ -44,12 +44,12 @@ try {
             if (isset($_SESSION['loggedPremium'])) {
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
-                  $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
                   // Prendo l'ultimo id tramite l'output della store procedure
                   $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
                   $lastIdDom = $row['lastId'];
-                  $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
+                  $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                   $domandaUser->execute();
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
@@ -73,12 +73,12 @@ try {
 
                      move_uploaded_file($nomeTmp, '../foto/' . $foto);
 
-                     $domanda = $pdo->prepare("CALL InserisciDomandaFoto('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
                      // Prendo l'ultimo id tramite l'output della store procedure
                      $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
                      $lastIdDom = $row['lastId'];
-                     $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['emailPremium'] . "', $lastIdDom)");
+                     $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                      $domandaUser->execute();
                   }
                }

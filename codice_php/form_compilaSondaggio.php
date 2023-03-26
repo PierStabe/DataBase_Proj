@@ -188,8 +188,13 @@ try {
                     <br> 
                     <div class="card container" style="width: 50rem;">
                         <div class="card-body">
-                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>
-                            <p class="card-text">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>';
+
+                            if ($domande['foto']) {
+                                echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                            }
+
+                            echo '<p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
                                 <textarea id="rispostaAperta" name="rispostaAperta" rows="5" cols="98"></textarea>
