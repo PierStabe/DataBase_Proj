@@ -126,11 +126,11 @@ try {
                     form="invio"><br><br>
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
-                <input type="date" name="dataChiusura" id="dataChiusura" style="width: 300px;" required
+                <input type="date" name="dataChiusura" id="dataChiusura" min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>"style="width: 300px;" required
                     form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
-                <input type="number" name="maxUtenti" id="maxUtenti" min=1 max=20 style="width: 300px;" required
+                <input type="number" name="maxUtenti" id="maxUtenti" value=1 min=1 max=20 style="width: 300px;" required
                     form="invio"><br><br>
 
                 <b><label for="dominio">Dominio</label></b><br>

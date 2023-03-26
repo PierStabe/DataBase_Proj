@@ -2,33 +2,19 @@
 session_start();
 require_once('pdo.php');
 
-// if($_SESSION['loggedPremium'] === true) {
-
-// // echo 'premium : ' .$_SESSION['loggedPremium'];
-// // echo 'azienda : ' .$_SESSION['loggedA'];
-
-// } else {
-//    header("Location:prove.php");
-// }
-
 try {
 
    if (isset($_POST['titoloSondaggio'])) {
-      // TODO richiamo stored procedure per creare la struttura del sondaggio
-
       try {
-         $count = $pdo->prepare("SELECT COUNT(*) AS contatore FROM DOMINIO WHERE parolaChiave = '" . $_POST['dominio'] . "'");
-         $count->execute();
+         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "','" . $_POST["descrizione"] . "',@lastId);");
+         $sondaggio->execute();
+         $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+         $idSondaggio = $row['lastId'];
 
-         $row = $count->fetch();
+
       } catch (PDOException $e) {
          echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
          exit();
-      }
-
-      if ($row['contatore'] == 0) {
-         $domanda = $pdo->prepare("CALL inserisciDominio('" . $_POST["dominio"] . "', '" . $_POST["descrizione"] . "');");
-         $domanda->execute();
       }
 
    }
@@ -46,11 +32,6 @@ try {
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
-                  // Prendo l'ultimo id tramite l'output della store procedure
-                  $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
-                  $lastIdDom = $row['lastId'];
-                  $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
-                  $domandaUser->execute();
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -75,13 +56,19 @@ try {
 
                      $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
-                     // Prendo l'ultimo id tramite l'output della store procedure
-                     $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
-                     $lastIdDom = $row['lastId'];
-                     $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
-                     $domandaUser->execute();
                   }
+
                }
+
+
+               // Prendo l'ultimo id tramite l'output della store procedure
+               $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+               $lastIdDom = $row['lastId'];
+               $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
+               $domandaUser->execute();
+
+               $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
+               $composizione->execute();
 
 
             } else { // Caso in cui il sondaggio è inserito da azienda metto il parametro creatore della procedure = 1
@@ -92,6 +79,9 @@ try {
                $lastIdDom = $row['lastId'];
                $domandaAzienda = $pdo->prepare("call InserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
                $domandaAzienda->execute();
+
+               $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
+               $composizione->execute();
             }
 
             // Prendo l'ultimo id tramite l'output della store procedure
@@ -132,17 +122,6 @@ try {
    }
 
 
-   // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage 
-   if (isset($_SESSION['loggedPremium'])) {
-      header("Location:form_homePagePremium.php");
-   }
-   // Altrimenti alla homepage dell'azienda
-   else {
-      header("Location:form_homePageAzienda.php");
-   }
-
-
-
    // INSERIMENTO DEGLI INVITI
    try {
 
@@ -152,7 +131,7 @@ try {
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', 1);"); // TODO il codice sondaggio è da modificare, non è = 1 (ultimo parametro della stored procedure)
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); // TODO il codice sondaggio è da modificare, non è = 1 (ultimo parametro della stored procedure)
                $inviti->execute();
             }
          } catch (PDOException $e) {
@@ -184,7 +163,7 @@ try {
 
             try {
                for ($i = 0; $i < count($emailRandom); $i++) {
-                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', 1);");
+                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
                   $inviti->execute();
                }
             } catch (PDOException $e) {
@@ -195,7 +174,7 @@ try {
 
             for ($i = 0; $i < count($arrayEmail); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', 1);");
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
                $inviti->execute();
             }
          }
