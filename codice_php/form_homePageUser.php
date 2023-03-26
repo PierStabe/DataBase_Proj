@@ -256,6 +256,7 @@ try {
                                     <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
                                     <p class="card-text">' . $res_inviti['descrizione'] . '</p>
                                     <input name="sondaggioRifiutato[' . $counter . ']" form="inviti" value="' . $res_inviti['codice'] . '" hidden></input> 
+                                    <input name="codiceSondaggio" form="inviti" value="' . $counter . '" hidden></input>
                                 </div>
                                 <div class="card-footer"> 
                                     <input class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="Rifiuta invito" form="inviti"><br>

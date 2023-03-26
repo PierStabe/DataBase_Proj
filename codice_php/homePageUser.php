@@ -78,16 +78,12 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
    $mail = $_SESSION['email'];
    try {
       for ($i = 0; $i < count($_POST['sondaggioRifiutato']); $i++) {
-         if ($_POST['sondaggioRifiutato'][$i] === 1) {
-
+         if ($_POST['sondaggioRifiutato'][$i] === $_POST['codiceSondaggio']) {
+            $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail'," . $_POST['codiceSondaggio'] + 1 . ")");
+            $eliminaInvito->execute();
          }
       }
 
-
-
-      $codiceSondaggio = $_POST['sondaggioRifiutato'];
-      $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail', '$codiceSondaggio')");
-      $eliminaInvito->execute();
    } catch (PDOException $e) {
       echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
       exit();
@@ -102,6 +98,3 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
       header("Location:form_homePageUser.php");
    }
 }
-
-
-?>
