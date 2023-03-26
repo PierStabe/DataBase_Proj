@@ -126,7 +126,8 @@ try {
                     form="invio"><br><br>
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
-                <input type="date" name="dataChiusura" id="dataChiusura" min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>"style="width: 300px;" required
+                <input type="date" name="dataChiusura" id="dataChiusura"
+                    min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 300px;" required
                     form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
@@ -191,6 +192,9 @@ try {
 
 
                     <div class="testo-risposta" style="display:none">
+                        <label for="maxCaratteri">Caratteri per risposta:</label>
+                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;" form="invio"> <br><br>
+
                         <label for="risposta">Risposta:</label>
                         <textarea name="risposta[]" disabled></textarea>
                     </div>
@@ -255,6 +259,10 @@ try {
 
 
                     <div class="testo-risposta" style="display:none">
+                        <label for="maxCaratteri">Caratteri per risposta:</label>
+                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;" form="invio"> <br><br>
+
+
                         <label for="risposta">Risposta:</label>
                         <textarea name="risposta[]" disabled></textarea>
                     </div>

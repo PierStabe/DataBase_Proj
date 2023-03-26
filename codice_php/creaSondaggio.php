@@ -111,7 +111,7 @@ try {
                $opz4->execute();
             } else {
                // Inserimento dentro la tabella APERTA della domanda
-               $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "');"); //TODO mettere un input type="number" maxCaratteri
+               $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
             }
          }
@@ -121,6 +121,15 @@ try {
       }
    } else {
       header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
+   }
+
+   // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
+   if (isset($_SESSION['loggedPremium'])) {
+      header("Location:form_homePagePremium.php");
+   }
+   // Altrimenti alla homepage dell'azienda
+   else {
+      header("Location:form_homePageAzienda.php");
    }
 
 
@@ -141,6 +150,7 @@ try {
             exit();
          }
       }
+
 
       // Invito mandato da una azienda
       else {
