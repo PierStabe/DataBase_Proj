@@ -131,7 +131,6 @@ try {
 
 
 
-
                 // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
                 $tipoDomanda = $domadaChiusa->fetch();
                 if ($tipoDomanda['counter'] == 1) {

@@ -284,9 +284,7 @@ try {
 
 
     <footer class="footer-text">
-
         <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
-
             <div class="container text-center">
                 <div class="row align-items-start">
                     <div class="col">

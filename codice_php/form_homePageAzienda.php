@@ -128,9 +128,6 @@ try {
 
 
     <hr>
-
-
-
     <div>
       <h5><b>Sondaggi creati</b></h5><br>
       <p>Nell'area sottostante puoi trovare la lista dei sondaggi creati.</p><br>
@@ -165,11 +162,8 @@ try {
 
   </main>
 
-
   <footer class="footer-text">
-
     <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
-
       <div class="container text-center">
         <div class="row align-items-start">
           <div class="col">

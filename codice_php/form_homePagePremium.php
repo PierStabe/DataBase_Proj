@@ -214,21 +214,21 @@ try {
                 $counter = 0;
                 while ($res_inviti = $procedure_inviti->fetch()) {
                     echo '
-                        <div class="col">
-                            <div class="card text-center">
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
-                                    <p class="card-text">' . $res_inviti['descrizione'] . '</p>
-                                    <input type="hidden" name="sondaggioRifiutato[]" value="' . $res_inviti['codice'] . '">
-                                    <input type="hidden" name="codiceSondaggio[]" value="' . $counter . '">
-                                </div>
-                                <div class="card-footer"> 
-                                    <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
-                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
-                                </div>
-                            </div>
-                        </div>';
+                      <div class="col">
+                        <div class="card text-center">
+                          <div class="card-body" style="height: 10rem;">
+                            <h5 class="card-title">' . $res_inviti['titolo'] . '</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">' . $res_inviti['parolaChiave'] . '</h6>
+                            <p class="card-text">' . $res_inviti['descrizione'] . '</p>
+                            <input type="hidden" name="sondaggioRifiutato[]" value="' . $res_inviti['codice'] . '">
+                            <input type="hidden" name="codiceSondaggio[]" value="' . $counter . '">
+                          </div>
+                          <div class="card-footer"> 
+                            <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
+                            <small><a href="form_compilaSondaggio.php?codice=' . $res_inviti['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                          </div>
+                        </div>
+                      </div>';
                     $counter++;
                 }
                 ?>
@@ -241,9 +241,7 @@ try {
 
 
   <footer class="footer-text">
-
     <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
-
       <div class="container text-center">
         <div class="row align-items-start">
           <div class="col">

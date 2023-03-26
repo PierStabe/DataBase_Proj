@@ -8,9 +8,8 @@ try {
       try {
          $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "','" . $_POST["descrizione"] . "',@lastId);");
          $sondaggio->execute();
-         $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+         $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];
-
 
       } catch (PDOException $e) {
          echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -18,7 +17,6 @@ try {
       }
 
    }
-
 
    if (isset($_POST['testoDomanda']) && isset($_POST['punteggioDomanda'])) {
 
@@ -57,14 +55,11 @@ try {
 
                      $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
-
                   }
-
                }
 
-
                // Prendo l'ultimo id tramite l'output della store procedure
-               $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+               $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
                $lastIdDom = $row['lastId'];
                $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                $domandaUser->execute();
@@ -77,7 +72,7 @@ try {
                $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                $domanda->execute();
                // Prendo l'ultimo id tramite l'output della store procedure
-               $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+               $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
                $lastIdDom = $row['lastId'];
                $domandaAzienda = $pdo->prepare("call InserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
                $domandaAzienda->execute();
@@ -87,7 +82,7 @@ try {
             }
 
             // Prendo l'ultimo id tramite l'output della store procedure
-            $row = $pdo->query("SELECT @lastId AS lastId")->fetch(PDO::FETCH_ASSOC);
+            $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
             $lastId = $row['lastId'];
 
 
@@ -138,7 +133,6 @@ try {
 
       // Invito mandato da un utente premium
       if (isset($_SESSION['loggedPremium']) === true) {
-
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
