@@ -12,9 +12,8 @@ $codice = $_GET["codice"]; // Con il metodo GET prelevo dal link il parametro de
 // Connetto il DB
 require_once('pdo.php');
 
-// Estraggo i dati del sondaggio per mostrarli all'utente
 try {
-
+    // Estraggo i dati del sondaggio per mostrarli all'utente
     $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
     $res_sondaggio = $pdo->prepare($sql_sondaggio);
     $res_sondaggio->execute();
@@ -96,7 +95,7 @@ try {
 
     <main>
 
-        <form action="prove.php" method="post">
+        <form action="compilaSondaggio.php" method="post">
             <br><br>
             <div class="card container text-center" style="width: 50rem;">
                 <div class="card-body">
@@ -164,16 +163,16 @@ try {
 
                     echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '"/>
-                                <label for="btnOpzione">' . $ris[0] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[0] . '</label><br>
 
                                 <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '"/>
-                                <label for="btnOpzione">' . $ris[1] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="btnOpzione"/>
-                                <label for="btnOpzione">' . $ris[2] . '</label><br>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '"/>
+                                <label for="DC' . $domandaId . '">' . $ris[2] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="btnOpzione"/>
-                                <label for="btnOpzione">' . $ris[3] . '</label><br>
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '"/>
+                                <label for="DC' . $domandaId . '">' . $ris[3] . '</label><br>
                             </p>
                         </div>
                     </div>                        

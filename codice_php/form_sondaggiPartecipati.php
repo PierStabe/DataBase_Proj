@@ -1,5 +1,5 @@
 
-<!-- PAGINA IN CUI L'UTENTE PUO' VEDERE I SONDAGGI A CUI HA PARTECIPATO -->
+<!-- PAGINA IN CUI L'UTENTE PUO' VEDERE L'ELENCO DEI SONDAGGI A CUI HA PARTECIPATO -->
 
 <?php
 
@@ -97,7 +97,7 @@ try {
                                 <p class="card-text">' . $res_sondaggi['descrizione'] . '</p>
                             </div>
                             <div class="card-footer"> 
-                                <small><a href="#?codice=' . $res_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                <small><a href="form_mostraSondaggioPartecipato.php?codice=' . $res_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
                             </div>
                         </div>
                     </div>';
