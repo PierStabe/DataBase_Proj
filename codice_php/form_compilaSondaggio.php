@@ -96,7 +96,7 @@ try {
 
     <main>
 
-        <form>
+        <form action="compilaSondaggio.php" method="post">
             <br><br>
             <div class="card container text-center" style="width: 50rem;">
                 <div class="card-body">
@@ -209,7 +209,7 @@ try {
 
             <!-- Bottone per salvare le risposte date -->
             <div class="container text-center">
-                <input class="btn my-4" type='submit' value='Invia'>
+                <input class="btn my-4" type='submit' value='InviaRisposta'>
             </div><br><br>
 
         </form>

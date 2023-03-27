@@ -57,6 +57,7 @@ try {
       padding: 10px 8px;
       background-color: #9900CC;
       color: #FFF;
+      width: 200px;
       border: 1px solid #222;
       border-radius: 10px;
       text-decoration: none;
@@ -86,6 +87,16 @@ try {
         </a>
       </div>
     </nav>
+    <br>
+
+    <!-- Bottoni -->
+    <div class="container text-center">
+      <a class="btn my-2 mx-2" href="form_sondaggio.php">Crea Sondaggio</a>
+      <a class="btn my-2 mx-2" href="form_premiClassifiche.php">Premi e Classifiche</a>
+      <a class="btn my-2 mx-2" href="form_sondaggiPartecipati.php">Sondaggi a cui ho partecipato</a>
+      <a class="btn my-2 mx-2" href="logout.php">Logout</a><br>
+    </div>
+    <br><hr>
 
     <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
@@ -129,16 +140,6 @@ try {
 
         </div>
       </div>
-    </div>
-
-
-
-    <!-- Bottoni -->
-    <div class="container text-center">
-      <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
-      <a class="btn my-2" href="form_premiClassifiche.php">Premi e Classifiche</a><br>
-      <a class="btn my-2" href="form_sondaggiPartecipati.php">Sondaggi a cui ho partecipato</a><br>
-      <a class="btn my-2" href="logout.php">Logout</a><br>
     </div>
 
 
@@ -211,11 +212,11 @@ try {
 
 
     <form action="homePageUser.php" id="inviti" method="POST">
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <?php
-                $counter = 0;
-                while ($res_inviti = $procedure_inviti->fetch()) {
-                    echo '
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <?php
+        $counter = 0;
+        while ($res_inviti = $procedure_inviti->fetch()) {
+          echo '
                       <div class="col">
                         <div class="card text-center">
                           <div class="card-body" style="height: 10rem;">
@@ -231,11 +232,11 @@ try {
                           </div>
                         </div>
                       </div>';
-                    $counter++;
-                }
-                ?>
-            </div>
-        </form>
+          $counter++;
+        }
+        ?>
+      </div>
+    </form>
 
     <br><br>
 

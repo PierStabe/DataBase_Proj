@@ -5,11 +5,25 @@ require_once('pdo.php');
 try {
 
    if (isset($_POST['titoloSondaggio'])) {
-      try {
+      try { 
+         // Creazione della struttura del sondaggio
          $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "','" . $_POST["descrizione"] . "',@lastId);");
          $sondaggio->execute();
          $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];
+
+         // Creazione del creatore del sondaggio -> distinguere i due casi: 
+         // se il sondaggio è stato creato da un premium chiamare creatoreSondaggioUser(email, idSondaggio)
+         // se invece il creatore è un'azienda creatoreSondaggioAzienda(codFis, idSondaggio)
+         if (isset($_SESSION['loggedPremium'])) {
+            $mail = $_SESSION['email'];
+            $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioUser('$mail', '$idSondaggio');");
+         }
+         else {
+            $codFis = $_SESSION['codFiscale'];
+            $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioAzienda('$codFis', '$idSondaggio');");
+         }
+         $creatore_sondaggio->execute();
 
       } catch (PDOException $e) {
          echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());

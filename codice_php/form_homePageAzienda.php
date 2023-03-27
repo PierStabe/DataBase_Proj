@@ -46,6 +46,7 @@ try {
       padding: 10px 8px;
       background-color: #9900CC;
       color: #FFF;
+      width: 200px;
       border: 1px solid #222;
       border-radius: 10px;
       text-decoration: none;
@@ -75,6 +76,14 @@ try {
         </a>
       </div>
     </nav>
+    <br>
+
+    <!-- Bottoni -->
+    <div class="container text-center">
+      <a class="btn my-2 mx-2" href="form_sondaggio.php">Crea Sondaggio</a>
+      <a class="btn my-2 mx-2" href="logout.php">Logout</a><br>
+    </div>
+    <br><hr>
 
     <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
@@ -115,14 +124,6 @@ try {
 
         </div>
       </div>
-    </div>
-
-
-
-    <!-- Bottoni -->
-    <div class="container text-center">
-      <a class="btn my-2" href="form_sondaggio.php">Crea Sondaggio</a><br>
-      <a class="btn my-2" href="logout.php">Logout</a><br>
     </div>
 
 
