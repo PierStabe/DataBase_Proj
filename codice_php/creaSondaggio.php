@@ -136,7 +136,7 @@ try {
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); // TODO il codice sondaggio è da modificare, non è = 1 (ultimo parametro della stored procedure)
+               $inviti = $pdo->prepare("CALL InserisciInvito(NULL,'" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); 
                $inviti->execute();
             }
          } catch (PDOException $e) {
@@ -169,7 +169,7 @@ try {
 
             try {
                for ($i = 0; $i < count($emailRandom); $i++) {
-                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
+                  $inviti = $pdo->prepare("CALL InserisciInvito('NULL','" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
                   $inviti->execute();
                }
             } catch (PDOException $e) {
@@ -180,7 +180,7 @@ try {
 
             for ($i = 0; $i < count($arrayEmail); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
+               $inviti = $pdo->prepare("CALL InserisciInvito('NULL','" . $arrayEmail[$i] . "', $idSondaggio);");
                $inviti->execute();
             }
          }
