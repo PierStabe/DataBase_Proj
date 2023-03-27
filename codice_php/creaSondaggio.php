@@ -169,7 +169,7 @@ try {
 
             try {
                for ($i = 0; $i < count($emailRandom); $i++) {
-                  $inviti = $pdo->prepare("CALL inserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
+                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
                   $inviti->execute();
                }
             } catch (PDOException $e) {
@@ -180,7 +180,7 @@ try {
 
             for ($i = 0; $i < count($arrayEmail); $i++) {
 
-               $inviti = $pdo->prepare("CALL inserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
                $inviti->execute();
             }
          }
