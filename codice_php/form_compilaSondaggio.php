@@ -96,7 +96,7 @@ try {
 
     <main>
 
-        <form action="compilaSondaggio.php" method="post">
+        <form action="prove.php" method="post">
             <br><br>
             <div class="card container text-center" style="width: 50rem;">
                 <div class="card-body">
@@ -169,10 +169,10 @@ try {
                                 <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '"/>
                                 <label for="btnOpzione">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="btnOpzione"/>
                                 <label for="btnOpzione">' . $ris[2] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="btnOpzione"/>
                                 <label for="btnOpzione">' . $ris[3] . '</label><br>
                             </p>
                         </div>
