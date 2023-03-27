@@ -24,7 +24,8 @@ try {
     $res_interessi->execute();
 
     // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
-    $procedure_inviti = $pdo->prepare("CALL mostraSondaggiInviti('$mail')");
+    $variable = 'NULL';
+    $procedure_inviti = $pdo->prepare("CALL mostraSondaggiInviti('$mail', '$variable')");
     $procedure_inviti->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
