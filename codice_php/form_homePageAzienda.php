@@ -80,7 +80,7 @@ try {
 
     <!-- Bottoni -->
     <div class="container text-center">
-      <a class="btn my-2 mx-2" href="form_sondaggio.php">Crea Sondaggio</a>
+      <a class="btn my-2 mx-2" href="form_creaSondaggio.php">Crea Sondaggio</a>
       <a class="btn my-2 mx-2" href="logout.php">Logout</a><br>
     </div>
     <br><hr>

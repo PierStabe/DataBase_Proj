@@ -160,7 +160,7 @@ try {
          exit();
       }
    } else {
-      header("Location:form_sondaggio.php?error=Campi sondaggio obbligati");
+      header("Location:form_creaSondaggio.php?error=Campi sondaggio obbligati");
    }
 
    // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
