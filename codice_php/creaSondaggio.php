@@ -83,13 +83,43 @@ try {
 
 
             } else { // Caso in cui il sondaggio è inserito da azienda metto il parametro creatore della procedure = 1
-               $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
-               $domanda->execute();
+
+               if ($_FILES["foto"]["error"][$i] === 4) {
+                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda->execute();
+
+               } else { // L'immagine è presente
+                  $nomeFile = $_FILES["foto"]["name"][$i];
+                  $grandezzaFile = $_FILES["foto"]["size"][$i];
+                  $nomeTmp = $_FILES["foto"]["tmp_name"][$i];
+
+                  $estensioni = ['jpg', 'jpeg', 'png'];
+                  $estesioneFoto = explode('.', $nomeFile);
+                  $estesioneFoto = strtolower(end($estesioneFoto));
+                  if (!in_array($estesioneFoto, $estensioni)) {
+                     echo
+                        "<script> alert('Estensione foto non valida'); </script>";
+
+                  } else if ($grandezzaFile > 1000000) {
+                     echo
+                        "<script> alert('Grandezza della foto troppo grande'); </script>";
+
+                  } else {
+                     $foto = uniqid();
+                     $foto .= '.' . $estesioneFoto;
+
+                     move_uploaded_file($nomeTmp, '../foto/' . $foto);
+
+                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "',  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda->execute();
+                  }
+               }
                // Prendo l'ultimo id tramite l'output della store procedure
                $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
                $lastIdDom = $row['lastId'];
                $domandaAzienda = $pdo->prepare("call inserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
                $domandaAzienda->execute();
+
 
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
                $composizione->execute();
@@ -124,6 +154,7 @@ try {
                $aperta->execute();
             }
          }
+
       } catch (PDOException $e) {
          echo ("[ERRORE] Dati sondaggio non estrapolati. Errore: " . $e->getMessage());
          exit();
@@ -150,7 +181,7 @@ try {
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); 
+               $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
                $inviti->execute();
             }
          } catch (PDOException $e) {

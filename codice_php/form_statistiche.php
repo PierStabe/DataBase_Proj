@@ -11,16 +11,16 @@
 // }
 
 // // Connetto il DB
-// require_once('pdo.php');
+require_once('pdo.php');
 
-// try {
-//     $mail = $_SESSION['email'];
+try {
+     $mail = $_SESSION['email'];
+    
 
-
-// } catch (PDOException $e) {
-//     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-//     exit();
-// }
+ } catch (PDOException $e) {
+     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+     exit();
+ }
 
 ?>
 
@@ -87,6 +87,8 @@
             <p><b>Statistiche</b></p>
             <p>Visualizza tutte le statistiche dei sondaggi di Your Survey</p>
         </div>
+
+
 
    
 
