@@ -163,16 +163,16 @@ try {
                     }
 
                     echo '
-                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="btnOpzione"/>
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '"/>
                                 <label for="btnOpzione">' . $ris[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="btnOpzione"/>
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '"/>
                                 <label for="btnOpzione">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="btnOpzione"/>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '"/>
                                 <label for="btnOpzione">' . $ris[2] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="btnOpzione"/>
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '"/>
                                 <label for="btnOpzione">' . $ris[3] . '</label><br>
                             </p>
                         </div>
@@ -196,7 +196,7 @@ try {
                             echo '<p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="rispostaAperta" rows="5" cols="98"></textarea>
+                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98"></textarea>
                                 
                             </p>
                         </div>
@@ -209,7 +209,7 @@ try {
 
             <!-- Bottone per salvare le risposte date -->
             <div class="container text-center">
-                <input class="btn my-4" type='submit' value='Invia'>
+                <input class="btn my-4" type='submit' name='inviaRisposta' value='Invia'>
             </div><br><br>
 
         </form>

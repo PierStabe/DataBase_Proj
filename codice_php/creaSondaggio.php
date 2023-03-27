@@ -235,7 +235,7 @@ try {
       exit();
    }
 } catch (PDOException $e) {
-   echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+   echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
    exit();
 }
 
