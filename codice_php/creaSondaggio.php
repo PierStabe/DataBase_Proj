@@ -28,7 +28,7 @@ try {
             if (isset($_SESSION['loggedPremium'])) {
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
-                  $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
 
                } else { // L'immagine è presente
@@ -53,7 +53,7 @@ try {
 
                      move_uploaded_file($nomeTmp, '../foto/' . $foto);
 
-                     $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
                   }
                }
@@ -61,7 +61,7 @@ try {
                // Prendo l'ultimo id tramite l'output della store procedure
                $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
                $lastIdDom = $row['lastId'];
-               $domandaUser = $pdo->prepare("call InserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
+               $domandaUser = $pdo->prepare("call inserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                $domandaUser->execute();
 
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
@@ -69,12 +69,12 @@ try {
 
 
             } else { // Caso in cui il sondaggio è inserito da azienda metto il parametro creatore della procedure = 1
-               $domanda = $pdo->prepare("CALL InserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+               $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "', '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                $domanda->execute();
                // Prendo l'ultimo id tramite l'output della store procedure
                $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
                $lastIdDom = $row['lastId'];
-               $domandaAzienda = $pdo->prepare("call InserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
+               $domandaAzienda = $pdo->prepare("call inserisciDomandaAzienda('" . $_SESSION['codFiscale'] . "', $lastIdDom)");
                $domandaAzienda->execute();
 
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
@@ -89,24 +89,24 @@ try {
             if ($_POST['tipoRisposta'][$i] === 'chiusa') {
 
                // Inserimento dentro tabella CHIUSA della domanda
-               $chiusa = $pdo->prepare("CALL InserisciRispostaChiusa('" . $lastId . "')");
+               $chiusa = $pdo->prepare("CALL inserisciRispostaChiusa('" . $lastId . "')");
                $chiusa->execute();
 
                // Inserimento delle varie opzioni alla domanda chiusa
-               $opz1 = $pdo->prepare("CALL InserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
+               $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
                $opz1->execute();
 
-               $opz2 = $pdo->prepare("CALL InserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
+               $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
                $opz2->execute();
 
-               $opz3 = $pdo->prepare("CALL InserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
+               $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
                $opz3->execute();
 
-               $opz4 = $pdo->prepare("CALL InserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
+               $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
                $opz4->execute();
             } else {
                // Inserimento dentro la tabella APERTA della domanda
-               $aperta = $pdo->prepare("CALL InserisciRispostaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
+               $aperta = $pdo->prepare("CALL inserisciRispostaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
             }
          }
@@ -136,7 +136,7 @@ try {
          try {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); // TODO il codice sondaggio è da modificare, non è = 1 (ultimo parametro della stored procedure)
+               $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);"); 
                $inviti->execute();
             }
          } catch (PDOException $e) {
@@ -169,7 +169,7 @@ try {
 
             try {
                for ($i = 0; $i < count($emailRandom); $i++) {
-                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
+                  $inviti = $pdo->prepare("CALL inserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
                   $inviti->execute();
                }
             } catch (PDOException $e) {
@@ -180,7 +180,7 @@ try {
 
             for ($i = 0; $i < count($arrayEmail); $i++) {
 
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
+               $inviti = $pdo->prepare("CALL inserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
                $inviti->execute();
             }
          }

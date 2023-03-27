@@ -17,7 +17,7 @@ try {
     $mail = $_SESSION['email'];
 
     // Estraggo i dati dei sondaggi a cui l'utente ha partecipato per mostrarli nelle cards
-    $procedure_sondaggi = $pdo->prepare("CALL mostraSondaggiInviti('$mail')");
+    $procedure_sondaggi = $pdo->prepare("CALL mostraSondaggiInviti('$mail', 'Accettato')");
     $procedure_sondaggi->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
