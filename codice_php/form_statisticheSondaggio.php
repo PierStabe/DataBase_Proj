@@ -192,16 +192,18 @@ try {
                     //TODO /t tra risposta e percent.
                     echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[0] . '       ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[0] . ' <b> ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
 
                                 <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[1] . '       ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[1] . ' <b> ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
 
                                 <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[2] . '       ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
 
                                 <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[3] . ' ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%  </b></label><br><br>
+
+                                <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
                             </p>
                         </div>
                     </div>                        
@@ -213,7 +215,7 @@ try {
 
                     $sqlAperta = $pdo->prepare("SELECT RISPOSTA_APERTA.testo FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
                     $sqlAperta->execute();
-                    //$risposteAp = $sqlAperta->fetch();
+
 
                     // Stampo la text area                    
                     echo '
@@ -226,25 +228,21 @@ try {
                         echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
                     }
 
-                    echo '<p class="card-text">
+                    echo '
+                            <p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
                                 <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="1" cols="35" disabled></textarea>
                                 
                             </p>
                         </div>
-                    </div>    
-                    ';
+                    </div>    ';
 
-                    // Inizializza le variabili per la lunghezza minima, massima e media
                     $lunghezza_minima = PHP_INT_MAX;
                     $lunghezza_massima = 0;
                     $lunghezza_media = 0;
 
-                    while ($risposteAp = $sqlAperta->fetch()) {
-                        echo $risposteAp['testo'] . '<br><br>';
-                    }
-                    
+                    echo print_r($risposteAp['RISPOSTA_APERTA.testo']) . '<br>';
                     
                     echo '0 : ' .$risposteAp[0]. '<br>';
                     echo '1 : ' .$risposteAp[1]. '<br>';
@@ -256,27 +254,31 @@ try {
                         echo $risposteAp[0];
                         echo $risposteAp[1];
 
-                        echo 'lunghezza ' .$i . ' : ' . $lunghezza.'<br>';
+                            if ($lunghezza < $lunghezza_minima) {
+                                $lunghezza_minima = $lunghezza;
+                            }
+                            if ($lunghezza > $lunghezza_massima) {
+                                $lunghezza_massima = $lunghezza;
+                            }
+                            $lunghezza_media = $lunghezza_media + $lunghezza;
+                        }
+                        $numero_di_stringhe = count($risposteAp);
+                        if ($numero_di_stringhe > 0) {
+                            $lunghezza_media /= $numero_di_stringhe;
+                        }
 
-                        // if ($lunghezza < $lunghezza_minima) {
-                        //     $lunghezza_minima = $lunghezza;
-                        // }
-                        // if ($lunghezza > $lunghezza_massima) {
-                        //     $lunghezza_massima = $lunghezza;
-                        // }
-                        // $lunghezza_media = $lunghezza_media + $lunghezza;
                     }
-                    // $numero_di_stringhe = count($risposteAp);
-                    // if ($numero_di_stringhe > 0) {
-                    //     $lunghezza_media /= $numero_di_stringhe;
-                    // }
-
-                    // Stampa i risultati
-                    //echo "Lunghezza minima: " . $lunghezza;
-
-                    echo "Lunghezza minima: " . $lunghezza_minima;
-                    echo "Lunghezza massima: " . $lunghezza_massima;
-                    echo "Lunghezza media: " . $lunghezza_media;
+                    echo '
+                
+                                       <b> Risposta più corta : ' . $lunghezza_minima . ' </b><br>
+                                       <b> Risposta più lunga : ' . $lunghezza_massima . ' </b> <br>
+                                       <b> Media caratteri utilizzati : ' . $lunghezza_media . ' </b><br>
+                                    </div>
+                                </div>
+                            </p>
+                        </div>
+                    </div>    
+                ';
 
                 }
             }

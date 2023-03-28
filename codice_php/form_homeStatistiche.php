@@ -12,14 +12,22 @@ session_start();
 require_once('pdo.php');
 
 try {
-    $mail = $_SESSION['email'];
+    if (isset($_SESSION['loggedPremium'])) {
 
-    // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
-    $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
-    $sondaggiCreati->execute();
-    // $sondaggio = "SELECT * FROM SONDAGGIO, CREAZIONE_U WHERE emailUtentePremium = '$mail' AND SONDAGGIO.codice = codiceSondaggio;";
-    // $sondaggiCreati = $pdo->prepare($sondaggio);
-    // $sondaggiCreati->execute();
+        $mail = $_SESSION['email'];
+
+        // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
+        $sondaggiCreati->execute();
+
+    } else {
+        $codFis = $_SESSION['codFiscale'];
+
+        // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiAzienda('$codFis')");
+        $sondaggiCreati->execute();
+    }
+
 
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -120,9 +128,14 @@ try {
                     <div class="col">
                         <div class="card text-center">
                             <div class="card-body" style="height: 10rem;">
-                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
-                                <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
+                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>';
+                                
+                                if($res_sondaggio['stato'] === "APERTO"){
+                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                                } else {
+                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                                }
+                                echo ' <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
                                 <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                             </div>
                             <div class="card-footer"> 
