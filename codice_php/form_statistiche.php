@@ -1,8 +1,7 @@
 <!-- PAGINA IN CUI L'UTENTE PUO' VISUALIZZARE LE STATISTICHE DEI SONDAGGI -->
 
 <?php
-
-// session_start();
+session_start();
 // if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
 //     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
 //     header('Location: form_login_user.php');
@@ -15,10 +14,12 @@ require_once('pdo.php');
 try {
     $mail = $_SESSION['email'];
 
-
     // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
     $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
     $sondaggiCreati->execute();
+    // $sondaggio = "SELECT * FROM SONDAGGIO, CREAZIONE_U WHERE emailUtentePremium = '$mail' AND SONDAGGIO.codice = codiceSondaggio;";
+    // $sondaggiCreati = $pdo->prepare($sondaggio);
+    // $sondaggiCreati->execute();
 
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -114,21 +115,18 @@ try {
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
                 while ($res_sondaggio = $sondaggiCreati->fetch()) {
-                    echo 'TITOLO : '. $res_sondaggio['titolo'] . '<br>';
-                    echo 'EMAIL : '. $res_sondaggio['emailUtentePremium'] . '<br>';
-                    echo 'CODICE SONDAGGIO : '. $res_sondaggio['codice'] . '<br>';
 
                     echo '
                         <div class="col">
                             <div class="card text-center">
                                 <div class="card-body" style="height: 10rem;">
                                     <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">' . $res_sondaggio['emailUtentePremium'] . '</h6>
-                                    <p class="card-text">' . $res_sondaggio['codice'] . '</p>
+                                    <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
+                                    <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
+                                    <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                                 </div>
                                 <div class="card-footer"> 
-                                    <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
-                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                    <small><a href="form_sondaggioStatistiche.php?codice='.$res_sondaggio['codice'].'" style="color: #9900CC;">Vai al sondaggio</a></small>
                                 </div>
                             </div>
                         </div>';
