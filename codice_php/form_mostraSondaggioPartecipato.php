@@ -17,7 +17,6 @@ try {
     $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
     $res_sondaggio = $pdo->prepare($sql_sondaggio);
     $res_sondaggio->execute();
-
     $dati_sondaggio = $res_sondaggio->fetch();
     $titolo = $dati_sondaggio['titolo'];
     $dominio = $dati_sondaggio['parolaChiaveDominio'];
@@ -119,6 +118,7 @@ try {
 
             // Salvo l'id della domanda corrente
             $domandaId = $domande['id'];
+            $mail = $_SESSION['email'];
 
             // Per gestire la visualizzazione delle domande aperte o chiuse controllo se l'id della domanda corrente si trova dentro la tabella delle domande chiuse
             try {
@@ -134,8 +134,15 @@ try {
             // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
             $tipoDomanda = $domadaChiusa->fetch();
             if ($tipoDomanda['counter'] == 1) {
-                // Prelevo le possibili opzioni della domanda corrente
+                
                 try {
+                    // Prelevo l'opzione selezionata dall'utente
+                    $sql_opzioneSelezionata = $pdo->prepare("SELECT * FROM RISPOSTA_CHIUSA WHERE emailUtente = '$mail' AND idDomandaChiusa = $domandaId");
+                    $sql_opzioneSelezionata->execute();
+                    $res_nrOpzione = $sql_opzioneSelezionata->fetch();
+                    $nrOpzione = $res_nrOpzione['numeroOpzione'];
+
+                    // Prelevo le possibili opzioni della domanda corrente
                     $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
                     $res_risposte = $pdo->prepare($sql_risposte);
                     $res_risposte->execute();
@@ -162,18 +169,22 @@ try {
                     echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
                 }
 
+                for ($var = 1; $var <= count($ris); $var++) {
+                    if($var == $nrOpzione) { // Controllo se l'opzione corrente è l'opzione che era stata selezionata
+                        echo '
+                        <input type="radio" id="btnOpzione" value="' . $ris[$var-1] . '" name="' . $domandaId . '" checked="checked"/>
+                        <label for="' . $domandaId . '">' . $ris[$var-1] . '</label><br>
+                        ';
+                    }
+                    else {
+                        echo '
+                        <input type="radio" id="btnOpzione" value="' . $ris[$var-1] . '" name="' . $domandaId . '" disabled="disabled"/>
+                        <label for="' . $domandaId . '">' . $ris[$var-1] . '</label><br>
+                        ';
+                    }
+                }
+
                 echo '
-                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '"/>
-                                <label for="DC' . $domandaId . '">' . $ris[0] . '</label><br>
-
-                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '"/>
-                                <label for="DC' . $domandaId . '">' . $ris[1] . '</label><br>
-
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '"/>
-                                <label for="DC' . $domandaId . '">' . $ris[2] . '</label><br>
-
-                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '"/>
-                                <label for="DC' . $domandaId . '">' . $ris[3] . '</label><br>
                             </p>
                         </div>
                     </div>                        
@@ -182,6 +193,17 @@ try {
 
             // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
             else {
+                try {
+                    // Prelevo la risposta data dall'utente
+                    $sql_rispostaAperta = $pdo->prepare("SELECT * FROM RISPOSTA_APERTA WHERE emailUtente = '$mail' AND idDomandaAperta = $domandaId");
+                    $sql_rispostaAperta->execute();
+                    $res_aperta = $sql_rispostaAperta->fetch();
+                    $risAperta = $res_aperta['testo'];
+                } catch (PDOException $e) {
+                    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                    exit();
+                }
+                
                 // Stampo la text area                    
                 echo '
                     <br> 
@@ -195,8 +217,8 @@ try {
 
                 echo '<p class="card-text">
 
-                                <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98"></textarea>
+                                <label for="rispostaAperta">Ecco la tua risposta:</label><br>
+                                <textarea id="rispostaAperta" name="' . $domandaId . '" rows="5" cols="98" disabled="disabled">' . $risAperta . '</textarea>
                                 
                             </p>
                         </div>
