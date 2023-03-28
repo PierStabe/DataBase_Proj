@@ -1,4 +1,3 @@
-
 <!-- PAGINA IN CUI L'UTENTE PUO' VISUALIZZARE LE STATISTICHE DEI SONDAGGI -->
 
 <?php
@@ -14,13 +13,17 @@
 require_once('pdo.php');
 
 try {
-     $mail = $_SESSION['email'];
-    
+    $mail = $_SESSION['email'];
 
- } catch (PDOException $e) {
-     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-     exit();
- }
+
+    // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+    $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
+    $sondaggiCreati->execute();
+
+} catch (PDOException $e) {
+    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+    exit();
+}
 
 ?>
 
@@ -33,7 +36,8 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -67,7 +71,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                        class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -75,7 +80,8 @@ try {
 
         <h1 class="text-center">Statistiche dei Sondaggi</h1>
         <hr>
-        <p class="container text-center" style="max-width: 800px">Questa è la pagina in cui puoi visualizzare i premi da te conseguiti,
+        <p class="container text-center" style="max-width: 800px">Questa è la pagina in cui puoi visualizzare i premi da
+            te conseguiti,
             i premi disponibili e le classifiche di Your Survey</p><br>
 
     </header>
@@ -88,9 +94,34 @@ try {
             <p>Visualizza tutte le statistiche dei sondaggi di Your Survey</p>
         </div>
 
+        <form action="homePageUser.php" id="inviti" method="POST">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                while ($res_sondaggio = $sondaggiCreati->fetch()) {
+                    echo 'TITOLO : '. $res_sondaggio['titolo'] . '<br>';
+                    echo 'EMAIL : '. $res_sondaggio['emailUtentePremium'] . '<br>';
+                    echo 'CODICE SONDAGGIO : '. $res_sondaggio['codice'] . '<br>';
+
+                    echo '
+                        <div class="col">
+                            <div class="card text-center">
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
+                                    <h6 class="card-subtitle mb-2 text-muted">' . $res_sondaggio['emailUtentePremium'] . '</h6>
+                                    <p class="card-text">' . $res_sondaggio['codice'] . '</p>
+                                </div>
+                                <div class="card-footer"> 
+                                    <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
+                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                </div>
+                            </div>
+                        </div>';
+                }
+                ?>
+            </div>
+        </form>
 
 
-   
 
         <br><br>
     </main>
