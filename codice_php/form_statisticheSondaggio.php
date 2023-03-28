@@ -201,7 +201,9 @@ try {
                                 <label for="DC' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
 
                                 <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%  </b></label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%  </b></label><br><br>
+
+                                <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
                             </p>
                         </div>
                     </div>                        

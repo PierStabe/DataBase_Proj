@@ -128,9 +128,14 @@ try {
                     <div class="col">
                         <div class="card text-center">
                             <div class="card-body" style="height: 10rem;">
-                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
-                                <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
+                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>';
+                                
+                                if($res_sondaggio['stato'] === "APERTO"){
+                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                                } else {
+                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                                }
+                                echo ' <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
                                 <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                             </div>
                             <div class="card-footer"> 
