@@ -232,27 +232,21 @@ try {
                             <p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="1" cols="35" disabled></textarea>
-                                
-                            </p>
-                        </div>
-                    </div>    ';
+                    
+                                <div class="row align-items-start">
+                                    <div class="col">
+                                        <textarea id="rispostaAperta" name="rispostaAperta ' . $domandaId . '" rows="3" cols="35" disabled></textarea>
+                                    </div>
+                                    <div class="col">';
 
                     $lunghezza_minima = PHP_INT_MAX;
                     $lunghezza_massima = 0;
                     $lunghezza_media = 0;
 
-                    echo print_r($risposteAp['RISPOSTA_APERTA.testo']) . '<br>';
-                    
-                    echo '0 : ' .$risposteAp[0]. '<br>';
-                    echo '1 : ' .$risposteAp[1]. '<br>';
+                    while ($risposteAp = $sqlAperta->fetch()) {
 
-                    // Calcola la lunghezza di ogni stringa nell'array e aggiorna le variabili di lunghezza minima, massima e media
-                    for ($i = 0; $i < count($risposteAp); $i++) {
-                        $lunghezza = strlen($risposteAp[$i]);
-                        echo 'lunghezza ' .$i . ' : ' .$risposteAp[$i] .'<br>';
-                        echo $risposteAp[0];
-                        echo $risposteAp[1];
+                        for ($i = 0; $i < count($risposteAp); $i++) {
+                            $lunghezza = strlen($risposteAp['testo']);
 
                             if ($lunghezza < $lunghezza_minima) {
                                 $lunghezza_minima = $lunghezza;

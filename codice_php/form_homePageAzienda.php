@@ -127,38 +127,6 @@ try {
     </div>
 
 
-
-    <hr>
-    <div>
-      <h5><b>Sondaggi creati</b></h5><br>
-      <p>Nell'area sottostante puoi trovare la lista dei sondaggi creati.</p><br>
-    </div><br>
-    <!-- Container per contenere le diverse card con i sondaggi per cui l'utente ha ricevuto l'invito -->
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-
-      <?php
-      // Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
-      while ($dati_sondaggi = $res_sondaggi->fetch()) {
-
-        // Inserisco ogni sondaggio in una card che viene posizionata all'interno delle 3 colonne del container di cards
-        echo '
-          <div class="col">
-            <div class="card text-center">
-              <div class="card-body" style="height: 10rem;">
-                <h5 class="card-title">' . $dati_sondaggi['titolo'] . '</h5>
-                <h6 class="card-subtitle mb-2 text-muted">' . $dati_sondaggi['parolaChiave'] . '</h6>
-                <p class="card-text">' . $dati_sondaggi['descrizione'] . '</p>
-              </div>
-              <div class="card-footer"> 
-                <small><a href="form_compilaSondaggio.php?codice=' . $dati_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
-              </div>
-            </div>
-          </div>';
-      }
-      ?>
-
-    </div>
-
     <br><br>
 
   </main>

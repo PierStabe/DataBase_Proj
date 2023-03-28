@@ -84,6 +84,8 @@ try {
                 echo '<a class="btn my-2 mx-2" href="form_homePageAdmin.php">Home</a>';
             } else if (isset($_SESSION['loggedPremium'])) {
                 echo '<a class="btn my-2 mx-2" href="form_homePagePremium.php">Home</a>';
+            } else if (isset($_SESSION['loggedA'])) {
+                echo '<a class="btn my-2 mx-2" href="form_homePageAzienda.php">Home</a>';
             } else {
                 echo '<a class="btn my-2 mx-2" href="form_homePageUser.php">Home</a>';
             }
