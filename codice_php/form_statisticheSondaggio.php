@@ -211,9 +211,9 @@ try {
                 // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
                 else {
 
-                    $sqlAperta = $pdo->prepare("SELECT * FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
+                    $sqlAperta = $pdo->prepare("SELECT RISPOSTA_APERTA.testo FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
                     $sqlAperta->execute();
-                    $risposteAp = $sqlAperta->fetch();
+                    //$risposteAp = $sqlAperta->fetch();
 
                     // Stampo la text area                    
                     echo '
@@ -233,14 +233,18 @@ try {
                                 
                             </p>
                         </div>
-                    </div>    ';
+                    </div>    
+                    ';
 
                     // Inizializza le variabili per la lunghezza minima, massima e media
                     $lunghezza_minima = PHP_INT_MAX;
                     $lunghezza_massima = 0;
                     $lunghezza_media = 0;
 
-                    echo print_r($risposteAp['RISPOSTA_APERTA.testo']) . '<br>';
+                    while ($risposteAp = $sqlAperta->fetch()) {
+                        echo $risposteAp['testo'] . '<br><br>';
+                    }
+                    
                     
                     echo '0 : ' .$risposteAp[0]. '<br>';
                     echo '1 : ' .$risposteAp[1]. '<br>';

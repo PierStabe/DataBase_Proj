@@ -46,8 +46,7 @@ try {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Importo la libreria CSS di Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
   <title>Your Survey</title>
 
@@ -82,8 +81,7 @@ try {
     <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">
-          <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
-            class="d-inline-block align-text-top">
+          <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
           Your Survey
         </a>
       </div>
@@ -98,7 +96,8 @@ try {
       <a class="btn my-2 mx-2" href="logout.php">Logout</a><br>
     </div>
 
-    <br><hr>
+    <br>
+    <hr>
 
     <h1 class="text-center">Benvenuto in Your Survey</h1>
     <hr>
@@ -137,6 +136,33 @@ try {
               <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
               <a class="btn my-4" href="form_homeStatistiche.php">Statistiche</a>
             </p>
+          </div>
+          <!-- Crea un nuovo dominio -->
+          <div class="col">
+            <b>
+              <h4 class="text-center">Crea un nuovo Dominio</h4>
+            </b>
+            <form action="homePageUser.php" id="nuovoDominio" method="POST">
+              <div class="container text-center">
+                
+                <?php if (isset($_GET['error'])) { ?>
+                  <i>
+                    <label style="color:red">
+                      <?php echo $_GET['error']; ?>
+                    </label>
+                  </i>
+                <?php } ?>
+                <br>
+
+                <label for="dominio" style="font-size:12px"><b>Nome nuovo dominio</b></label><br>
+                <input type="text" name="dominio" id="inputDominio" placeholder="Inserisci un dominio" style="width: 350px;" form="nuovoDominio" required><br>
+
+                <label for="descrizione" style="font-size:12px"><b>Descrizione</b></label><br>
+                <textarea name="descrizione" id="inputDescrizione" placeholder="Inserisci una descrizione per il nuovo dominio" rows="4" cols="45" maxlength=199 form="nuovoDominio" required></textarea><br>
+
+                <input class="btn my-2 mx-3" type="submit" name="creaDominio" value="Crea Dominio" form="nuovoDominio">
+              </div>
+            </form>
           </div>
 
         </div>
@@ -177,8 +203,7 @@ try {
               ?>
             </ul>
           </div><br>
-          <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi"
-            form="dominioInteresse"><br><br>
+          <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi" form="dominioInteresse"><br><br>
         </div>
 
         <div class="col">
@@ -199,8 +224,7 @@ try {
               ?>
             </ul>
           </div><br>
-          <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi"
-            form="dominioInteresse"><br><br>
+          <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi" form="dominioInteresse"><br><br>
         </div>
 
       </div>

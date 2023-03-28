@@ -211,7 +211,7 @@ try {
                             echo '<p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98"></textarea>
+                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98" maxlength=300></textarea>
                                 
                             </p>
                         </div>
