@@ -111,16 +111,16 @@ try {
             <form action="creaSondaggio.php" method="post"><br>
 
                 <b><label for="titoloSondaggio">Titolo</label></b><br>
-                <input type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 300px;" required form="invio"><br><br>
+                <input class="text-center" type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 500px;" required form="invio"><br><br>
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
-                <input type="date" name="dataChiusura" id="dataChiusura" min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 300px;" required form="invio"><br><br>
+                <input class="text-center" type="date" name="dataChiusura" id="dataChiusura" min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 500px;" required form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
-                <input type="number" name="maxUtenti" id="maxUtenti" value=1 min=1 max=20 style="width: 300px;" required form="invio"><br><br>
+                <input class="text-center" type="number" name="maxUtenti" id="maxUtenti" value=1 min=1 max=20 style="width: 500px;" required form="invio"><br><br>
 
                 <b><label for="dominio">Dominio</label></b><br>
-                <select name="dominio" id="dominio" style="width: 300px;" form="invio">
+                <select class="text-center" name="dominio" id="dominio" style="width: 500px;" form="invio">
                     <?php
                         while ($dominio = $res_domini->fetch()) {
                             echo '<option value="' . $dominio['parolaChiave'] . '">' . $dominio['parolaChiave'] . '</option>';
@@ -140,16 +140,16 @@ try {
 
 
                 <div class="domanda">
-                    <b><label for="testoDomanda">Domanda:</label></b>
-                    <input type="text" name="testoDomanda[]" maxlength=199 required form="invio">
+                    <b><label for="testoDomanda">Domanda:</label></b><br>
+                    <input type="text" name="testoDomanda[]" maxlength=199 style="width: 500px;" required form="invio"><br><br>
 
-                    <label for="punteggioDomanda">Punteggio:</label>
+                    <b><label for="punteggioDomanda">Punteggio</label></b>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"></input> <br><br>
 
-                    <b><label for="foto">Foto:</label></b>
+                    <b><label for="foto">Foto</label></b>
                     <input type="file" name="foto[]" id="foto" form="invio"><br><br>
 
-                    <b><label for="tipoRisposta">Tipo di risposta:</label></b>
+                    <b><label for="tipoRisposta">Tipo di risposta</label></b>
                     <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
                         <option value="chiusa">Chiusa</option>
                         <option value="aperta">Aperta</option>
@@ -160,16 +160,16 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;" required form="invio"><br><br>
                     </div>
 
 
@@ -202,16 +202,16 @@ try {
             <template id="domanda-template"><br>
 
                 <div class="domanda">
-                    <b><label for="testoDomanda">Domanda:</label></b>
-                    <input type="text" name="testoDomanda[]" maxlength=199 required form="invio">
+                    <b><label for="testoDomanda">Domanda:</label></b><br>
+                    <input type="text" name="testoDomanda[]" maxlength=199 style="width: 500px;" required form="invio"><br><br>
 
-                    <label for="punteggioDomanda">Punteggio:</label>
+                    <b><label for="punteggioDomanda">Punteggio</label></b>
                     <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
-                    <b><label for="foto">Foto:</label></b>
+                    <b><label for="foto">Foto</label></b>
                     <input type="file" name="foto[]" id="foto" form="invio"><br><br>
 
-                    <b><label for="tipoRisposta">Tipo di risposta:</label></b>
+                    <b><label for="tipoRisposta">Tipo di risposta</label></b>
                     <select name="tipoRisposta[]" onchange="mostraOpzioni(this)" form="invio">
                         <option value="chiusa">Chiusa</option>
                         <option value="aperta">Aperta</option>
@@ -222,16 +222,16 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;" required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;" required form="invio"><br><br>
                     </div>
 
 

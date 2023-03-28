@@ -90,7 +90,7 @@ try {
 
     <!-- Bottoni -->
     <div class="container text-center">
-      <a class="btn my-2 mx-2" href="#todo">Assegna Premio</a>
+      <a class="btn my-2 mx-2" href="form_creazionePremio.php">Assegna Premio</a>
       <a class="btn my-2 mx-2" href="form_premiClassifiche.php">Premi e Classifiche</a>
       <a class="btn my-2 mx-2" href="form_sondaggiPartecipati.php">Sondaggi a cui ho partecipato</a>
       <a class="btn my-2 mx-2" href="logout.php">Logout</a><br>

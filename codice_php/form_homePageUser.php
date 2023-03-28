@@ -150,13 +150,13 @@ try {
                         <form action="homePageUser.php" id="nuovoPremium" method="POST"></form>
                         <div class="container text-center">
 
-                            <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
+                            <label for="titolareCarta" style="font-size:12px"><b>Titolare Carta</b></label><br>
                             <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" form="nuovoPremium" required><br>
 
-                            <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
+                            <label for="numCarta" style="font-size:12px"><b>Numero di Carta</b></label><br>
                             <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" form="nuovoPremium" required><br>
 
-                            <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
+                            <label for="titolareCarta" style="font-size:12px"><b>Conferma la tua Email</b></label><br>
 
                             <?php
                             echo '
