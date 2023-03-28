@@ -14,17 +14,17 @@ require_once('pdo.php');
 try {
     if (isset($_SESSION['loggedPremium'])) {
 
-    $mail = $_SESSION['email'];
+        $mail = $_SESSION['email'];
 
-    // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
-    $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
-    $sondaggiCreati->execute();
+        // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
+        $sondaggiCreati->execute();
 
     } else {
         $codFis = $_SESSION['codFiscale'];
 
         // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
-        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$codFis')");
+        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiAzienda('$codFis')");
         $sondaggiCreati->execute();
     }
 
