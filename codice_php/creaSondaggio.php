@@ -133,7 +133,7 @@ try {
             if ($_POST['tipoRisposta'][$i] === 'chiusa') {
 
                // Inserimento dentro tabella CHIUSA della domanda
-               $chiusa = $pdo->prepare("CALL inserisciRispostaChiusa('" . $lastId . "')");
+               $chiusa = $pdo->prepare("CALL inserisciDomandaChiusa('" . $lastId . "')");
                $chiusa->execute();
 
                // Inserimento delle varie opzioni alla domanda chiusa
@@ -150,7 +150,7 @@ try {
                $opz4->execute();
             } else {
                // Inserimento dentro la tabella APERTA della domanda
-               $aperta = $pdo->prepare("CALL inserisciRispostaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
+               $aperta = $pdo->prepare("CALL inserisciDomandaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
             }
          }
@@ -235,7 +235,7 @@ try {
       exit();
    }
 } catch (PDOException $e) {
-   echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+   echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
    exit();
 }
 
