@@ -123,10 +123,10 @@ try {
                 <textarea class="text-center" name="descrizione" id="descrizione" placeholder="Inserisci una descrizione per il nuovo premio" rows="4" cols="45" maxlength=199 style="width: 500px" required></textarea><br><br>
 
                 <label for="punti" style="width: 300px"><b>Punti bonus necessari per vincerlo</b></label><br>
-                <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px"><br><br>
+                <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px" required><br><br>
 
                 <label for="foto"><b>Foto</b></label><br>
-                <input class="text-center" type="file" name="foto[]" id="foto"><br><br>
+                <input type="file" name="foto" id="foto"><br><br>
 
                 <input class="btn my-2 mx-2" type="submit" name="creaPremio" value="Crea Premio" form="nuovoPremio">
 

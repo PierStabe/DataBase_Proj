@@ -38,7 +38,7 @@ try {
          for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
 
             // Inserimento dentro la store procedure della DOMANDA
-            // Caso in cui il sondaggio è inserito da utente metto il parametro creatore della procedure = 0
+            // Caso in cui il sondaggio è inserito da utente
             if (isset($_SESSION['loggedPremium'])) {
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
@@ -82,7 +82,7 @@ try {
                $composizione->execute();
 
 
-            } else { // Caso in cui il sondaggio è inserito da azienda metto il parametro creatore della procedure = 1
+            } else { // Caso in cui il sondaggio è inserito da azienda 
 
                if ($_FILES["foto"]["error"][$i] === 4) {
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
