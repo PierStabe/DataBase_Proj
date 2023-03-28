@@ -12,14 +12,22 @@ session_start();
 require_once('pdo.php');
 
 try {
+    if (isset($_SESSION['loggedPremium'])) {
+
     $mail = $_SESSION['email'];
 
     // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
     $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
     $sondaggiCreati->execute();
-    // $sondaggio = "SELECT * FROM SONDAGGIO, CREAZIONE_U WHERE emailUtentePremium = '$mail' AND SONDAGGIO.codice = codiceSondaggio;";
-    // $sondaggiCreati = $pdo->prepare($sondaggio);
-    // $sondaggiCreati->execute();
+
+    } else {
+        $codFis = $_SESSION['codFiscale'];
+
+        // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
+        $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$codFis')");
+        $sondaggiCreati->execute();
+    }
+
 
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
