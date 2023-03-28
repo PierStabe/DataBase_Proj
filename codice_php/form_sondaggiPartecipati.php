@@ -45,6 +45,7 @@ try {
             padding: 10px 8px;
             background-color: #9900CC;
             color: #FFF;
+            width: 200px;
             border: 1px solid #222;
             border-radius: 10px;
             text-decoration: none;
@@ -73,7 +74,22 @@ try {
                     Your Survey
                 </a>
             </div>
-        </nav>
+        </nav><br>
+
+        <!-- Bottoni -->
+        <div class="container text-center">
+            <?php
+            //L'utente viene reindirizzato alla sua homepage in base al tipo di utente che è
+            if (isset($_SESSION['loggedAdmin'])) {
+                echo '<a class="btn my-2 mx-2" href="form_homePageAdmin.php">Home</a>';
+            } else if (isset($_SESSION['loggedPremium'])) {
+                echo '<a class="btn my-2 mx-2" href="form_homePagePremium.php">Home</a>';
+            } else {
+                echo '<a class="btn my-2 mx-2" href="form_homePageUser.php">Home</a>';
+            }
+            ?>
+        </div>
+        <hr>
 
         <h1 class="text-center">Sondaggi a cui ho partecipato</h1>
         <hr>

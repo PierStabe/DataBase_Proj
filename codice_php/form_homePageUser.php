@@ -46,8 +46,7 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>Your Survey</title>
 
@@ -82,8 +81,7 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
-                        class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
                     Your Survey
                 </a>
             </div>
@@ -96,7 +94,8 @@ try {
             <a class="btn my-2 mx-2" href="form_sondaggiPartecipati.php">Sondaggi a cui ho partecipato</a>
             <a class="btn my-2 mx-2" href="logout.php">Logout</a>
         </div>
-        <br><hr>
+        <br>
+        <hr>
 
         <h1 class="text-center">Benvenuto in Your Survey</h1>
         <hr>
@@ -152,12 +151,10 @@ try {
                         <div class="container text-center">
 
                             <label for="titolareCarta" style="font-size:12px">Titolare Carta</label><br>
-                            <input type="text" name="titolareCarta" id="titolareCarta"
-                                placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" required><br>
+                            <input type="text" name="titolareCarta" id="titolareCarta" placeholder="Inserisci il tuo nome e cognome" style="width: 300px;" form="nuovoPremium" required><br>
 
                             <label for="numCarta" style="font-size:12px">Numero di Carta</label><br>
-                            <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000"
-                                style="width: 300px;" required><br>
+                            <input type="text" name="numCarta" id="numCarta" placeholder="0000 0000 0000 0000" style="width: 300px;" form="nuovoPremium" required><br>
 
                             <label for="titolareCarta" style="font-size:12px">Conferma la tua Email</label><br>
 
@@ -168,8 +165,7 @@ try {
                             ?>
                             <b><label>50€ / anno</label></b>
 
-                            <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI"
-                                form="nuovoPremium">
+                            <input class="btn my-2 mx-3" type="submit" name="creaAbbonamento" value="ABBONATI" form="nuovoPremium">
                         </div>
 
 
@@ -213,8 +209,7 @@ try {
                             ?>
                         </ul>
                     </div><br>
-                    <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi"
-                        form="dominioInteresse"><br><br>
+                    <input class="btn my-2 mx-3" type="submit" name="confermaInteressiBtn" value="Conferma Interessi" form="dominioInteresse"><br><br>
                 </div>
 
                 <div class="col">
@@ -235,8 +230,7 @@ try {
                             ?>
                         </ul>
                     </div><br>
-                    <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi"
-                        form="dominioInteresse"><br><br>
+                    <input class="btn my-2 mx-3" type="submit" name="eliminaInteressiBtn" value="Elimina Interessi" form="dominioInteresse"><br><br>
                 </div>
 
             </div>
