@@ -95,29 +95,29 @@ try {
             <p>Visualizza tutte le statistiche dei sondaggi di Your Survey</p>
         </div>
 
-        <form action="homePageUser.php" id="inviti" method="POST">
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <?php
-                while ($res_sondaggio = $sondaggiCreati->fetch()) {
 
-                    echo '
-                        <div class="col">
-                            <div class="card text-center">
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
-                                    <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
-                                    <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
-                                    <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
-                                </div>
-                                <div class="card-footer"> 
-                                    <small><a href="form_sondaggioStatistiche.php?codice='.$res_sondaggio['codice'].'" style="color: #9900CC;">Vai al sondaggio</a></small>
-                                </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <?php
+            while ($res_sondaggio = $sondaggiCreati->fetch()) {
+
+                echo '
+                    <div class="col">
+                        <div class="card text-center">
+                            <div class="card-body" style="height: 10rem;">
+                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
+                                <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
+                                <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                             </div>
-                        </div>';
-                }
-                ?>
-            </div>
-        </form>
+                            <div class="card-footer"> 
+                                <small><a href="form_statisticheSondaggio.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                            </div>
+                        </div>
+                    </div>';
+            }
+            ?>
+        </div>
+
 
 
 

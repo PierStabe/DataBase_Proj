@@ -20,7 +20,7 @@ try {
     $res_sondaggio->execute();
 
 
-    
+
     $dati_sondaggio = $res_sondaggio->fetch();
     $titolo = $dati_sondaggio['titolo'];
     $dominio = $dati_sondaggio['parolaChiaveDominio'];
@@ -99,7 +99,7 @@ try {
 
     <main>
 
-        <form action="form_statistiche.php" method="post">
+        <form action="form_homeStatistiche.php" method="post">
             <br><br>
             <div class="card container text-center" style="width: 50rem;">
                 <div class="card-body">
@@ -142,6 +142,29 @@ try {
                         $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
                         $res_risposte = $pdo->prepare($sql_risposte);
                         $res_risposte->execute();
+
+
+                        $sql_rispChiuseTot = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId");
+                        $sql_rispChiuseTot->execute();
+                        $totRispChiuse = $sql_rispChiuseTot->fetch();
+
+                        $sql_opz1 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 1");
+                        $sql_opz1->execute();
+                        $perceOpz1 = $sql_opz1->fetch();
+
+                        $sql_opz2 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 2");
+                        $sql_opz2->execute();
+                        $perceOpz2 = $sql_opz2->fetch();
+
+                        $sql_opz3 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 3");
+                        $sql_opz3->execute();
+                        $perceOpz3 = $sql_opz3->fetch();
+
+                        $sql_opz4 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 4");
+                        $sql_opz4->execute();
+                        $perceOpz4 = $sql_opz4->fetch();
+
+
                     } catch (PDOException $e) {
                         echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
                         exit();
@@ -165,18 +188,20 @@ try {
                         echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
                     }
 
+
+                    //TODO /t tra risposta e percent.
                     echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[0] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[0] . '       ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
 
                                 <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[1] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[1] . '       ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
 
                                 <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[2] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[2] . '       ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
 
                                 <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[3] . '</label><br>
+                                <label for="DC' . $domandaId . '">' . $ris[3] . ' ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</label><br>
                             </p>
                         </div>
                     </div>                        
@@ -185,6 +210,11 @@ try {
 
                 // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
                 else {
+
+                    $sqlAperta = $pdo->prepare("SELECT * FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
+                    $sqlAperta->execute();
+                    $risposteAp = $sqlAperta->fetch();
+
                     // Stampo la text area                    
                     echo '
                     <br> 
@@ -199,12 +229,51 @@ try {
                     echo '<p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98" disabled></textarea>
+                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="1" cols="35" disabled></textarea>
                                 
                             </p>
                         </div>
-                    </div>                        
-                ';
+                    </div>    ';
+
+                    // Inizializza le variabili per la lunghezza minima, massima e media
+                    $lunghezza_minima = PHP_INT_MAX;
+                    $lunghezza_massima = 0;
+                    $lunghezza_media = 0;
+
+                    echo print_r($risposteAp['RISPOSTA_APERTA.testo']) . '<br>';
+                    
+                    echo '0 : ' .$risposteAp[0]. '<br>';
+                    echo '1 : ' .$risposteAp[1]. '<br>';
+
+                    // Calcola la lunghezza di ogni stringa nell'array e aggiorna le variabili di lunghezza minima, massima e media
+                    for ($i = 0; $i < count($risposteAp); $i++) {
+                        $lunghezza = strlen($risposteAp[$i]);
+                        echo 'lunghezza ' .$i . ' : ' .$risposteAp[$i] .'<br>';
+                        echo $risposteAp[0];
+                        echo $risposteAp[1];
+
+                        echo 'lunghezza ' .$i . ' : ' . $lunghezza.'<br>';
+
+                        // if ($lunghezza < $lunghezza_minima) {
+                        //     $lunghezza_minima = $lunghezza;
+                        // }
+                        // if ($lunghezza > $lunghezza_massima) {
+                        //     $lunghezza_massima = $lunghezza;
+                        // }
+                        // $lunghezza_media = $lunghezza_media + $lunghezza;
+                    }
+                    // $numero_di_stringhe = count($risposteAp);
+                    // if ($numero_di_stringhe > 0) {
+                    //     $lunghezza_media /= $numero_di_stringhe;
+                    // }
+
+                    // Stampa i risultati
+                    //echo "Lunghezza minima: " . $lunghezza;
+
+                    echo "Lunghezza minima: " . $lunghezza_minima;
+                    echo "Lunghezza massima: " . $lunghezza_massima;
+                    echo "Lunghezza media: " . $lunghezza_media;
+
                 }
             }
             ?>
@@ -212,7 +281,7 @@ try {
 
             <!-- Bottone per salvare le risposte date -->
             <div class="container text-center">
-                <input class="btn my-4" type='submit' name='inviaRisposta' value='Torna indietro'>
+                <input class="btn my-4" type='submit' name='tornaIndietro' value='Torna indietro'>
             </div><br><br>
 
         </form>

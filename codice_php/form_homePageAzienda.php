@@ -118,7 +118,7 @@ try {
             <p>
               <br><br>
               <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100" height="100"><br>
-              <a class="btn my-4" href="form_statistiche.php">Statistiche</a>
+              <a class="btn my-4" href="form_homeStatistiche.php">Statistiche</a>
             </p>
           </div>
 
