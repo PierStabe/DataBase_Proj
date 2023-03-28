@@ -46,6 +46,7 @@ try {
             padding: 10px 8px;
             background-color: #9900CC;
             color: #FFF;
+            width: 200px;
             border: 1px solid #222;
             border-radius: 10px;
             text-decoration: none;
