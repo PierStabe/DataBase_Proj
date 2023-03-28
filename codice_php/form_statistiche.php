@@ -110,8 +110,7 @@ try {
                                     <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                                 </div>
                                 <div class="card-footer"> 
-                                    <button class="btn my-2" type="submit" name="rifiutaInvitoBtn" value="' . $counter . '">Rifiuta invito</button><br>
-                                    <small><a href="form_compilaSondaggio.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                    <small><a href="form_sondaggioStatistiche.php?codice='.$res_sondaggio['codice'].'" style="color: #9900CC;">Vai al sondaggio</a></small>
                                 </div>
                             </div>
                         </div>';
