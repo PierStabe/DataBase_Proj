@@ -1,0 +1,324 @@
+<?php
+
+session_start();
+// if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
+//     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
+//     header('Location: form_login_user.php');
+//     exit();
+// }
+
+$codice = $_GET["codice"]; // Con il metodo GET prelevo dal link il parametro del sondaggio passato (il codice relativo allo specifico sondaggio)
+
+// Connetto il DB
+require_once('pdo.php');
+
+try {
+
+    // Estraggo i dati del sondaggio per mostrarli all'utente
+    $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
+    $res_sondaggio = $pdo->prepare($sql_sondaggio);
+    $res_sondaggio->execute();
+
+
+
+    $dati_sondaggio = $res_sondaggio->fetch();
+    $titolo = $dati_sondaggio['titolo'];
+    $dominio = $dati_sondaggio['parolaChiaveDominio'];
+    $descrizione = $dati_sondaggio['descrizione'];
+
+    // Prelevo le domande dal sondaggio selezionato
+    $sql_domande = "SELECT * FROM SONDAGGIO, DOMANDA, COMPOSIZIONE WHERE SONDAGGIO.codice = COMPOSIZIONE.codiceSondaggio AND COMPOSIZIONE.idDomanda = DOMANDA.id AND SONDAGGIO.codice = $codice";
+    $res_domande = $pdo->prepare($sql_domande);
+    $res_domande->execute();
+
+} catch (PDOException $e) {
+    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+    exit();
+}
+
+?>
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Importo la libreria CSS di Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+
+    <title>Your Survey</title>
+
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 10px 8px;
+            background-color: #9900CC;
+            color: #FFF;
+            border: 1px solid #222;
+            border-radius: 10px;
+            text-decoration: none;
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .footer-text {
+            color: #FFF;
+            font-size: 12px;
+            font-style: italic;
+        }
+    </style>
+
+</head>
+
+<body class="container my-3">
+
+    <header>
+
+        <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                        class="d-inline-block align-text-top">
+                    Your Survey
+                </a>
+            </div>
+        </nav>
+
+        <h2 class="text-center">Dai la tua opinione compilando il sondaggio</h2>
+        <hr>
+
+    </header>
+
+
+    <main>
+
+        <form action="form_homeStatistiche.php" method="post">
+            <br><br>
+            <div class="card container text-center" style="width: 50rem;">
+                <div class="card-body">
+                    <?php
+                    echo '
+                    <h4 class="card-title"><b>' . $titolo . '</b></h4>
+                    <h6 class="card-subtitle mb-3"><b>' . $dominio . '</b></h6>
+                    <p class="card-text">' . $descrizione . '</p>
+                    ';
+                    ?>
+                </div>
+            </div>
+
+
+            <!-- ciclo while che preleva le domande e le relative risposte dal sondaggio -->
+            <?php
+            // Prendo iterativamente le domande ($res_domande dichiarato nella query iniziale)
+            while ($domande = $res_domande->fetch()) {
+
+                // Salvo l'id della domanda corrente
+                $domandaId = $domande['id'];
+
+                // Per gestire la visualizzazione delle domande aperte o chiuse controllo se l'id della domanda corrente si trova dentro la tabella delle domande chiuse
+                try {
+                    $sql_tipoDomanda = "SELECT count(*) AS 'counter' FROM DOMANDA, CHIUSA WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND $domandaId = CHIUSA.idDomandaChiusa";
+                    $domadaChiusa = $pdo->prepare($sql_tipoDomanda);
+                    $domadaChiusa->execute();
+                } catch (PDOException $e) {
+                    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                    exit();
+                }
+
+
+
+                // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
+                $tipoDomanda = $domadaChiusa->fetch();
+                if ($tipoDomanda['counter'] == 1) {
+                    // Prelevo le possibili opzioni della domanda corrente
+                    try {
+                        $sql_risposte = "SELECT OPZIONE.testo FROM DOMANDA, CHIUSA, OPZIONE WHERE DOMANDA.id = CHIUSA.idDomandaChiusa AND DOMANDA.id = $domandaId AND CHIUSA.idDomandaChiusa = OPZIONE.idDomandaChiusa";
+                        $res_risposte = $pdo->prepare($sql_risposte);
+                        $res_risposte->execute();
+
+
+                        $sql_rispChiuseTot = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId");
+                        $sql_rispChiuseTot->execute();
+                        $totRispChiuse = $sql_rispChiuseTot->fetch();
+
+                        $sql_opz1 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 1");
+                        $sql_opz1->execute();
+                        $perceOpz1 = $sql_opz1->fetch();
+
+                        $sql_opz2 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 2");
+                        $sql_opz2->execute();
+                        $perceOpz2 = $sql_opz2->fetch();
+
+                        $sql_opz3 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 3");
+                        $sql_opz3->execute();
+                        $perceOpz3 = $sql_opz3->fetch();
+
+                        $sql_opz4 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 4");
+                        $sql_opz4->execute();
+                        $perceOpz4 = $sql_opz4->fetch();
+
+
+                    } catch (PDOException $e) {
+                        echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                        exit();
+                    }
+
+                    $ris = [];
+                    $i = 0;
+                    while ($risposte_possibili = $res_risposte->fetch()) {
+                        $ris[$i] = $risposte_possibili['testo'];
+                        $i++;
+                    }
+
+                    echo '
+                    <br> 
+                    <div class="card container" style="width: 50rem;">
+                        <div class="card-body">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>
+                            <p class="card-text">';
+
+                    if ($domande['foto']) {
+                        echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                    }
+
+
+                    //TODO /t tra risposta e percent.
+                    echo '
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '" disabled/>
+                                <label for="DC' . $domandaId . '">' . $ris[0] . ' <b> ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
+
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '" disabled/>
+                                <label for="DC' . $domandaId . '">' . $ris[1] . ' <b> ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
+
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '" disabled/>
+                                <label for="DC' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
+
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" disabled/>
+                                <label for="DC' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%  </b></label><br><br>
+
+                                <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
+                            </p>
+                        </div>
+                    </div>                        
+                ';
+                }
+
+                // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
+                else {
+
+                    $sqlAperta = $pdo->prepare("SELECT * FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
+                    $sqlAperta->execute();
+
+
+                    // Stampo la text area                    
+                    echo '
+                    <br> 
+                    <div class="card container" style="width: 50rem;">
+                        <div class="card-body">
+                            <p class="card-text"><b>' . $domande['testo'] . '</b></p>';
+
+                    if ($domande['foto']) {
+                        echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                    }
+
+                    echo '
+                            <p class="card-text">
+
+                                <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
+                    
+                                <div class="row align-items-start">
+                                    <div class="col">
+                                        <textarea id="rispostaAperta" name="rispostaAperta ' . $domandaId . '" rows="3" cols="35" disabled></textarea>
+                                    </div>
+                                    <div class="col">';
+
+                    $lunghezza_minima = PHP_INT_MAX;
+                    $lunghezza_massima = 0;
+                    $lunghezza_media = 0;
+
+                    while ($risposteAp = $sqlAperta->fetch()) {
+
+                        for ($i = 0; $i < count($risposteAp); $i++) {
+                            $lunghezza = strlen($risposteAp['RISPOSTA_APERTA.testo']);
+
+                            if ($lunghezza < $lunghezza_minima) {
+                                $lunghezza_minima = $lunghezza;
+                            }
+                            if ($lunghezza > $lunghezza_massima) {
+                                $lunghezza_massima = $lunghezza;
+                            }
+                            $lunghezza_media = $lunghezza_media + $lunghezza;
+                        }
+                        $numero_di_stringhe = count($risposteAp);
+                        if ($numero_di_stringhe > 0) {
+                            $lunghezza_media /= $numero_di_stringhe;
+                        }
+
+                    }
+                    echo '
+                
+                                       <b> Risposta più corta : ' . $lunghezza_minima . ' </b><br>
+                                       <b> Risposta più lunga : ' . $lunghezza_massima . ' </b> <br>
+                                       <b> Media caratteri utilizzati : ' . $lunghezza_media . ' </b><br>
+                                    </div>
+                                </div>
+                            </p>
+                        </div>
+                    </div>    
+                ';
+
+                }
+            }
+            ?>
+
+
+            <!-- Bottone per salvare le risposte date -->
+            <div class="container text-center">
+                <input class="btn my-4" type='submit' name='tornaIndietro' value='Torna indietro'>
+            </div><br><br>
+
+        </form>
+
+    </main>
+
+
+    <footer class="footer-text">
+
+        <div class="container my-3" style="max-width: 1800px; background-color: #9900CC; padding: 15px;">
+
+            <div class="container text-center">
+                <div class="row align-items-start">
+                    <div class="col">
+                        <h5>Credits</h5>
+                        <small>
+                            <p>Roberto Mitugno 0000970439<br>Piero Stabellini 0000975120</p>
+                        </small>
+
+                        <h5>Contattaci</h5>
+                        <small>
+                            <p>roberto.mitugno@studio.unibo.it<br>piero.stabellini@studio.unibo.it</p>
+                        </small>
+                    </div>
+                    <div class="col">
+                        <br>
+                        <h5>Informazioni sul corso</h5>
+                        <small>
+                            <p>Corso - Basi di Dati<br>Informatica Per Il Management - Unibo<br>Docente - Marco Di
+                                Felice<br>Anno Accademico - 2022/23</p>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

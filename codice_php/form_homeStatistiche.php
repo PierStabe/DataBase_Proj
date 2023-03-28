@@ -131,18 +131,23 @@ try {
                         <div class="card text-center">
                             <div class="card-body" style="height: 10rem;">
                                 <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>';
-                                
-                                if($res_sondaggio['stato'] === "APERTO"){
-                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
-                                } else {
-                                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
-                                }
-                                echo ' <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
+
+                if ($res_sondaggio['stato'] === "APERTO") {
+                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                } else {
+                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
+                }
+                echo ' <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
                                 <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
                             </div>
-                            <div class="card-footer"> 
-                                <small><a href="form_statisticheSondaggio.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
-                            </div>
+                            <div class="card-footer"> ';
+                if (isset($_SESSION['loggedPremium'])) {
+                    echo ' <small><a href="form_statsSondaggioUser.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
+                } else {
+                    echo '<small><a href="form_statsSondaggioAzienda.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
+
+                }
+                echo '</div>
                         </div>
                     </div>';
             }
