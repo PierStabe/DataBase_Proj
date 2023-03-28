@@ -142,7 +142,7 @@ try {
                             </div>
                             <div class="card-footer"> ';
                 if (isset($_SESSION['loggedPremium'])) {
-                    echo ' <small><a href="form_statsSondaggioUser.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
+                    echo ' <small><a href="form_statsSondaggioUtente.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
                 } else {
                     echo '<small><a href="form_statsSondaggioAzienda.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
 
