@@ -1,26 +1,33 @@
-
 <!-- PAGINA IN CUI L'UTENTE PUO' VEDERE I PREMI E LE CLASSIFICHE -->
 
 <?php
 
-// session_start();
-// if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
-//     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
-//     header('Location: form_login_user.php');
-//     exit();
-// }
+session_start();
+if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
+    //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
+    header('Location: form_login_user.php');
+    exit();
+}
 
-// // Connetto il DB
-// require_once('pdo.php');
+// Connetto il DB
+require_once('pdo.php');
 
-// try {
-//     $mail = $_SESSION['email'];
+try {
+    $mail = $_SESSION['email'];
 
+    // Estraggo i premi vinti dall'utente
+    $sql_premiVintiUser = $pdo->prepare("SELECT * FROM VINCITA, PREMIO WHERE emailUtente = '$mail' AND nome = nomePremio");
+    $sql_premiVintiUser->execute();
 
-// } catch (PDOException $e) {
-//     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-//     exit();
-// }
+    // Estraggo i premi disponibili sulla piattaforma
+    // $sql_premi = $pdo->prepare("SELECT * FROM PREMIO");
+    // $sql_premi->execute();
+    // $premi = $sql_premi->fetch();
+
+} catch (PDOException $e) {
+    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+    exit();
+}
 
 ?>
 
@@ -102,22 +109,62 @@
         <div>
             <p><b>I Miei Premi</b></p>
             <p>Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                while ($premiVintiUser = $sql_premiVintiUser->fetch()) {
+                    echo '
+                        <div class="col">
+                            <div class="card text-center">
+                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="100" height="100" alt="Foto del premio">
+                                <hr>
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title"><b>' . $premiVintiUser['nome'] . '</b></h5>
+                                    <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
+                                    <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
+                                </div>
+                            </div>
+                        </div>';
+                }
+                ?>
+            </div>
         </div>
 
 
 
-        <br><hr>
+        <br>
+        <hr>
         <div>
             <p><b>Premi Disponibili</b></p>
             <p>Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                while ($premiVintiUser = $sql_premiVintiUser->fetch()) {
+                    echo '
+                        <div class="col">
+                            <div class="card text-center">
+                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="100" height="100" alt="Foto del premio">
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title">' . $premiVintiUser['nome'] . '</h5>
+                                    <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
+                                    <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
+                                </div>
+                            </div>
+                        </div>';
+                }
+                ?>
+            </div>
         </div>
 
 
-        <br><hr>
+
+        <br>
+        <hr>
         <div>
             <p><b>Classifiche</b></p>
             <p>Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
-        </div>        
+        </div>
 
         <br><br>
     </main>
