@@ -7,30 +7,6 @@ if (!isset($_SESSION['loggedAdmin']) || $_SESSION['loggedAdmin'] !== true) {
     exit();
 }
 
-$codice = $_GET["codice"]; // Con il metodo GET prelevo dal link il parametro del sondaggio passato (il codice relativo allo specifico sondaggio)
-
-// Connetto il DB
-require_once('pdo.php');
-
-try {
-    // // Estraggo i dati del sondaggio per mostrarli all'utente
-    // $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
-    // $res_sondaggio = $pdo->prepare($sql_sondaggio);
-    // $res_sondaggio->execute();
-    // $dati_sondaggio = $res_sondaggio->fetch();
-    // $titolo = $dati_sondaggio['titolo'];
-    // $dominio = $dati_sondaggio['parolaChiaveDominio'];
-    // $descrizione = $dati_sondaggio['descrizione'];
-
-    // // Prelevo le domande dal sondaggio selezionato
-    // $sql_domande = "SELECT * FROM SONDAGGIO, DOMANDA, COMPOSIZIONE WHERE SONDAGGIO.codice = COMPOSIZIONE.codiceSondaggio AND COMPOSIZIONE.idDomanda = DOMANDA.id AND SONDAGGIO.codice = $codice";
-    // $res_domande = $pdo->prepare($sql_domande);
-    // $res_domande->execute();
-} catch (PDOException $e) {
-    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-    exit();
-}
-
 ?>
 
 
@@ -103,7 +79,6 @@ try {
 
     <main>
 
-
         <div class="container text-center">
 
             <?php if (isset($_GET['error'])) { ?>
@@ -116,10 +91,10 @@ try {
             <br>
 
             <label for="nomePremio" style="width: 300px"><b>Nome Premio</b></label><br>
-            <input class="text-center" type='text' name="nomePremio" id="nomePremio" placeholder="Inserisci un nuovo nome" style="width: 500px" form="nuovoPremio" required> <br><br>
+            <input class="text-center" type='text' name="nomePremio" id="nomePremio" placeholder="Inserisci un nuovo nome" maxlength=20 style="width: 500px" form="nuovoPremio" required> <br><br>
 
             <label for="descrizione" style="width: 300px"><b>Descrizione</b></label><br>
-            <textarea class="text-center" name="descrizione" id="descrizione" placeholder="Inserisci una descrizione per il nuovo premio" maxlength=199 style="width: 500px" form="nuovoPremio" required></textarea><br><br>
+            <textarea class="text-center" name="descrizione" id="descrizione" placeholder="Inserisci una descrizione per il nuovo premio" maxlength=200 style="width: 500px" form="nuovoPremio" required></textarea><br><br>
 
             <label for="punti" style="width: 300px"><b>Punti bonus necessari per vincerlo</b></label><br>
             <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px" form="nuovoPremio" required><br><br>
@@ -133,8 +108,6 @@ try {
 
         <form action='creazionePremio.php' id="nuovoPremio" method="POST" enctype="multipart/form-data">
         </form>
-
-
 
     </main>
 

@@ -26,13 +26,13 @@ try {
          $creatore_sondaggio->execute();
 
       } catch (PDOException $e) {
-         echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+         echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
          exit();
       }
 
    }
 
-   if (isset($_POST['testoDomanda']) && isset($_POST['punteggioDomanda'])) {
+   if (isset($_POST['tesmanda']) && isset($_POST['punteggioDomanda'])) {
 
       try {
          for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
@@ -156,7 +156,7 @@ try {
          }
 
       } catch (PDOException $e) {
-         echo ("[ERRORE] Dati sondaggio non estrapolati. Errore: " . $e->getMessage());
+         echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
          exit();
       }
    } else {
@@ -185,7 +185,7 @@ try {
                $inviti->execute();
             }
          } catch (PDOException $e) {
-            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+            echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
             exit();
          }
       }
@@ -218,7 +218,7 @@ try {
                   $inviti->execute();
                }
             } catch (PDOException $e) {
-               echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+               echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
                exit();
             }
          } else {
@@ -231,11 +231,11 @@ try {
          }
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Dati azienda non estrapolati. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
 } catch (PDOException $e) {
-   echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+   echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
    exit();
 }
 
@@ -249,3 +249,4 @@ if (isset($_SESSION['loggedPremium'])) {
 else {
    header("Location:form_homePageAzienda.php");
 }
+?>

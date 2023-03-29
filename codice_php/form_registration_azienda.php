@@ -62,16 +62,16 @@
                 <legend>Registrazione Azienda</legend>
 
                 <b><label for="nome">Nome azienda</label></b>
-                <input type="text" name="nome" id="nome" placeholder="Inserisci il nome dell'azienda" required> <br><br>
+                <input type="text" name="nome" id="nome" placeholder="Inserisci il nome dell'azienda" maxlength=20 required> <br><br>
 
                 <b><label for="sede">Sede</label></b>
-                <input type="text" name="sede" id="sede" placeholder="Inserisci la sede della tua azienda" required> <br><br>
+                <input type="text" name="sede" id="sede" placeholder="Inserisci la sede della tua azienda" maxlength=30 required> <br><br>
 
                 <b><label for="email">Email</label></b>
-                <input type="text" name="email" id="email" placeholder="Inserisci l'indirizzo email" required><br><br>
+                <input type="text" name="email" id="email" placeholder="Inserisci l'indirizzo email" maxlength=40 required><br><br>
 
                 <b><label for="codFiscale">Codice Fiscale</label></b>
-                <input type="text" name="codFiscale" id="codFiscale" placeholder="Inserisci il codice fiscale dell'azienda" required> <br><br>
+                <input type="text" name="codFiscale" id="codFiscale" placeholder="Inserisci il codice fiscale dell'azienda" maxlength=9 required> <br><br>
 
                 <b><label for="password">Password</label></b>
                 <input type="password" name="password" id="password" placeholder="Inserisci una password" required><br><br>

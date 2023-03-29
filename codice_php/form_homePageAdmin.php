@@ -26,7 +26,7 @@ try {
   $procedure_inviti = $pdo->prepare("CALL mostraSondaggiInviti('$mail', NULL)");
   $procedure_inviti->execute();
 } catch (PDOException $e) {
-  echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+  echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
   exit();
 }
 
@@ -145,10 +145,10 @@ try {
                 <br>
 
                 <label for="dominio" style="font-size:12px"><b>Nome nuovo dominio</b></label><br>
-                <input type="text" name="dominio" id="inputDominio" placeholder="Inserisci un dominio" style="width: 350px;" form="nuovoDominio" required><br>
+                <input type="text" name="dominio" id="inputDominio" placeholder="Inserisci un dominio" style="width: 350px;" maxlength=20 form="nuovoDominio" required><br>
 
                 <label for="descrizione" style="font-size:12px"><b>Descrizione</b></label><br>
-                <textarea name="descrizione" id="inputDescrizione" placeholder="Inserisci una descrizione per il nuovo dominio" rows="4" cols="45" maxlength=199 form="nuovoDominio" required></textarea><br>
+                <textarea name="descrizione" id="inputDescrizione" placeholder="Inserisci una descrizione per il nuovo dominio" rows="4" cols="45" maxlength=200 form="nuovoDominio" required></textarea><br>
 
                 <input class="btn my-2 mx-3" type="submit" name="creaDominio" value="Crea Dominio" form="nuovoDominio">
               </div>

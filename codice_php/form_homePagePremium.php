@@ -26,7 +26,7 @@ try {
   $procedure_inviti = $pdo->prepare("CALL mostraSondaggiInviti('$mail', NULL)");
   $procedure_inviti->execute();
 } catch (PDOException $e) {
-  echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+  echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
   exit();
 }
 
@@ -142,7 +142,7 @@ try {
       </div>
     </div>
 
-
+    
 
     <hr>
     <form action="homePageUser.php" id="dominioInteresse" method="POST"></form>

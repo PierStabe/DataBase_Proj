@@ -1,6 +1,3 @@
-
-<!-- PAGINA IN CUI L'UTENTE PUO' VEDERE L'ELENCO DEI SONDAGGI A CUI HA PARTECIPATO -->
-
 <?php
 
 session_start();
@@ -20,7 +17,7 @@ try {
     $procedure_sondaggi = $pdo->prepare("CALL mostraSondaggiInviti('$mail', 'Accettato')");
     $procedure_sondaggi->execute();
 } catch (PDOException $e) {
-    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+    echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
     exit();
 }
 

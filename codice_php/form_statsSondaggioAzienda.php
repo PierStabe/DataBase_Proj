@@ -139,11 +139,11 @@ try {
                         $res_risposte = $pdo->prepare($sql_risposte);
                         $res_risposte->execute();
 
-
                         $sql_rispChiuseTot = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId");
                         $sql_rispChiuseTot->execute();
                         $totRispChiuse = $sql_rispChiuseTot->fetch();
 
+                        
                         $sql_opz1 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 1");
                         $sql_opz1->execute();
                         $perceOpz1 = $sql_opz1->fetch();
@@ -185,7 +185,6 @@ try {
                                 <img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
                             }
 
-                            //TODO /t tra risposta e percent.
                             echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="' . $domandaId . '" disabled/>
                                 <label for="' . $domandaId . '">' . $ris[0] . ' <b> ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>

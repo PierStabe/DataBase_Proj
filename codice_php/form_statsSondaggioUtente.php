@@ -139,7 +139,6 @@ try {
                         $res_risposte = $pdo->prepare($sql_risposte);
                         $res_risposte->execute();
 
-
                         $sql_rispChiuseTot = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId");
                         $sql_rispChiuseTot->execute();
                         $totRispChiuse = $sql_rispChiuseTot->fetch();
@@ -149,16 +148,15 @@ try {
                         $sql_opz1->execute();
                         $perceOpz1 = $sql_opz1->fetch();
 
-                        $sql_em1 = $pdo->prepare("SELECT emailUtente FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 1");
+                        $sql_em1 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 1");
                         $sql_em1->execute();
-
 
 
                         $sql_opz2 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 2");
                         $sql_opz2->execute();
                         $perceOpz2 = $sql_opz2->fetch();
 
-                        $sql_em2 = $pdo->prepare("SELECT emailUtente FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 2");
+                        $sql_em2 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 2");
                         $sql_em2->execute();
 
 
@@ -166,7 +164,7 @@ try {
                         $sql_opz3->execute();
                         $perceOpz3 = $sql_opz3->fetch();
 
-                        $sql_em3 = $pdo->prepare("SELECT emailUtente FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 3");
+                        $sql_em3 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 3");
                         $sql_em3->execute();
 
 
@@ -174,9 +172,8 @@ try {
                         $sql_opz4->execute();
                         $perceOpz3 = $sql_opz4->fetch();
 
-                        $sql_em4 = $pdo->prepare("SELECT emailUtente FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 4");
+                        $sql_em4 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 4");
                         $sql_em4->execute();
-
 
                     } catch (PDOException $e) {
                         echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -197,41 +194,53 @@ try {
                             <p class="card-text"><b>' . $domande['testo'] . '</b></p>
                             <p class="card-text">';
 
-                    if ($domande['foto']) {
-                        echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
-                    }
-
-                    echo '
-                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '" disabled/>
-                                <label for="DC' . $domandaId . '">' . $ris[0] . ' <b> ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>
-                                <select name="email" id="email" style="width: 300px;">
-                                    <option value="utente">Utenti</option>';
-                                while ($emailU1 = $sql_em1->fetch()) {
+                            if ($domande['foto']) {
+                                echo '
+                                <img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                            }
+                            
+                            echo '
+                                <select name="emailOp1" id="email" style="width: 250px;">
+                                <option value="utente">Utenti che hanno risposto</option>';
+                                while ($emailU1 = $sql_em1->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
                                     echo '<option value="' . $emailU1['emailUtente'] . '">' . $emailU1['emailUtente'] . '</option><br>';
                                 }
+                            echo '
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '">' . $ris[0] . ' <b> ' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
                                 
-                    echo '
-                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '" disabled/>
-                                <br><label for="DC' . $domandaId . '">' . $ris[1] . ' <b> ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>
-                                <select name="email" id="email" style="width: 300px;">
-                                    <option value="utente">Utenti</option>';
-                                while ($emailU2 = $sql_em2->fetch()) {
-                                    echo '<option value="' . $emailU2['emailUtente'] . '">' . $emailU2['emailUtente'] . '</option>';
+                                <select name="emailOp2" id="email" style="width: 250px;">
+                                <option value="utente">Utenti che hanno risposto</option>';
+                                while ($emailU2 = $sql_em2->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
+                                    echo '<option value="' . $emailU2['emailUtente'] . '">' . $emailU2['emailUtente'] . '</option><br>';
                                 }
+                            echo '
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '">' . $ris[1] . ' <b> ' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</b></label><br>
+                                
+                                <select name="emailOp3" id="email" style="width: 250px;">
+                                <option value="utente">Utenti che hanno risposto</option>';
+                                while ($emailU3 = $sql_em3->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
+                                    echo '<option value="' . $emailU3['emailUtente'] . '">' . $emailU3['emailUtente'] . '</option><br>';
+                                }
+                            echo '
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</b></label><br>
 
-                    echo '<br><br>
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '" disabled/>
-                    <label for="DC' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
+                                <select name="emailOp4" id="email" style="width: 250px;">
+                                <option value="utente">Utenti che hanno risposto</option>';
+                                while ($emailU4 = $sql_em4->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
+                                    echo '<option value="' . $emailU4['emailUtente'] . '">' . $emailU4['emailUtente'] . '</option><br>';
+                                }
+                            echo '
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</b></label><br><br>
 
-                    <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" disabled/>
-                    <label for="DC' . $domandaId . '">' . $ris[3] . ' <b> ' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%  </b></label><br><br>
-
-                    <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
-                </p>
-            </div>
-        </div>     ';
-
-                    
+                                <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
+                            </p>
+                        </div>
+                    </div>     
+                    ';                    
                 }
 
                 // Non trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande aperte
@@ -240,7 +249,6 @@ try {
                     $sqlAperta = $pdo->prepare("SELECT * FROM DOMANDA, RISPOSTA_APERTA WHERE id = idDomandaAperta AND id = $domandaId");
                     $sqlAperta->execute();
 
-
                     // Stampo la text area                    
                     echo '
                     <br> 
@@ -248,46 +256,40 @@ try {
                         <div class="card-body">
                             <p class="card-text"><b>' . $domande['testo'] . '</b></p>';
 
-                    if ($domande['foto']) {
-                        echo '<img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
-                    }
+                            if ($domande['foto']) {
+                                echo '
+                                <img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
+                            }
 
-                    echo '
-                            <p class="card-text">
-
-                                <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                    
+                            echo '
+                            <p class="card-text">                    
                                 <div class="row align-items-start">
                                     <div class="col">
                                         <textarea id="rispostaAperta" name="rispostaAperta ' . $domandaId . '" rows="3" cols="35" disabled></textarea>
                                     </div>
                                     <div class="col">';
 
-                    $lunghezza_minima = PHP_INT_MAX;
-                    $lunghezza_massima = 0;
-                    $lunghezza_media = 0;
+                                    $lunghezza_minima = PHP_INT_MAX;
+                                    $lunghezza_massima = 0;
+                                    $lunghezza_media = 0;
+                                    $nrRisposte = 0;
 
-                    while ($risposteAp = $sqlAperta->fetch()) {
+                                    while ($risposteAp = $sqlAperta->fetch()) { // Scorro le risposte aperte
 
-                        for ($i = 0; $i < count($risposteAp); $i++) {
-                            $lunghezza = strlen($risposteAp['RISPOSTA_APERTA.testo']);
+                                        $lunghezza = strlen($risposteAp['testo']); // Lunghezza stringa corrente
 
-                            if ($lunghezza < $lunghezza_minima) {
-                                $lunghezza_minima = $lunghezza;
-                            }
-                            if ($lunghezza > $lunghezza_massima) {
-                                $lunghezza_massima = $lunghezza;
-                            }
-                            $lunghezza_media = $lunghezza_media + $lunghezza;
-                        }
-                        $numero_di_stringhe = count($risposteAp);
-                        if ($numero_di_stringhe > 0) {
-                            $lunghezza_media /= $numero_di_stringhe;
-                        }
-
-                    }
-                    echo '
-                
+                                        if ($lunghezza < $lunghezza_minima) {
+                                            $lunghezza_minima = $lunghezza;
+                                        }
+                                        if ($lunghezza > $lunghezza_massima) {
+                                            $lunghezza_massima = $lunghezza;
+                                        }
+                                        $lunghezza_media = $lunghezza_media + $lunghezza;
+                                        $nrRisposte++;
+                                    }
+                                    $lunghezza_media = round(($lunghezza_media/$nrRisposte), 2);
+                    
+                                    echo '
                                        <b> Risposta più corta : ' . $lunghezza_minima . ' </b><br>
                                        <b> Risposta più lunga : ' . $lunghezza_massima . ' </b> <br>
                                        <b> Media caratteri utilizzati : ' . $lunghezza_media . ' </b><br>
@@ -297,7 +299,6 @@ try {
                         </div>
                     </div>    
                 ';
-
                 }
             }
             ?>

@@ -14,7 +14,7 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
          $interessi->execute();
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
 
@@ -40,7 +40,7 @@ if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di eliminazi
          $interessi->execute();
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
 
@@ -64,7 +64,7 @@ if (isset($_POST["creaAbbonamento"])) { // Controllo che il btn di creazione abb
       $nuovo_uPremium = $pdo->prepare("CALL creaUtentePremium('$mail');");
       $nuovo_uPremium->execute();
    } catch (PDOException $e) {
-      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
    header("Location:form_login_user.php");
@@ -85,7 +85,7 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
       $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail',$codiceInvito)");
       $eliminaInvito->execute();
    } catch (PDOException $e) {
-      echo ("[ERRORE] Dati non estrapolati. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
 

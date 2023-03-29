@@ -64,7 +64,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          exit();
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Corrispondenza dati inseriti non trovata. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
 } else {

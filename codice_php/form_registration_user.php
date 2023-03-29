@@ -62,19 +62,19 @@
                 <legend>Registrazione Utente</legend>
 
                 <b><label for="nome">Nome</label></b>
-                <input type="text" name="nome" id="nome" placeholder="Inserisci il tuo nome" required> <br><br>
+                <input type="text" name="nome" id="nome" placeholder="Inserisci il tuo nome" maxlength=20 required> <br><br>
 
                 <b><label for="cognome">Cognome</label></b>
-                <input type="text" name="cognome" id="cognome" placeholder="Inserisci il tuo cognome" required> <br><br>
+                <input type="text" name="cognome" id="cognome" placeholder="Inserisci il tuo cognome" maxlength=20 required> <br><br>
 
                 <b><label for="annoNascita">Anno di Nascita</label></b>
                 <input type="number" name="annoNascita" id="annoNascita" min="1900" max="2023" placeholder="Inserisci il tuo anno di nascita" required> <br><br>
 
                 <b><label for="luogoNascita">Luogo di Nascita</label></b>
-                <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserisci il tuo luogo di nascita" required><br><br>
+                <input type="text" name="luogoNascita" id="luogoNascita" placeholder="Inserisci il tuo luogo di nascita" maxlength=20 required><br><br>
 
                 <b><label for="email">Email</label></b>
-                <input type="text" name="email" id="email" placeholder="Inserisci la tua email" required><br><br>
+                <input type="text" name="email" id="email" placeholder="Inserisci la tua email" maxlength=40 required><br><br>
 
                 <b><label for="password">Password</label></b>
                 <input type="password" name="password" id="password" placeholder="Inserisci una password" required><br><br>

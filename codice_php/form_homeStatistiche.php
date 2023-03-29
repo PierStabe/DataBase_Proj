@@ -29,7 +29,7 @@ try {
         $sondaggiCreati->execute();
     }
 } catch (PDOException $e) {
-    echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+    echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
     exit();
 }
 

@@ -60,7 +60,7 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
             }
         }
     } catch (PDOException $e) {
-        echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+        echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
         exit();
     }
     // Reindirizzamento alla homePage admin
