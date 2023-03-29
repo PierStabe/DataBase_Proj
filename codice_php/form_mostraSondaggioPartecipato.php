@@ -46,7 +46,7 @@ try {
     <!-- Importo la libreria CSS di Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -79,8 +79,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
-                    Your Survey
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    EFORM
                 </a>
             </div>
         </nav><br>
@@ -103,9 +103,7 @@ try {
         <div class="text-center">
             <h2>Risposte Sondaggio</h2>
             <hr>
-            <p>Gentile utente, qui puoi visualizzare le risposte che tu hai dato al sondaggio. Le risposte sono visibili unicamente a te.
-                <br>Se vuoi consultare le statistiche relative alle diverse risposte, consulta l'apposita sezione "Statistiche" tornando alla tua home page
-            </p>
+            <p>Gentile utente, qui puoi visualizzare le risposte che tu hai dato al sondaggio. Le risposte sono visibili unicamente a te</p>
         </div>
 
     </header>

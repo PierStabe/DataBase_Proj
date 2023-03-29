@@ -1,11 +1,11 @@
 <?php
 
 session_start();
-// if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
-//     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
-//     header('Location: form_login_user.php');
-//     exit();
-// }
+if (!isset($_SESSION['loggedPremium']) || $_SESSION['loggedPremium'] !== true) {
+    //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
+    header('Location: form_login_user.php');
+    exit();
+}
 
 $codice = $_GET["codice"]; // Con il metodo GET prelevo dal link il parametro del sondaggio passato (il codice relativo allo specifico sondaggio)
 
@@ -18,9 +18,6 @@ try {
     $sql_sondaggio = "SELECT * FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio AND codice = $codice";
     $res_sondaggio = $pdo->prepare($sql_sondaggio);
     $res_sondaggio->execute();
-
-
-
     $dati_sondaggio = $res_sondaggio->fetch();
     $titolo = $dati_sondaggio['titolo'];
     $dominio = $dati_sondaggio['parolaChiaveDominio'];
@@ -52,7 +49,7 @@ try {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -84,14 +81,14 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50"
                         class="d-inline-block align-text-top">
-                    Your Survey
+                    EFORM
                 </a>
             </div>
         </nav>
 
-        <h2 class="text-center">Dai la tua opinione compilando il sondaggio</h2>
+        <h2 class="text-center">Statistiche</h2>
         <hr>
 
     </header>
@@ -116,7 +113,7 @@ try {
 
             <!-- ciclo while che preleva le domande e le relative risposte dal sondaggio -->
             <?php
-            // Prendo iterativamente le domande ($res_domande dichiarato nella query iniziale)
+            // Prendo iterativamente le domande 
             while ($domande = $res_domande->fetch()) {
 
                 // Salvo l'id della domanda corrente
@@ -133,9 +130,8 @@ try {
                 }
 
 
-
-                // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
                 $tipoDomanda = $domadaChiusa->fetch();
+                // Trova la corrispondenza dell'id della domanda nella tabella CHIUSA, perciò implemento la visualizzazione per le domande chiuse
                 if ($tipoDomanda['counter'] == 1) {
                     // Prelevo le possibili opzioni della domanda corrente
                     try {

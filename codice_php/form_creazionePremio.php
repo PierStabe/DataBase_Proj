@@ -1,7 +1,7 @@
 <?php
 
 session_start();
-if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
+if (!isset($_SESSION['loggedAdmin']) || $_SESSION['loggedAdmin'] !== true) {
     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
     header('Location: form_login_user.php');
     exit();
@@ -46,7 +46,7 @@ try {
     <!-- Importo la libreria CSS di Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -79,8 +79,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
-                    Your Survey
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    EFORM
                 </a>
             </div>
         </nav><br>
@@ -94,7 +94,7 @@ try {
         <div class="text-center">
             <h2>Creazione Premio</h2>
             <hr>
-            <p>Gentile admin, qui puoi creare nuovi fantastici premi da mettere in palio per gli utenti di Your Survey.<br>
+            <p>Gentile admin, qui puoi creare nuovi fantastici premi da mettere in palio per gli utenti di EFORM.<br>
                 Sii generoso e crea numerosi premi per permettere agli utenti di scalare la classifica più velocemente!</p>
         </div><br>
 

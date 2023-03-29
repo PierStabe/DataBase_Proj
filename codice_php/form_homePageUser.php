@@ -48,7 +48,7 @@ try {
     <!-- Importo la libreria CSS di Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -81,8 +81,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
-                    Your Survey
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    EFORM
                 </a>
             </div>
         </nav>
@@ -97,7 +97,7 @@ try {
         <br>
         <hr>
 
-        <h1 class="text-center">Benvenuto in Your Survey</h1>
+        <h1 class="text-center">Benvenuto in EFORM</h1>
         <hr>
         <p class="container text-center" style="max-width: 800px">Questa è la tua home page, seleziona il sondaggio a
             cui vuoi rispondere
@@ -125,18 +125,7 @@ try {
                             ?>
                         </p>
                     </div>
-                    <!-- Visualizza Statistiche Sondaggi -->
-                    <div class="col text-center">
-                        <b>
-                            <h4 class="text-center">Statistiche Sondaggi</h4>
-                        </b>
-                        <p>
-                            <br><br>
-                            <img src="../img/bar-graph.png" alt="Immagine di una statistica" width="100"
-                                height="100"><br>
-                            <a class="btn my-4" href="form_homeStatistiche.php">Statistiche</a>
-                        </p>
-                    </div>
+                    
                     <!-- Abbonamento a utente premium -->
                     <div class="col">
                         <div class="text-center">

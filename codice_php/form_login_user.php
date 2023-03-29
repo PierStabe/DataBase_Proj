@@ -6,7 +6,7 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign in · Your Survey</title>
+  <title>Sign in · EFORM</title>
 
   <style>
     body {
@@ -45,8 +45,8 @@
 <body>
 
   <header class="top">
-    <h1>YOUR SURVEY</h1>
-    <img src="../img/questions.png" alt="Logo di Your Survey" width="100" height="100">
+    <h1>EFORM</h1>
+    <img src="../img/questions.png" alt="Logo di EFORM" width="100" height="100">
   </header>
 
   <main>

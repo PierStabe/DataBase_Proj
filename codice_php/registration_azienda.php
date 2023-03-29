@@ -33,7 +33,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $controllo = $risultato->fetch();
 
             if ($controllo['@registrato'] == 0) { // Il codice fiscale esiste già nel DB, messaggio di errore
-                header("Location:form_registration_azienda.php?error=Codice Fiscale già registrato su Your Survey, cambialo o vai alla sezione Sign in");
+                header("Location:form_registration_azienda.php?error=Codice Fiscale già registrato su EFORM, cambialo o vai alla sezione Sign in");
                 exit();
             }
             else {

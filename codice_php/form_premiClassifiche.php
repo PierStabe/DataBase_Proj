@@ -1,5 +1,3 @@
-<!-- PAGINA IN CUI L'UTENTE PUO' VEDERE I PREMI E LE CLASSIFICHE -->
-
 <?php
 
 session_start();
@@ -44,7 +42,7 @@ try {
     <!-- Importo la libreria CSS di Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -77,8 +75,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50" class="d-inline-block align-text-top">
-                    Your Survey
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    EFORM
                 </a>
             </div>
         </nav><br>
@@ -101,7 +99,7 @@ try {
         <h1 class="text-center">Premi & Classifiche</h1>
         <hr>
         <p class="container text-center" style="max-width: 800px">Questa è la pagina in cui puoi visualizzare i premi da te conseguiti,
-            i premi disponibili e le classifiche di Your Survey</p><br>
+            i premi disponibili e le classifiche di EFORM</p><br>
 
     </header>
 
@@ -110,7 +108,7 @@ try {
 
         <div class="text-center">
             <h4><b>I Miei Premi</b></h4>
-            <p>Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
+            <p>Visualizza tutti i premi che hai conseguito nella tua esperienza su EFORM</p>
 
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
@@ -142,7 +140,7 @@ try {
         <hr><br>
         <div class="text-center">
             <h4><b>Premi Disponibili</b></h4>
-            <p>Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
+            <p>Ecco la lista dei premi che sono attualmente disponibili su EFORM</p>
 
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
@@ -173,7 +171,7 @@ try {
         <br><br>
         <hr><br>
         <div class="container text-center" style="max-width: 700px;">
-            <h4><b>Classifica di Your Survey</b></h4>
+            <h4><b>Classifica di EFORM</b></h4>
             <p>Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
 
             <img src="../img/podium.png" alt="Foto di un podio" width="200" height="200">

@@ -1,17 +1,17 @@
-<!-- PAGINA IN CUI L'UTENTE PUO' VISUALIZZARE LE STATISTICHE DEI SONDAGGI -->
-
 <?php
 session_start();
-// if (!isset($_SESSION['loggedU']) || $_SESSION['loggedU'] !== true) {
-//     //Se l'utente non è settato o se ha fatto il logout avviene il reindirizzato alla pagina di login
-//     header('Location: form_login_user.php');
-//     exit();
-// }
+if ((!isset($_SESSION['loggedPremium']) || $_SESSION['loggedPremium'] !== true) && (!isset($_SESSION['loggedA']) || $_SESSION['loggedA'] !== true)) {
+    //Se nè l'utente nè l'azienda non sono settati o se hanno fatto il logout avviene il reindirizzato alla pagina di login
+    header('Location: form_login_user.php');
+    exit();
+}
 
-// // Connetto il DB
+
+// Connetto il DB
 require_once('pdo.php');
 
 try {
+    // La sezione di statistiche è consultata da un Utente Premium
     if (isset($_SESSION['loggedPremium'])) {
 
         $mail = $_SESSION['email'];
@@ -19,16 +19,15 @@ try {
         // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
         $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiUser('$mail')");
         $sondaggiCreati->execute();
-
-    } else {
+    }
+    // La sezione di statistiche è consultata da un'Azienda
+    else {
         $codFis = $_SESSION['codFiscale'];
 
         // Estraggo i dati dei sondaggi a cui l'utente è stato invitato per mostrarli nelle cards
         $sondaggiCreati = $pdo->prepare("CALL mostraSondaggiCreatiAzienda('$codFis')");
         $sondaggiCreati->execute();
     }
-
-
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -45,10 +44,9 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
-    <title>Your Survey</title>
+    <title>EFORM</title>
 
     <style>
         .btn {
@@ -81,9 +79,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di Your Survey" width="50" height="50"
-                        class="d-inline-block align-text-top">
-                    Your Survey
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    EFORM
                 </a>
             </div>
         </nav><br>
@@ -92,14 +89,10 @@ try {
         <div class="container text-center">
             <?php
             //L'utente viene reindirizzato alla sua homepage in base al tipo di utente che è
-            if (isset($_SESSION['loggedAdmin'])) {
-                echo '<a class="btn my-2 mx-2" href="form_homePageAdmin.php">Home</a>';
-            } else if (isset($_SESSION['loggedPremium'])) {
+            if (isset($_SESSION['loggedPremium'])) {
                 echo '<a class="btn my-2 mx-2" href="form_homePagePremium.php">Home</a>';
-            } else if (isset($_SESSION['loggedA'])) {
-                echo '<a class="btn my-2 mx-2" href="form_homePageAzienda.php">Home</a>';
             } else {
-                echo '<a class="btn my-2 mx-2" href="form_homePageUser.php">Home</a>';
+                echo '<a class="btn my-2 mx-2" href="form_homePageAzienda.php">Home</a>';
             }
             ?>
         </div>
@@ -107,9 +100,8 @@ try {
 
         <h1 class="text-center">Statistiche dei Sondaggi</h1>
         <hr>
-        <p class="container text-center" style="max-width: 800px">Questa è la pagina in cui puoi visualizzare i premi da
-            te conseguiti,
-            i premi disponibili e le classifiche di Your Survey</p><br>
+        <p class="container text-center" style="max-width: 800px">Questa è la pagina in cui puoi visualizzare i sondaggi che hai creato.<br>
+            Seleziona un sondaggio cliccando sull'apposito link per consultare le statistiche delle risposte degli utenti di EFORM</p><br>
 
     </header>
 
@@ -117,45 +109,37 @@ try {
     <main>
 
         <div>
-            <p><b>Statistiche</b></p>
-            <p>Visualizza tutte le statistiche dei sondaggi di Your Survey</p>
+            <p><b>Sondaggi</b></p>
+            <p>Visualizza le risposte ai tuoi sondaggi</p>
         </div>
-
 
         <div class="row row-cols-1 row-cols-md-3 g-4">
             <?php
             while ($res_sondaggio = $sondaggiCreati->fetch()) {
-
                 echo '
-                    <div class="col">
-                        <div class="card text-center">
-                            <div class="card-body" style="height: 10rem;">
-                                <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>';
-
-                if ($res_sondaggio['stato'] === "APERTO") {
-                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
-                } else {
-                    echo ' <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6> ';
-                }
-                echo ' <p class="card-text">Data di chiusura : ' . $res_sondaggio['dataChiusura'] . '</p>
-                                <p class="card-text">Dominio : ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
-                            </div>
-                            <div class="card-footer"> ';
-                if (isset($_SESSION['loggedPremium'])) {
-                    echo ' <small><a href="form_statsSondaggioUtente.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
-                } else {
-                    echo '<small><a href="form_statsSondaggioAzienda.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
-
-                }
-                echo '</div>
+                <div class="col">
+                    <div class="card text-center">
+                        <div class="card-body" style="height: 10rem;">
+                            <h5 class="card-title">' . $res_sondaggio['titolo'] . '</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Stato : ' . $res_sondaggio['stato'] . '</h6>
+                            <p class="card-text">Dominio: ' . $res_sondaggio['parolaChiaveDominio'] . '</p>
+                            <p class="card-text">Data di chiusura: ' . $res_sondaggio['dataChiusura'] . '</p>
                         </div>
-                    </div>';
+                        <div class="card-footer"> ';
+                        if (isset($_SESSION['loggedPremium'])) {
+                            echo '
+                            <small><a href="form_statsSondaggioUtente.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
+                        } else {
+                            echo '
+                            <small><a href="form_statsSondaggioAzienda.php?codice=' . $res_sondaggio['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>';
+                        }
+                        echo '
+                        </div>
+                    </div>
+                </div>';
             }
             ?>
         </div>
-
-
-
 
         <br><br>
     </main>

@@ -32,7 +32,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $controllo = $risultato->fetch();
 
             if ($controllo['@registrato'] == 0) { //La mail inserita è già registrata nel DB, messaggio di errore
-                header("Location:form_registration_user.php?error=Email già registrata su Your Survey, cambiala o vai alla sezione Sign in");
+                header("Location:form_registration_user.php?error=Email già registrata su EFORM, cambiala o vai alla sezione Sign in");
                 exit();
             }
             else {
