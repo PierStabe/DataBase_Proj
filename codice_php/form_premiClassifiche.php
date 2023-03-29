@@ -23,6 +23,9 @@ try {
     $sql_premi = $pdo->prepare("SELECT * FROM PREMIO");
     $sql_premi->execute();
 
+    // Estraggo gli utenti in base al campo totaleBonus per generare la classifica
+    $sql_classifica = $pdo->prepare("SELECT email, totaleBonus FROM UTENTE ORDER BY totaleBonus DESC");
+    $sql_classifica->execute();
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
     exit();
@@ -105,22 +108,26 @@ try {
 
     <main>
 
-        <div>
-            <h4 class="text-center"><b>I Miei Premi</b></h4>
-            <p class="text-center">Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
+        <div class="text-center">
+            <h4><b>I Miei Premi</b></h4>
+            <p>Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
 
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
                 while ($premiVintiUser = $sql_premiVintiUser->fetch()) {
                     echo '
                         <div class="col">
-                            <div class="card text-center">
-                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="50" height="250" alt="Foto del premio">
-                                <hr>
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title">' . $premiVintiUser['nome'] . '</h5>
-                                    <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
-                                    <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div style="height: 10rem;">
+                                        <p><img src="../foto/' . $premiVintiUser['foto'] . '" width="100" height="100" alt="Foto del premio" align="middle"></p>
+                                        <hr>
+                                    </div>
+                                    <div style="height: 10rem;">
+                                        <h5 class="card-title">' . $premiVintiUser['nome'] . '</h5>
+                                        <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
+                                        <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>';
@@ -131,23 +138,28 @@ try {
 
 
 
-        <br><br><hr>
-        <div>
-            <h4 class="text-center"><b>Premi Disponibili</b></h4>
-            <p class="text-center">Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
+        <br><br>
+        <hr><br>
+        <div class="text-center">
+            <h4><b>Premi Disponibili</b></h4>
+            <p>Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
 
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
                 while ($premi = $sql_premi->fetch()) {
                     echo '
                         <div class="col">
-                            <div class="card text-center">
-                                <img src="../foto/' . $premi['foto'] . '" class="card-img-top" width="50" height="250" alt="Foto del premio">
-                                <hr>
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title">' . $premi['nome'] . '</h5>
-                                    <p class="card-text">' . $premi['descrizione'] . '</p>
-                                    <p class="card-text">Punti necessari: ' . $premi['minPunti'] . '</p>
+                            <div class="card">
+                                <div class="card-body">
+                                    <div style="height: 10rem;">
+                                        <p><img src="../foto/' . $premi['foto'] . '" width="100" height="100" alt="Foto del premio" align="middle"></p>
+                                        <hr>
+                                    </div>
+                                    <div style="height: 10rem;">
+                                        <h5 class="card-title">' . $premi['nome'] . '</h5>
+                                        <p class="card-text">' . $premi['descrizione'] . '</p>
+                                        <p class="card-text">Punti necessari: ' . $premi['minPunti'] . '</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>';
@@ -158,10 +170,32 @@ try {
 
 
 
-        <br><br><hr>
-        <div>
-            <h4 class="text-center"><b>Classifiche</b></h4>
-            <p class="text-center">Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
+        <br><br>
+        <hr><br>
+        <div class="container text-center">
+            <h4><b>Classifica di Your Survey</b></h4>
+            <p>Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
+
+            <img src="../img/podium.png" alt="Logo di Your Survey" width="200" height="200">
+
+            <!-- Classifica -->
+            <div style="max-width: 700px">
+                <ol class="list-group list-group-numbered">
+                <?php
+                while ($classifica = $sql_classifica->fetch()) {
+                    echo '
+                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                            <div class="ms-2 me-auto">
+                                <p class="fw-bold">Mail utente</p>
+                                <p>Punti raggiunti:</p>
+                            </div>
+                        </li>
+                    ';
+                }
+                ?>
+                </ol>
+            </div>
+
         </div>
 
         <br><br>
