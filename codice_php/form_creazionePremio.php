@@ -103,35 +103,35 @@ try {
 
     <main>
 
+
+        <div class="container text-center">
+
+            <?php if (isset($_GET['error'])) { ?>
+                <i>
+                    <p style="color:red">
+                        <?php echo $_GET['error']; ?>
+                    </p>
+                </i>
+            <?php } ?>
+            <br>
+
+            <label for="nomePremio" style="width: 300px"><b>Nome Premio</b></label><br>
+            <input class="text-center" type='text' name="nomePremio" id="nomePremio" placeholder="Inserisci un nuovo nome" style="width: 500px" form="nuovoPremio" required> <br><br>
+
+            <label for="descrizione" style="width: 300px"><b>Descrizione</b></label><br>
+            <textarea class="text-center" name="descrizione" id="descrizione" placeholder="Inserisci una descrizione per il nuovo premio" maxlength=199 style="width: 500px" form="nuovoPremio" required></textarea><br><br>
+
+            <label for="punti" style="width: 300px"><b>Punti bonus necessari per vincerlo</b></label><br>
+            <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px" form="nuovoPremio" required><br><br>
+
+            <label for="fotoPremio"><b>Foto</b></label><br>
+            <input type="file" name="fotoPremio" id="fotoPremio" form="nuovoPremio"><br><br>
+
+            <input class="btn my-2 mx-2" type="submit" name="creaPremio" value="Crea Premio" form="nuovoPremio">
+
+        </div>
+
         <form action='creazionePremio.php' id="nuovoPremio" method="POST" enctype="multipart/form-data">
-
-            <div class="container text-center">
-
-                <?php if (isset($_GET['error'])) { ?>
-                    <i>
-                        <p style="color:red">
-                            <?php echo $_GET['error']; ?>
-                        </p>
-                    </i>
-                <?php } ?>
-                <br>
-
-                <label for="nomePremio" style="width: 300px"><b>Nome Premio</b></label><br>
-                <input class="text-center" type='text' name="nomePremio" id="nomePremio" placeholder="Inserisci un nuovo nome" style="width: 500px" required> <br><br>
-
-                <label for="descrizione" style="width: 300px"><b>Descrizione</b></label><br>
-                <textarea class="text-center" name="descrizione" id="descrizione" placeholder="Inserisci una descrizione per il nuovo premio" rows="4" cols="45" maxlength=199 style="width: 500px" required></textarea><br><br>
-
-                <label for="punti" style="width: 300px"><b>Punti bonus necessari per vincerlo</b></label><br>
-                <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px" required><br><br>
-
-                <label for="foto"><b>Foto</b></label><br>
-                <input type="file" name="foto" id="foto"><br><br>
-
-                <input class="btn my-2 mx-2" type="submit" name="creaPremio" value="Crea Premio" form="nuovoPremio">
-
-            </div>
-
         </form>
 
 
