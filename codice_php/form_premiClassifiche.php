@@ -20,9 +20,8 @@ try {
     $sql_premiVintiUser->execute();
 
     // Estraggo i premi disponibili sulla piattaforma
-    // $sql_premi = $pdo->prepare("SELECT * FROM PREMIO");
-    // $sql_premi->execute();
-    // $premi = $sql_premi->fetch();
+    $sql_premi = $pdo->prepare("SELECT * FROM PREMIO");
+    $sql_premi->execute();
 
 } catch (PDOException $e) {
     echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
@@ -107,8 +106,8 @@ try {
     <main>
 
         <div>
-            <p><b>I Miei Premi</b></p>
-            <p>Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
+            <h4 class="text-center"><b>I Miei Premi</b></h4>
+            <p class="text-center">Visualizza tutti i premi che hai conseguito nella tua esperienza su Your Survey</p>
 
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <?php
@@ -116,35 +115,8 @@ try {
                     echo '
                         <div class="col">
                             <div class="card text-center">
-                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="100" height="100" alt="Foto del premio">
+                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="50" height="250" alt="Foto del premio">
                                 <hr>
-                                <div class="card-body" style="height: 10rem;">
-                                    <h5 class="card-title"><b>' . $premiVintiUser['nome'] . '</b></h5>
-                                    <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
-                                    <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
-                                </div>
-                            </div>
-                        </div>';
-                }
-                ?>
-            </div>
-        </div>
-
-
-
-        <br>
-        <hr>
-        <div>
-            <p><b>Premi Disponibili</b></p>
-            <p>Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
-
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <?php
-                while ($premiVintiUser = $sql_premiVintiUser->fetch()) {
-                    echo '
-                        <div class="col">
-                            <div class="card text-center">
-                                <img src="../foto/' . $premiVintiUser['foto'] . '" class="card-img-top" width="100" height="100" alt="Foto del premio">
                                 <div class="card-body" style="height: 10rem;">
                                     <h5 class="card-title">' . $premiVintiUser['nome'] . '</h5>
                                     <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
@@ -159,11 +131,37 @@ try {
 
 
 
-        <br>
-        <hr>
+        <br><br><hr>
         <div>
-            <p><b>Classifiche</b></p>
-            <p>Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
+            <h4 class="text-center"><b>Premi Disponibili</b></h4>
+            <p class="text-center">Ecco la lista dei premi che sono attualmente disponibili su Your Survey</p>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                while ($premi = $sql_premi->fetch()) {
+                    echo '
+                        <div class="col">
+                            <div class="card text-center">
+                                <img src="../foto/' . $premi['foto'] . '" class="card-img-top" width="50" height="250" alt="Foto del premio">
+                                <hr>
+                                <div class="card-body" style="height: 10rem;">
+                                    <h5 class="card-title">' . $premi['nome'] . '</h5>
+                                    <p class="card-text">' . $premi['descrizione'] . '</p>
+                                    <p class="card-text">Punti necessari: ' . $premi['minPunti'] . '</p>
+                                </div>
+                            </div>
+                        </div>';
+                }
+                ?>
+            </div>
+        </div>
+
+
+
+        <br><br><hr>
+        <div>
+            <h4 class="text-center"><b>Classifiche</b></h4>
+            <p class="text-center">Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
         </div>
 
         <br><br>
