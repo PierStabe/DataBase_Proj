@@ -172,22 +172,23 @@ try {
 
         <br><br>
         <hr><br>
-        <div class="container text-center">
+        <div class="container text-center" style="max-width: 700px;">
             <h4><b>Classifica di Your Survey</b></h4>
             <p>Ecco la classifica dei migliori utenti. Vinci nuovi premi e scala le posizioni della classifica rispondendo ai sondaggi nella tua home page!</p>
 
-            <img src="../img/podium.png" alt="Logo di Your Survey" width="200" height="200">
+            <img src="../img/podium.png" alt="Foto di un podio" width="200" height="200">
+            <br><br>
 
             <!-- Classifica -->
-            <div style="max-width: 700px">
+            <div>
                 <ol class="list-group list-group-numbered">
                 <?php
                 while ($classifica = $sql_classifica->fetch()) {
                     echo '
-                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                        <li class="list-group-item">
                             <div class="ms-2 me-auto">
-                                <p class="fw-bold">Mail utente</p>
-                                <p>Punti raggiunti:</p>
+                                <p class="fw-bold">' . $classifica['email'] . '</p>
+                                <p>Punti raggiunti: ' . $classifica['totaleBonus'] . '</p>
                             </div>
                         </li>
                     ';
