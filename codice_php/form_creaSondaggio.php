@@ -32,7 +32,8 @@ try {
 <head>
     <meta charset="UTF-8">
     <!-- Importo la libreria CSS di Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
     <title>EFORM</title>
 
@@ -70,7 +71,8 @@ try {
         <nav class="navbar" data-bs-theme="dark" style="background-color: #9900CC;">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#">
-                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50" class="d-inline-block align-text-top">
+                    <img src="../img/questions.png" alt="Logo di EFORM" width="50" height="50"
+                        class="d-inline-block align-text-top">
                     EFORM
                 </a>
             </div>
@@ -106,20 +108,24 @@ try {
             <form action="creaSondaggio.php" method="post"><br>
 
                 <b><label for="titoloSondaggio">Titolo</label></b><br>
-                <input class="text-center" type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 500px;" maxlength=20 required form="invio"><br><br>
+                <input class="text-center" type="text" name="titoloSondaggio" id="titoloSondaggio" style="width: 500px;"
+                    maxlength=20 required form="invio"><br><br>
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
-                <input class="text-center" type="date" name="dataChiusura" id="dataChiusura" min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 500px;" required form="invio"><br><br>
+                <input class="text-center" type="date" name="dataChiusura" id="dataChiusura"
+                    min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 500px;" required
+                    form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
-                <input class="text-center" type="number" name="maxUtenti" id="maxUtenti" value=1 min=1 max=20 style="width: 500px;" required form="invio"><br><br>
+                <input class="text-center" type="number" name="maxUtenti" id="maxUtenti" value=1 min=1 max=20
+                    style="width: 500px;" required form="invio"><br><br>
 
                 <b><label for="dominio">Dominio</label></b><br>
                 <select class="text-center" name="dominio" id="dominio" style="width: 500px;" form="invio">
                     <?php
-                        while ($dominio = $res_domini->fetch()) {
-                            echo '<option value="' . $dominio['parolaChiave'] . '">' . $dominio['parolaChiave'] . '</option>';
-                        }
+                    while ($dominio = $res_domini->fetch()) {
+                        echo '<option value="' . $dominio['parolaChiave'] . '">' . $dominio['parolaChiave'] . '</option>';
+                    }
                     ?>
                 </select><br><br>
 
@@ -136,10 +142,12 @@ try {
 
                 <div class="domanda">
                     <b><label for="testoDomanda">Domanda:</label></b><br>
-                    <input type="text" name="testoDomanda[]" maxlength=200 style="width: 500px;" maxlength=200 required form="invio"><br><br>
+                    <input type="text" name="testoDomanda[]" maxlength=200 style="width: 500px;" maxlength=200 required
+                        form="invio"><br><br>
 
                     <b><label for="punteggioDomanda">Punteggio</label></b>
-                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"></input> <br><br>
+                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
+                        placeholder="Inserire punteggio" min=0 max=10 form="invio"></input> <br><br>
 
                     <b><label for="foto">Foto</label></b>
                     <input type="file" name="foto[]" id="foto" form="invio"><br><br>
@@ -155,22 +163,27 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
                     </div>
 
 
                     <div class="testo-risposta" style="display:none">
                         <label for="maxCaratteri">Caratteri per risposta:</label>
-                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;" form="invio"> <br><br>
+                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;"
+                            form="invio"> <br><br>
 
                         <label for="risposta">Risposta:</label>
                         <textarea name="risposta[]" disabled></textarea>
@@ -198,10 +211,12 @@ try {
 
                 <div class="domanda">
                     <b><label for="testoDomanda">Domanda:</label></b><br>
-                    <input type="text" name="testoDomanda[]" maxlength=200 style="width: 500px;" maxlength=200 required form="invio"><br><br>
+                    <input type="text" name="testoDomanda[]" maxlength=200 style="width: 500px;" maxlength=200 required
+                        form="invio"><br><br>
 
                     <b><label for="punteggioDomanda">Punteggio</label></b>
-                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0 placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
+                    <input type="number" id="punteggioDomanda" name="punteggioDomanda[]" value=0
+                        placeholder="Inserire punteggio" min=0 max=10 form="invio"> <br><br>
 
                     <b><label for="foto">Foto</label></b>
                     <input type="file" name="foto[]" id="foto" form="invio"><br><br>
@@ -217,22 +232,27 @@ try {
                         <b><label for="opzioni-risposta">Opzioni di risposta:</label></b><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione1[]" id="opzione1" placeholder="opzione 1" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione2[]" id="opzione2" placeholder="opzione 2" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione3[]" id="opzione3" placeholder="opzione 3" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
 
                         <input type="radio" disabled></input>
-                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;" maxlength=100 required form="invio"><br><br>
+                        <input type="text" name="opzione4[]" id="opzione4" placeholder="opzione 4" style="width: 250px;"
+                            maxlength=100 required form="invio"><br><br>
                     </div>
 
 
                     <div class="testo-risposta" style="display:none">
                         <label for="maxCaratteri">Caratteri per risposta:</label>
-                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;" form="invio"> <br><br>
+                        <input type="number" name="maxCaratteri[]" min="0" max="300" value="300" style="width: 75px;"
+                            form="invio"> <br><br>
 
 
                         <label for="risposta">Risposta:</label>
@@ -272,12 +292,14 @@ try {
 
                 //Prendo i dati dei sondaggi da $res_sondaggi (estratto con query iniziale)
                 while ($utenti = $res_utenti_invito->fetch()) {
-                    echo ' 
+                    if (($utenti['email'] != $_SESSION['email'])) {
+                        echo ' 
                         <li class="list-group-item">
                             <input class="form-check-input me-1" type="checkbox" form="invio" name="utenteInvitato[]" value=' . $utenti['email'] . '></input>
                             <label class="form-check-label" for="checkbox" form="invio">' . $utenti['email'] . '</label>
                         </li>
                         ';
+                    }
                 }
                 echo '</ul><br><br><br>';
             }
