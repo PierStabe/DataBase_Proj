@@ -134,6 +134,8 @@ try {
                                     <div style="height: 10rem;">
                                         <h5 class="card-title">' . $premiVintiUser['nome'] . '</h5>
                                         <p class="card-text">' . $premiVintiUser['descrizione'] . '</p>
+                                    </div>
+                                    <div class="card-footer"> 
                                         <p class="card-text">Punti necessari: ' . $premiVintiUser['minPunti'] . '</p>
                                     </div>
                                 </div>
@@ -166,6 +168,8 @@ try {
                                     <div style="height: 10rem;">
                                         <h5 class="card-title">' . $premi['nome'] . '</h5>
                                         <p class="card-text">' . $premi['descrizione'] . '</p>
+                                    </div>
+                                    <div class="card-footer"> 
                                         <p class="card-text">Punti necessari: ' . $premi['minPunti'] . '</p>
                                     </div>
                                 </div>
