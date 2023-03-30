@@ -150,11 +150,7 @@ try {
 
                         $sql_em1 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 1");
                         $sql_em1->execute();
-                        while ($emailU1 = $sql_em1->fetch()) { 
-                            echo $emailU1['emailUtente'];
-                        }
-                        echo '<br>';
-
+                        
 
                         $sql_opz2 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 2");
                         $sql_opz2->execute();
@@ -162,11 +158,7 @@ try {
 
                         $sql_em2 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 2");
                         $sql_em2->execute();
-                        while ($emailU2 = $sql_em2->fetch()) { 
-                            echo $emailU2['emailUtente'];
-                        }
-                        echo '<br>';
-
+                        
 
                         $sql_opz3 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 3");
                         $sql_opz3->execute();
@@ -174,32 +166,19 @@ try {
 
                         $sql_em3 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 3");
                         $sql_em3->execute();
-                        while ($emailU3 = $sql_em3->fetch()) { 
-                            echo $emailU3['emailUtente'];
-                        }
-                        echo '<br>';
-
+                        
 
                         $sql_opz4 = $pdo->prepare("SELECT COUNT(*) as 'contatore' FROM DOMANDA, RISPOSTA_CHIUSA WHERE id = idDomandaChiusa AND id = $domandaId AND numeroOpzione = 4");
                         $sql_opz4->execute();
-                        $perceOpz3 = $sql_opz4->fetch();
+                        $perceOpz4 = $sql_opz4->fetch();
 
                         $sql_em4 = $pdo->prepare("SELECT emailUtente FROM RISPOSTA_CHIUSA WHERE idDomandaChiusa = $domandaId AND numeroOpzione = 4");
                         $sql_em4->execute();
-                        while ($emailU4 = $sql_em4->fetch()) { 
-                            echo $emailU4['emailUtente'];
-                        }
-                        echo '<br>';
-
+                        
                     } catch (PDOException $e) {
                         echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
                         exit();
                     }
-                    
-                    $tot_risposte1 = $perceOpz1['contatore']; // Memorizza il numero utenti che hanno risposto alla prima opzione
-                    $tot_risposte2 = $perceOpz2['contatore']; // Memorizza il numero utenti che hanno risposto alla seconda opzione
-                    $tot_risposte3 = $perceOpz3['contatore']; // Memorizza il numero utenti che hanno risposto alla terza opzione
-                    $tot_risposte4 = $perceOpz4['contatore']; // Memorizza il numero utenti che hanno risposto alla quarta opzione
 
                     $ris = [];
                     $i = 0;
@@ -222,6 +201,7 @@ try {
                             }
                             
                             echo '
+                            
                                 <select name="emailOp1" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU1 = $sql_em1->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
@@ -248,7 +228,7 @@ try {
                             echo '
                                 <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="' . $domandaId . '" disabled/>
                                 <label for="' . $domandaId . '">' . $ris[2] . ' <b> ' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '%</b></label><br>
-
+                                
                                 <select name="emailOp4" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU4 = $sql_em4->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
