@@ -100,7 +100,7 @@ if (!isset($_SESSION['loggedAdmin']) || $_SESSION['loggedAdmin'] !== true) {
             <input class="text-center" type="number" id="punti" name="punti" min=1 style="width: 500px" form="nuovoPremio" required><br><br>
 
             <label for="fotoPremio"><b>Foto</b></label><br>
-            <input type="file" name="fotoPremio" id="fotoPremio" form="nuovoPremio"><br><br>
+            <input type="file" name="fotoPremio" id="fotoPremio" form="nuovoPremio" required><br><br>
 
             <input class="btn my-2 mx-2" type="submit" name="creaPremio" value="Crea Premio" form="nuovoPremio">
 
