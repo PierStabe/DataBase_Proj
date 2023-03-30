@@ -64,6 +64,16 @@ try {
             font-size: 12px;
             font-style: italic;
         }
+
+        div.info {
+		border: 1px solid black;
+		height: 500px; 
+		position: relative;
+		width: 100%;
+		margin: auto;
+		overflow-y: scroll;
+	}
+
     </style>
 
 </head>
@@ -178,18 +188,29 @@ try {
             <br><br>
 
             <!-- Classifica -->
-            <div>
+            <div class="info">
                 <ol class="list-group list-group-numbered">
                 <?php
                 while ($classifica = $sql_classifica->fetch()) {
                     echo '
-                        <li class="list-group-item">
+                        <li class="list-group-item">';
+
+                        if ($classifica['email'] == $mail) {
+                            echo '
+                            <div class="ms-2 me-auto">
+                                <p class="fw-bold" style="color: red"><b>' . $classifica['email'] . '</b></p>
+                                <p>Punti raggiunti: ' . $classifica['totaleBonus'] . '</p>
+                            </div>
+                        </li>';
+                        } else {
+                            echo '
                             <div class="ms-2 me-auto">
                                 <p class="fw-bold">' . $classifica['email'] . '</p>
                                 <p>Punti raggiunti: ' . $classifica['totaleBonus'] . '</p>
                             </div>
-                        </li>
-                    ';
+                        </li>';
+                        }
+                        
                 }
                 ?>
                 </ol>
