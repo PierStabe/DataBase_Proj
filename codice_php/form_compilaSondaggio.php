@@ -178,16 +178,16 @@ try {
                     }
 
                     echo '
-                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="DC' . $domandaId . '" required/>
                                 <label for="DC' . $domandaId . '">' . $ris[0] . '</label><br>
 
-                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="DC' . $domandaId . '" required/>
                                 <label for="DC' . $domandaId . '">' . $ris[1] . '</label><br>
 
-                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="DC' . $domandaId . '" required/>
                                 <label for="DC' . $domandaId . '">' . $ris[2] . '</label><br>
 
-                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '"/>
+                                <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="DC' . $domandaId . '" required/>
                                 <label for="DC' . $domandaId . '">' . $ris[3] . '</label><br>
                             </p>
                         </div>
@@ -211,7 +211,7 @@ try {
                             echo '<p class="card-text">
 
                                 <label for="rispostaAperta">Inserisci la risposta nell\'area sottostante:</label><br>
-                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98" maxlength=300></textarea>
+                                <textarea id="rispostaAperta" name="DA' . $domandaId . '" rows="5" cols="98" maxlength=300 required></textarea>
                                 
                             </p>
                         </div>

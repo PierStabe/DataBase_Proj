@@ -121,7 +121,7 @@ try {
                     style="width: 500px;" required form="invio"><br><br>
 
                 <b><label for="dominio">Dominio</label></b><br>
-                <select class="text-center" name="dominio" id="dominio" style="width: 500px;" form="invio">
+                <select class="text-center" name="parolaChiaveDominio" id="dominio" style="width: 500px;" form="invio">
                     <?php
                     while ($dominio = $res_domini->fetch()) {
                         echo '<option value="' . $dominio['parolaChiave'] . '">' . $dominio['parolaChiave'] . '</option>';
@@ -307,18 +307,14 @@ try {
             // Caso in cui il sondaggio viene creato da un azienda:
             else {
                 echo '
-                    <p>Non dimenticare di invitare gli utenti registrati nel sistema a partecipare al tuo nuovo sondaggio!<br>
-                    Premi il pulsante sottostante e verrà generata automaticamente una lista di utenti a cui verrà spedito l\'invito. 
-                    Gli utenti vengono selezionati in modo casuale.</p><br>
-
-                    <div><button class="btn my-4" type="submit">Invita Utenti</button></div>
-                    ';
+                    <p>Creando il sondaggio con il bottone sottostante verrà generata automaticamente una lista di utenti casuale
+                    a cui verrà spedito l\'invito.</p><br>
+                ';
             }
 
             ?>
 
         </div>
-
 
         <hr>
         <form action="creaSondaggio.php" id="invio" method="post" enctype="multipart/form-data">
@@ -329,7 +325,6 @@ try {
 
 
     </main>
-
 
     <footer class="footer-text">
 

@@ -8,7 +8,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
    if (isset($_POST['titoloSondaggio'])) {
       try {
          // Creazione della struttura del sondaggio
-         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "',@lastId);");
+         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["parolaChiaveDominio"] . "',@lastId);");
          $sondaggio->execute();
          $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];
@@ -155,12 +155,12 @@ if (isset($_POST['creaSondaggioBtn'])) {
    try {
       // Invito mandato da un utente premium
       if (isset($_SESSION['loggedPremium']) === true) {
-
-         for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
-
-            $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
-            $inviti->execute();
-         }
+         if (isset($_POST['utenteInvitato'])) { // Se almeno un utente è stato invitato
+            for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
+               $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
+               $inviti->execute();
+            }
+         }         
       }
 
       // Invito mandato da una azienda
@@ -176,11 +176,11 @@ if (isset($_POST['creaSondaggioBtn'])) {
             $i++;
          }
 
-         if ($_POST['maxUtenti'] < count($arrayEmail)) { //se il numero di partecipanti con quell'interesse < numero di utenti che hanno quell'interesse [prendi in modo random]
+         // Se il numero max di partecipanti al sondaggio definito nella creazione < numero di utenti che hanno quell'interesse [prendi in modo random]
+         if ($_POST['maxUtenti'] < count($arrayEmail)) { 
             $emailRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
-
-            for ($i = 0; $i < count($emailRandom); $i++) {
-               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
+            for ($j = 0; $j < $_POST['maxUtenti']; $j++) {
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$j]] . "', $idSondaggio);");
                $inviti->execute();
             }
          } else {

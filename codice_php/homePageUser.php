@@ -107,22 +107,24 @@ if (isset($_POST["creaDominio"])) { // Controllo che il btn di creazione del dom
    $nuovoDominio = $_POST['dominio'];
    $descrizione = $_POST['descrizione'];
 
-   // Controllo che il dominio non esista già nella tabella (deve essere univoco)
-   $sql_domini = $pdo->prepare("SELECT COUNT(*) AS 'counter' FROM DOMINIO WHERE parolaChiave = '$nuovoDominio'");
-   $sql_domini->execute();
-   $res_domini = $sql_domini->fetch();
+   try {
+      // Controllo che il dominio non esista già nella tabella (deve essere univoco)
+      $sql_domini = $pdo->prepare("SELECT COUNT(*) AS 'counter' FROM DOMINIO WHERE parolaChiave = '$nuovoDominio'");
+      $sql_domini->execute();
+      $res_domini = $sql_domini->fetch();
 
-   if ($res_domini['counter'] == 1) {
-      header("Location:form_homePageAdmin.php?error=Dominio già esistente!");
+      if ($res_domini['counter'] == 1) {
+         header("Location:form_homePageAdmin.php?error=Dominio già esistente!");
+         exit();
+      } else {
+         $procedure = $pdo->prepare("CALL inserisciDominioAdmin('$nuovoDominio', '$descrizione')");
+         $procedure->execute();
+      }
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
-   } else {
-      $procedure = $pdo->prepare("CALL inserisciDominioAdmin('$nuovoDominio', '$descrizione')");
-      $procedure->execute();
-      $nuovoDominio = $procedure->fetch();
    }
 
    // Reindirizzamento alla homePage admin
    header("Location:form_homePageAdmin.php");
 }
-
-?>
