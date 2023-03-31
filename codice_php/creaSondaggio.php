@@ -8,7 +8,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
    if (isset($_POST['titoloSondaggio'])) {
       try {
          // Creazione della struttura del sondaggio
-         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "','" . $_POST["descrizione"] . "',@lastId);");
+         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "',@lastId);");
          $sondaggio->execute();
          $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];

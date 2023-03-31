@@ -299,6 +299,8 @@ try {
                                     $lunghezza_media = 0;
                                     $nrRisposte = 0;
 
+                                    
+
                                     while ($risposteAp = $sqlAperta->fetch()) { // Scorro le risposte aperte
 
                                         $lunghezza = strlen($risposteAp['testo']); // Lunghezza stringa corrente
@@ -312,8 +314,12 @@ try {
                                         $lunghezza_media = $lunghezza_media + $lunghezza;
                                         $nrRisposte++;
                                     }
-                                    $lunghezza_media = round(($lunghezza_media/$nrRisposte), 2);
-                    
+                                    if ($nrRisposte != 0) {
+                                        $lunghezza_media = round(($lunghezza_media/$nrRisposte), 2);
+                                    } else {
+                                        $lunghezza_minima = 0;
+                                    }
+                                    
                                     echo '
                                        <b> Risposta più corta : ' . $lunghezza_minima . ' </b><br>
                                        <b> Risposta più lunga : ' . $lunghezza_massima . ' </b> <br>
