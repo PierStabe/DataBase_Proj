@@ -201,7 +201,6 @@ try {
                             }
                             
                             echo '
-                            
                                 <select name="emailOp1" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU1 = $sql_em1->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
@@ -209,10 +208,14 @@ try {
                                 }
                             echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '">' . $ris[0] . '</label>
-                                
-                                <label for="' . $domandaId . '"><b>' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
-                                
+                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[0] . '</label>';
+                                if($perceOpz1['contatore'] >= 1) {
+                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>';
+                                } else {
+                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
+                                }
+                            
+                            echo '<br>
                                 <select name="emailOp2" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU2 = $sql_em2->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
@@ -220,9 +223,14 @@ try {
                                 }
                             echo '
                                 <input type="radio" id="btnOpzione2" value="' . $ris[1] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '">' . $ris[1] . '</label>
-                                <label for="' . $domandaId . '"><b>' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
-
+                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[1] . '</label>';
+                                if($perceOpz2['contatore'] >= 1) {
+                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>';
+                                } else {
+                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
+                                }
+                            
+                            echo '<br>
                                 <select name="emailOp3" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU3 = $sql_em3->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
@@ -230,19 +238,29 @@ try {
                                 }
                             echo '
                                 <input type="radio" id="btnOpzione3" value="' . $ris[2] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '">' . $ris[2] . '</label>
-                                <label for="' . $domandaId . '"><b>' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>
-
+                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[2] . '</label>';
+                                if($perceOpz3['contatore'] >= 1) {
+                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>';
+                                } else {
+                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
+                                }
+                                
+                            echo '<br>
                                 <select name="emailOp4" id="email" style="width: 250px;">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU4 = $sql_em4->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
                                     echo '<option value="' . $emailU4['emailUtente'] . '">' . $emailU4['emailUtente'] . '</option><br>';
-                                }
+                                }                            
                             echo '
                                 <input type="radio" id="btnOpzione4" value="' . $ris[3] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '">' . $ris[3] . '</label>
-                                <label for="' . $domandaId . '"><b>' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br><br>
-
+                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[3] . '</label>';
+                                if($perceOpz4['contatore'] >= 1) {
+                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label><br>';
+                                } else {
+                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
+                                }
+                            
+                            echo'<br>
                                 <label><b>Risposte totali :  '.$totRispChiuse['contatore'].' risposte</b></label>
                             </p>
                         </div>
