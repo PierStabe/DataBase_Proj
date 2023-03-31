@@ -113,7 +113,7 @@ try {
 
                 <b><label for="dataChiusura">Data di chiusura</label></b><br>
                 <input class="text-center" type="date" name="dataChiusura" id="dataChiusura"
-                    min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 500px;" required
+                    min="<?php echo date('Y-m-d', strtotime('+1 days')) ?>" style="width: 500px;" required 
                     form="invio"><br><br>
 
                 <b><label for="maxUtenti">Numero massimo di partecipanti</label></b><br>
@@ -323,7 +323,7 @@ try {
         <hr>
         <form action="creaSondaggio.php" id="invio" method="post" enctype="multipart/form-data">
             <div class="container text-center" style="max-width: 700px;">
-                <button class="btn my-4" type="submit">CREA SONDAGGIO</button>
+                <button class="btn my-4" name="creaSondaggioBtn" type="submit">CREA SONDAGGIO</button>
             </div>
         </form>
 

@@ -2,10 +2,11 @@
 session_start();
 require_once('pdo.php');
 
-try {
+if (isset($_POST['creaSondaggioBtn'])) {
 
+   // CREAZIONE STRUTTURA SONDAGGIO
    if (isset($_POST['titoloSondaggio'])) {
-      try { 
+      try {
          // Creazione della struttura del sondaggio
          $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["dominio"] . "','" . $_POST["descrizione"] . "',@lastId);");
          $sondaggio->execute();
@@ -18,21 +19,19 @@ try {
          if (isset($_SESSION['loggedPremium'])) {
             $mail = $_SESSION['email'];
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioUser('$mail', '$idSondaggio');");
-         }
-         else {
+         } else {
             $codFis = $_SESSION['codFiscale'];
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioAzienda('$codFis', '$idSondaggio');");
          }
          $creatore_sondaggio->execute();
-
       } catch (PDOException $e) {
-         echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+         echo ("[ERRORE] Creazione sondaggio non riuscita. Errore: " . $e->getMessage());
          exit();
       }
-
    }
 
-   if (isset($_POST['tesmanda']) && isset($_POST['punteggioDomanda'])) {
+   // CREAZIONE DOMANDE SONDAGGIO
+   if (isset($_POST['testoDomanda']) && isset($_POST['punteggioDomanda'])) {
 
       try {
          for ($i = 0; $i < count($_POST['testoDomanda']); $i++) {
@@ -44,7 +43,6 @@ try {
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
-
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -55,12 +53,10 @@ try {
                   $estesioneFoto = strtolower(end($estesioneFoto));
                   if (!in_array($estesioneFoto, $estensioni)) {
                      echo
-                        "<script> alert('Estensione foto non valida'); </script>";
-
+                     "<script> alert('Estensione foto non valida'); </script>";
                   } else if ($grandezzaFile > 1000000) {
                      echo
-                        "<script> alert('Grandezza della foto troppo grande'); </script>";
-
+                     "<script> alert('Grandezza della foto troppo grande'); </script>";
                   } else {
                      $foto = uniqid();
                      $foto .= '.' . $estesioneFoto;
@@ -80,14 +76,11 @@ try {
 
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
                $composizione->execute();
-
-
             } else { // Caso in cui il sondaggio è inserito da azienda 
 
-               if ($_FILES["foto"]["error"][$i] === 4) {
+               if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
-
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -98,12 +91,10 @@ try {
                   $estesioneFoto = strtolower(end($estesioneFoto));
                   if (!in_array($estesioneFoto, $estensioni)) {
                      echo
-                        "<script> alert('Estensione foto non valida'); </script>";
-
+                     "<script> alert('Estensione foto non valida'); </script>";
                   } else if ($grandezzaFile > 1000000) {
                      echo
-                        "<script> alert('Grandezza della foto troppo grande'); </script>";
-
+                     "<script> alert('Grandezza della foto troppo grande'); </script>";
                   } else {
                      $foto = uniqid();
                      $foto .= '.' . $estesioneFoto;
@@ -154,53 +145,29 @@ try {
                $aperta->execute();
             }
          }
-
       } catch (PDOException $e) {
-         echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+         echo ("[ERRORE] Inserimento domanda non riuscita. Errore: " . $e->getMessage());
          exit();
       }
-   } else {
-      header("Location:form_creaSondaggio.php?error=Campi sondaggio obbligati");
    }
 
-   // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
-   if (isset($_SESSION['loggedPremium'])) {
-      header("Location:form_homePagePremium.php");
-   }
-   // Altrimenti alla homepage dell'azienda
-   else {
-      header("Location:form_homePageAzienda.php");
-   }
-
-
-   // INSERIMENTO DEGLI INVITI
+   // CREAZIONE INVITI
    try {
-
       // Invito mandato da un utente premium
       if (isset($_SESSION['loggedPremium']) === true) {
-         try {
-            for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
 
-               $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
-               $inviti->execute();
-            }
-         } catch (PDOException $e) {
-            echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
-            exit();
+         for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
+
+            $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
+            $inviti->execute();
          }
       }
-
 
       // Invito mandato da una azienda
       else {
 
-         try {
-            $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $_POST['parolaChiaveDominio'] . "'");
-            $emailInteressati->execute();
-         } catch (PDOException $e) {
-            echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
-            exit();
-         }
+         $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $_POST['parolaChiaveDominio'] . "'");
+         $emailInteressati->execute();
 
          $arrayEmail = [];
          $i = 0;
@@ -212,14 +179,9 @@ try {
          if ($_POST['maxUtenti'] < count($arrayEmail)) { //se il numero di partecipanti con quell'interesse < numero di utenti che hanno quell'interesse [prendi in modo random]
             $emailRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
 
-            try {
-               for ($i = 0; $i < count($emailRandom); $i++) {
-                  $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
-                  $inviti->execute();
-               }
-            } catch (PDOException $e) {
-               echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
-               exit();
+            for ($i = 0; $i < count($emailRandom); $i++) {
+               $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$i]] . "', $idSondaggio);");
+               $inviti->execute();
             }
          } else {
 
@@ -231,12 +193,9 @@ try {
          }
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Creazione invito non riuscita. Errore: " . $e->getMessage());
       exit();
    }
-} catch (PDOException $e) {
-   echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
-   exit();
 }
 
 
@@ -249,4 +208,3 @@ if (isset($_SESSION['loggedPremium'])) {
 else {
    header("Location:form_homePageAzienda.php");
 }
-?>
