@@ -13,6 +13,11 @@ require_once('pdo.php');
 try {
     $mail = $_SESSION['email'];
 
+    // Estraggo i dati dell'utente
+    $sql_dataUser = "SELECT * FROM UTENTE WHERE email = '$mail'";
+    $res_dataUser = $pdo->prepare($sql_dataUser);
+    $res_dataUser->execute();
+
     // Estraggo i dati dei domini a cui l'utente non è interessato per mostrarli all'utente nella lista
     $sql_domini = "SELECT parolaChiave FROM DOMINIO WHERE parolaChiave NOT IN (SELECT parolaChiaveDominio FROM INTERESSE WHERE (emailUtente = '$mail'))";
     $res_domini = $pdo->prepare($sql_domini);
@@ -118,10 +123,11 @@ try {
                         </b><br>
                         <p>
                             <?php
-                            echo ("<b><p>Nome: " . $_SESSION['nome'] . "</p></b>");
-                            echo ("<b><p>Cognome: " . $_SESSION['cognome'] . "</p></b>");
-                            echo ("<b><p>Email: " . $_SESSION['email'] . "</p></b>");
-                            echo ("<b><p>Punti Bonus: " . $_SESSION['totaleBonus'] . "</p></b>");
+                            $dataUser = $res_dataUser->fetch();
+                            echo ("<b><p>Nome: " . $dataUser['nome'] . "</p></b>");
+                            echo ("<b><p>Cognome: " . $dataUser['cognome'] . "</p></b>");
+                            echo ("<b><p>Email: " . $dataUser['email'] . "</p></b>");
+                            echo ("<b><p>Punti Bonus: " . $dataUser['totaleBonus'] . "</p></b>");
                             ?>
                         </p>
                     </div>

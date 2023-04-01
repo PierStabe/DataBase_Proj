@@ -12,6 +12,11 @@ require_once('pdo.php');
 try {
   $mail = $_SESSION['email'];
 
+  // Estraggo i dati dell'utente
+  $sql_dataUser = "SELECT * FROM UTENTE, PREMIUM WHERE email = '$mail' AND email = emailPremium";
+  $res_dataUser = $pdo->prepare($sql_dataUser);
+  $res_dataUser->execute();
+
   // Estraggo i dati dei domini a cui l'utente non è interessato per mostrarli all'utente nella lista
   $sql_domini = "SELECT parolaChiave FROM DOMINIO WHERE parolaChiave NOT IN (SELECT parolaChiaveDominio FROM INTERESSE WHERE (emailUtente = '$mail'))";
   $res_domini = $pdo->prepare($sql_domini);
@@ -116,13 +121,14 @@ try {
             </b>
             <p>
               <?php
-              echo ("<b><label>Nome: " . $_SESSION['nome'] . "</label></b><br>");
-              echo ("<b><label>Cognome: " . $_SESSION['cognome'] . "</label></b><br>");
-              echo ("<b><label>Email: " . $_SESSION['email'] . "</label></b><br>");
-              echo ("<b><label>Punti Bonus: " . $_SESSION['totaleBonus'] . "</label></b><br><br>");
-              echo ("<b><label>Inizio Abbonamento: " . $_SESSION['dataInizioAbbonamento'] . "</label></b><br>");
-              echo ("<b><label>Fine Abbonamento: " . $_SESSION['dataFineAbbonamento'] . "</label></b><br><br>");
-              echo ("<b><label>Sondaggi Creati: " . $_SESSION['numSondaggi'] . "</label></b><br>");
+              $dataUser = $res_dataUser->fetch();
+              echo ("<b><label>Nome: " . $dataUser['nome'] . "</label></b><br>");
+              echo ("<b><label>Cognome: " . $dataUser['cognome'] . "</label></b><br>");
+              echo ("<b><label>Email: " . $dataUser['email'] . "</label></b><br>");
+              echo ("<b><label>Punti Bonus: " . $dataUser['totaleBonus'] . "</label></b><br><br>");
+              echo ("<b><label>Inizio Abbonamento: " . $dataUser['dataInizioAbbonamento'] . "</label></b><br>");
+              echo ("<b><label>Fine Abbonamento: " . $dataUser['dataFineAbbonamento'] . "</label></b><br><br>");
+              echo ("<b><label>Sondaggi Creati: " . $dataUser['numSondaggi'] . "</label></b><br>");
               ?>
             </p>
           </div>

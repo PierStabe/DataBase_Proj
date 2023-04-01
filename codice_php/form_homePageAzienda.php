@@ -11,6 +11,12 @@ require_once('pdo.php');
 
 // Estraggo i dati dei sondaggi per mostrarli all'utente nelle cards (vedi body)
 try {
+  $codFiscale = $_SESSION['codFiscale'];
+
+  // Estraggo i dati dell'utente
+  $sql_dataAzienda = "SELECT * FROM AZIENDA WHERE codFiscale = '$codFiscale'";
+  $res_dataAzienda = $pdo->prepare($sql_dataAzienda);
+  $res_dataAzienda->execute();
 
   $sql_sondaggi = "SELECT titolo, codice, parolaChiave, descrizione FROM SONDAGGIO, DOMINIO WHERE parolaChiave = parolaChiaveDominio";
   $res_sondaggi = $pdo->prepare($sql_sondaggi);
@@ -103,10 +109,11 @@ try {
             </b><br>
             <p>
               <?php
-              echo ("<b><p>Codice Fiscale: " . $_SESSION['codFiscale'] . "</p></b>");
-              echo ("<b><p>Nome: " . $_SESSION['nome'] . "</p></b>");
-              echo ("<b><p>Sede: " . $_SESSION['sede'] . "</p></b>");
-              echo ("<b><p>Email: " . $_SESSION['email'] . "</p></b>");
+              $dataAzienda = $res_dataAzienda->fetch();
+              echo ("<b><p>Codice Fiscale: " . $dataAzienda['codFiscale'] . "</p></b>");
+              echo ("<b><p>Nome: " . $dataAzienda['nome'] . "</p></b>");
+              echo ("<b><p>Sede: " . $dataAzienda['sede'] . "</p></b>");
+              echo ("<b><p>Email: " . $dataAzienda['email'] . "</p></b>");
               ?>
             </p>
           </div>

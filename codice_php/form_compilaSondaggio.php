@@ -224,7 +224,7 @@ try {
 
             <!-- Bottone per salvare le risposte date -->
             <div class="container text-center">
-                <input class="btn my-4" type='submit' name='inviaRisposta' value='Invia'>
+                <input class="btn my-4" type='submit' name='inviaRispostaBtn' value='Invia'>
             </div><br><br>
 
         </form>
