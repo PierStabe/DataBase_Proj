@@ -176,7 +176,7 @@ try {
                         $sql_em4->execute();
                         
                     } catch (PDOException $e) {
-                        echo ("[ERRORE] Query SQL non riuscita. Errore: " . $e->getMessage());
+                        echo ("[ERRORE] Dati risposta non estratti. Errore: " . $e->getMessage());
                         exit();
                     }
 

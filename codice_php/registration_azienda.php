@@ -40,7 +40,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 header("Location: form_login_azienda.php"); // Dopo la registrazione, l'azienda viene re-indirizzato con header alla pagina di login
             }
         } catch (PDOException $e) {
-            echo $sql . "<br>" . $e->getMessage();
+            echo ("[ERRORE] Errore durante la fase di sign up. Errore: " . $e->getMessage());
             exit();
         }
     }
