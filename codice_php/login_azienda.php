@@ -40,7 +40,7 @@ if (isset($_POST['codFiscale']) && isset($_POST['password'])) {
       }
 
    } catch (PDOException $e) {
-      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Errore durante la fase di login. Errore: " . $e->getMessage());
       exit();
    }
 } else {

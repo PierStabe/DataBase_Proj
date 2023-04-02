@@ -52,7 +52,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
          exit();
       }
    } catch (PDOException $e) {
-      echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+      echo ("[ERRORE] Errore durante la fase di login. Errore: " . $e->getMessage());
       exit();
    }
 } else {
