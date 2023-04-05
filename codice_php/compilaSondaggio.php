@@ -1,6 +1,9 @@
 <?php
 session_start();
 require_once('pdo.php');
+$manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+$bulk = new MongoDB\Driver\BulkWrite;
+$timestamp = date('Y-m-d H:i:s');
 
 // Viene premuto il pulsante di invio delle risposte del sondaggio
 if (isset($_POST['inviaRispostaBtn'])) {
@@ -27,6 +30,21 @@ if (isset($_POST['inviaRispostaBtn'])) {
             try {
                 $chiusa = $pdo->prepare("CALL inserisciRispostaChiusa('$mail', $idOpzione, $idDomanda)");
                 $chiusa->execute();
+
+                $logRispostaChiusa = [
+                    'timestamp' => $timestamp,
+                    'database' => 'ProgettoBasi',
+                    'tabella' => 'Risposta_chiusa',
+                    'operazione' => 'insert',
+                    'data' => [
+                       'Email utente' => $mail,
+                       'Id domanda chiusa' => $idDomanda,
+                       'Numero opzione' => $idOpzione
+                    ]
+                 ];
+        
+                 $bulk->insert($logRispostaChiusa);
+
             } catch (PDOException $e) {
                 echo ("[ERRORE] Inserimento risposta chiusa non riuscito. Errore: " . $e->getMessage());
                 exit();
@@ -42,6 +60,20 @@ if (isset($_POST['inviaRispostaBtn'])) {
             try {
                 $aperta = $pdo->prepare("CALL inserisciRispostaAperta('$mail', '$opzioneSelezionata', $idDomanda)");
                 $aperta->execute();
+
+                $logRispostaAperta = [
+                    'timestamp' => $timestamp,
+                    'database' => 'ProgettoBasi',
+                    'tabella' => 'Risposta_aperta',
+                    'operazione' => 'insert',
+                    'data' => [
+                       'Email utente' => $mail,
+                       'Id domanda chiusa' => $idDomanda,
+                       'Testo' => $opzioneSelezionata
+                    ]
+                 ];
+        
+                 $bulk->insert($logRispostaAperta);
             } catch (PDOException $e) {
                 echo ("[ERRORE] Inserimento risposta aperta non riuscito. Errore: " . $e->getMessage());
                 exit();
@@ -76,6 +108,9 @@ if (isset($_POST['inviaRispostaBtn'])) {
         exit();
     }
 
+
+    $manager->executeBulkWrite('progettoBasi.Log', $bulk);
+
     //L'utente viene reindirizzato alla sua homepage in base al tipo di utente che è
     if (isset($_SESSION['loggedAdmin'])) {
         header("Location:form_homePageAdmin.php");
@@ -85,4 +120,6 @@ if (isset($_POST['inviaRispostaBtn'])) {
         header("Location:form_homePageUser.php");
     }
 }
+
+
 ?>

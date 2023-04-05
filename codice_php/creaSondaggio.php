@@ -21,7 +21,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             'timestamp' => $timestamp,
             'database' => 'ProgettoBasi',
             'tabella' => 'Sondaggio',
-            'operatione' => 'insert',
+            'operazione' => 'insert',
             'data' => [
                'Codice' => $idSondaggio,
                'Titolo' => $_POST["titoloSondaggio"],
@@ -47,7 +47,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                'timestamp' => $timestamp,
                'database' => 'ProgettoBasi',
                'tabella' => 'Creazione_U',
-               'operatione' => 'insert',
+               'operazione' => 'insert',
                'data' => [
                   'Email creatore' => $mail,
                   'Codice sondaggio' => $idSondaggio,
@@ -64,7 +64,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                'timestamp' => $timestamp,
                'database' => 'ProgettoBasi',
                'tabella' => 'Creazione_A',
-               'operatione' => 'insert',
+               'operazione' => 'insert',
                'data' => [
                   'Codice fiscale creatore' => $codFis,
                   'Codice sondaggio' => $idSondaggio,
@@ -102,7 +102,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                      'timestamp' => $timestamp,
                      'database' => 'ProgettoBasi',
                      'tabella' => 'Domanda',
-                     'operatione' => 'insert',
+                     'operazione' => 'insert',
                      'data' => [
                         'Id domanda' => $lastIdDom,
                         'Testo' => $_POST["testoDomanda"][$i],
@@ -140,7 +140,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                         'timestamp' => $timestamp,
                         'database' => 'ProgettoBasi',
                         'tabella' => 'Domanda',
-                        'operatione' => 'insert',
+                        'operazione' => 'insert',
                         'data' => [
                            'Id domanda' => $lastIdDom,
                            'Testo' => $_POST["testoDomanda"][$i],
@@ -160,7 +160,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Inserimento_domuser',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Email' => $_SESSION['email'],
                      'Id domanda' => $lastIdDom
@@ -176,7 +176,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Composizione',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice sondaggio' => $idSondaggio,
                      'Id domanda' => $lastIdDom
@@ -200,7 +200,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                      'timestamp' => $timestamp,
                      'database' => 'ProgettoBasi',
                      'tabella' => 'Domanda',
-                     'operatione' => 'insert',
+                     'operazione' => 'insert',
                      'data' => [
                         'Id domanda' => $lastIdDom,
                         'Testo' => $_POST["testoDomanda"][$i],
@@ -240,7 +240,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                         'timestamp' => $timestamp,
                         'database' => 'ProgettoBasi',
                         'tabella' => 'Domanda',
-                        'operatione' => 'insert',
+                        'operazione' => 'insert',
                         'data' => [
                            'Id domanda' => $lastIdDom,
                            'Testo' => $_POST["testoDomanda"][$i],
@@ -264,7 +264,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Inserimento_domazienda',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice Fiscale' => $_SESSION['codFiscale'],
                      'Id domanda' => $lastIdDom
@@ -280,7 +280,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Composizione',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice sondaggio' => $idSondaggio,
                      'Id domanda' => $lastIdDom
@@ -302,7 +302,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Id domanda chiusa' => $lastIdDom
                   ]
@@ -319,8 +319,9 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
+                     'Numero' => 1,
                      'Id domanda chiusa' => $lastIdDom,
                      'Opzione 1' => $_POST["opzione1"][$i]
                   ]
@@ -335,7 +336,9 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
+                  'operazione' => 'insert',
                   'data' => [
+                     'Numero' => 2,
                      'Id domanda chiusa' => $lastIdDom,
                      'Opzione 2' => $_POST["opzione2"][$i]
                   ]
@@ -350,8 +353,9 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
+                     'Numero' => 3,
                      'Id domanda chiusa' => $lastIdDom,
                      'Opzione 3' => $_POST["opzione3"][$i]
                   ]
@@ -366,8 +370,9 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
+                     'Numero' => 4,
                      'Id domanda chiusa' => $lastIdDom,
                      'Opzione 4' => $_POST["opzione4"][$i]
                   ]
@@ -384,7 +389,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Aperta',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Id domanda chiusa' => $lastIdDom,
                      'Max caratteri risposta' => $_POST["maxCaratteri"][$i]
@@ -413,10 +418,11 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Invito',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice sondaggio' => $idSondaggio,
-                     'Email utente invitato' => $_POST['utenteInvitato'][$i]
+                     'Email utente invitato' => $_POST['utenteInvitato'][$i],
+                     'Esito' => NULL
                   ]
                ];
 
@@ -451,10 +457,11 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Invito',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice sondaggio' => $idSondaggio,
-                     'Email utente invitato' => $arrayEmail[$emailRandom[$j]]
+                     'Email utente invitato' => $arrayEmail[$emailRandom[$j]],
+                     'Esito' => NULL
                   ]
                ];
 
@@ -471,10 +478,11 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Invito',
-                  'operatione' => 'insert',
+                  'operazione' => 'insert',
                   'data' => [
                      'Codice sondaggio' => $idSondaggio,
-                     'Email utente invitato' => $arrayEmail[$i]
+                     'Email utente invitato' => $arrayEmail[$i],
+                     'Esito' => NULL
                   ]
                ];
 

@@ -2,6 +2,9 @@
 
 session_start();
 require_once('pdo.php'); // Connessione al DB
+$manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+$bulk = new MongoDB\Driver\BulkWrite;
+$timestamp = date('Y-m-d H:i:s');
 
 if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del premio sia stato premuto
 
@@ -21,7 +24,7 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
 
         // Il nome del premio inserito non è presente nel DB, può essere aggiunto
         else {
-            $premio =  $_POST["nomePremio"];
+            $premio = $_POST["nomePremio"];
             $descrizione = $_POST["descrizione"];
             $punti = $_POST["punti"];
             $email = $_SESSION["email"];
@@ -31,6 +34,23 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
             if ($_FILES["fotoPremio"]["error"] === 4) {
                 $premio = $pdo->prepare("CALL inserisciPremio('$premio', '$descrizione', NULL, $punti, '$email')");
                 $premio->execute();
+
+
+                $logPremio = [
+                    'timestamp' => $timestamp,
+                    'database' => 'ProgettoBasi',
+                    'tabella' => 'Premio',
+                    'operazione' => 'insert',
+                    'data' => [
+                        'Nome premio' => $premo,
+                        'Descrizione premio' => $descrizione,
+                        'foto' => NULL,
+                        'Punti minimo premio' => $punti,
+                        'Email creatore premio' => $email
+                    ]
+                ];
+
+                $bulk->insert($logPremio);
             }
 
             // L'immagine è presente
@@ -44,10 +64,10 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
                 $estesioneFoto = strtolower(end($estesioneFoto));
                 if (!in_array($estesioneFoto, $estensioni)) {
                     echo
-                    "<script> alert('Estensione foto non valida'); </script>";
+                        "<script> alert('Estensione foto non valida'); </script>";
                 } else if ($grandezzaFile > 1000000) {
                     echo
-                    "<script> alert('Grandezza della foto troppo grande'); </script>";
+                        "<script> alert('Grandezza della foto troppo grande'); </script>";
                 } else {
                     $foto = uniqid();
                     $foto .= '.' . $estesioneFoto;
@@ -56,6 +76,22 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
 
                     $premio = $pdo->prepare("CALL inserisciPremio('$premio', '$descrizione', '$foto', $punti, '$email')");
                     $premio->execute();
+
+                    $logPremio = [
+                        'timestamp' => $timestamp,
+                        'database' => 'ProgettoBasi',
+                        'tabella' => 'Premio',
+                        'operazione' => 'insert',
+                        'data' => [
+                            'Nome premio' => $premo,
+                            'Descrizione premio' => $descrizione,
+                            'foto' => $foto,
+                            'Punti minimo premio' => $punti,
+                            'Email creatore premio' => $email
+                        ]
+                    ];
+    
+                    $bulk->insert($logPremio);
                 }
             }
         }
@@ -63,6 +99,8 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
         echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
         exit();
     }
+    $manager->executeBulkWrite('progettoBasi.Log', $bulk);
+
     // Reindirizzamento alla homePage admin
     header("Location:form_homePageAdmin.php");
 }

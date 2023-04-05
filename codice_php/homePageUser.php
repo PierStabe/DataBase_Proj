@@ -2,7 +2,10 @@
 
 require_once('pdo.php');
 session_start();
-
+$manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+$bulk = new MongoDB\Driver\BulkWrite;
+$timestamp = date('Y-m-d H:i:s');
+$fineAbb = date('Y-m-d', strtotime('+1 year'));
 
 // Gestione INTERESSI selezionati dal checkbox
 if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma interessi sia stato premuto
@@ -12,6 +15,20 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
       for ($i = 0; $i < count($_POST['dominioSelezionato']); $i++) {
          $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . $_POST['dominioSelezionato'][$i] . "');");
          $interessi->execute();
+
+         
+         $logInteresse = [
+            'timestamp' => $timestamp,
+            'database' => 'ProgettoBasi',
+            'tabella' => 'Interesse',
+            'operazione' => 'insert',
+            'data' => [
+                'Email utente' => $mail,
+                'Dominio di interesse' => $_POST['dominioSelezionato'][$i]
+            ]
+        ];
+
+        $bulk->insert($logInteresse);
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
@@ -63,6 +80,23 @@ if (isset($_POST["creaAbbonamento"])) { // Controllo che il btn di creazione abb
    try {
       $nuovo_uPremium = $pdo->prepare("CALL creaUtentePremium('$mail');");
       $nuovo_uPremium->execute();
+      
+      $logPremium = [
+         'timestamp' => $timestamp,
+         'database' => 'ProgettoBasi',
+         'tabella' => 'Premium',
+         'operazione' => 'insert',
+         'data' => [
+             'Email utente premium' => $mail,
+             'Data inizio abbonamento' => $timestamp,
+             'Data fine abbonamento' => $fineAbb,
+             'Costo abbonamento' => '50$',
+             'Numero sondaggi creati' => 0
+         ]
+     ];
+
+     $bulk->insert($logPremium);
+
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
@@ -119,11 +153,26 @@ if (isset($_POST["creaDominio"])) { // Controllo che il btn di creazione del dom
       } else {
          $procedure = $pdo->prepare("CALL inserisciDominioAdmin('$nuovoDominio', '$descrizione')");
          $procedure->execute();
+
+         $logDominio = [
+            'timestamp' => $timestamp,
+            'database' => 'ProgettoBasi',
+            'tabella' => 'Dominio',
+            'operazione' => 'insert',
+            'data' => [
+                'Nome domino' => $nuovoDominio,
+                'Descrizione' => $descrizione
+            ]
+        ];
+   
+        $bulk->insert($logDominio);
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
+   
+   $manager->executeBulkWrite('progettoBasi.Log', $bulk);
 
    // Reindirizzamento alla homePage admin
    header("Location:form_homePageAdmin.php");

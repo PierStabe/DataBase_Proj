@@ -36,7 +36,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Utente',
-                'operatione' => 'insert',
+                'operazione' => 'insert',
                 'data' => [
                     'Email' => $email,
                     'Nome' => $nome,
@@ -52,7 +52,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Login_User',
-                'operatione' => 'insert',
+                'operazione' => 'insert',
                 'data' => [
                     'Email' => $email,
                     'Password' => $hashed_password,
