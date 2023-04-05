@@ -1,6 +1,9 @@
 <?php
 session_start();
 require_once('pdo.php');
+$manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+$bulk = new MongoDB\Driver\BulkWrite;
+
 
 if (isset($_POST['creaSondaggioBtn'])) {
 
@@ -13,15 +16,61 @@ if (isset($_POST['creaSondaggioBtn'])) {
          $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];
 
+         $logSondaggio = [
+            'timestamp' => new MongoDB\BSON\UTCDateTime(),
+            'database' => 'ProgettoBasi',
+            'tabella' => 'Sondaggio',
+            'operatione' => 'insert',
+            'data' => [
+               'Codice' => $idSondaggio,
+               'Titolo' => $_POST["titoloSondaggio"],
+               'Data di apertura' => new MongoDB\BSON\UTCDateTime(),
+               'Data di chiusura' => $_POST["dataChiusura"],
+               'Stato' => 'APERTO',
+               'Numero max di utenti' => $_POST["maxUtenti"],
+               'Dominio del sondaggio' => $_POST["parolaChiaveDominio"]
+            ]
+         ];
+
+         $bulk->insert($log);
+
+
          // Creazione del creatore del sondaggio -> distinguere i due casi: 
          // se il sondaggio è stato creato da un premium chiamare creatoreSondaggioUser(email, idSondaggio)
          // se invece il creatore è un'azienda creatoreSondaggioAzienda(codFis, idSondaggio)
          if (isset($_SESSION['loggedPremium'])) {
             $mail = $_SESSION['email'];
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioUser('$mail', '$idSondaggio');");
+
+            $logCreatoreUser = [
+               'timestamp' => new MongoDB\BSON\UTCDateTime(),
+               'database' => 'ProgettoBasi',
+               'tabella' => 'Creazione_U',
+               'operatione' => 'insert',
+               'data' => [
+                  'Email creatore' => $mail,
+                  'Codice sondaggio' => $idSondaggio,
+               ]
+            ];
+
+            $bulk->insert($logCreatoreUser);
+
          } else {
             $codFis = $_SESSION['codFiscale'];
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioAzienda('$codFis', '$idSondaggio');");
+
+            $logCreatoreAzienda = [
+               'timestamp' => new MongoDB\BSON\UTCDateTime(),
+               'database' => 'ProgettoBasi',
+               'tabella' => 'Creazione_A',
+               'operatione' => 'insert',
+               'data' => [
+                  'Codice fiscale creatore' => $codFis,
+                  'Codice sondaggio' => $idSondaggio,
+               ]
+            ];
+
+            $bulk->insert($logCreatoreAzienda);
          }
          $creatore_sondaggio->execute();
       } catch (PDOException $e) {
@@ -43,6 +92,26 @@ if (isset($_POST['creaSondaggioBtn'])) {
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
+
+                  // Prendo l'ultimo id tramite l'output della store procedure
+                  $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
+                  $lastIdDom = $row['lastId'];
+
+                  $logDomanda = [
+                     'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                     'database' => 'ProgettoBasi',
+                     'tabella' => 'Domanda',
+                     'operatione' => 'insert',
+                     'data' => [
+                        'Id domanda' => $lastIdDom,
+                        'Testo' => $_POST["testoDomanda"][$i],
+                        'Foto' => NULL,
+                        'Punteggio' => $_POST["punteggioDomanda"][$i]
+                     ]
+                  ];
+
+                  $bulk->insert($logDomanda);
+
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -53,10 +122,10 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   $estesioneFoto = strtolower(end($estesioneFoto));
                   if (!in_array($estesioneFoto, $estensioni)) {
                      echo
-                     "<script> alert('Estensione foto non valida'); </script>";
+                        "<script> alert('Estensione foto non valida'); </script>";
                   } else if ($grandezzaFile > 1000000) {
                      echo
-                     "<script> alert('Grandezza della foto troppo grande'); </script>";
+                        "<script> alert('Grandezza della foto troppo grande'); </script>";
                   } else {
                      $foto = uniqid();
                      $foto .= '.' . $estesioneFoto;
@@ -65,22 +134,83 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                      $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
+
+                     $logDomanda = [
+                        'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                        'database' => 'ProgettoBasi',
+                        'tabella' => 'Domanda',
+                        'operatione' => 'insert',
+                        'data' => [
+                           'Id domanda' => $lastIdDom,
+                           'Testo' => $_POST["testoDomanda"][$i],
+                           'Foto' => $foto,
+                           'Punteggio' => $_POST["punteggioDomanda"][$i]
+                        ]
+                     ];
+
+                     $bulk->insert($logDomanda);
                   }
                }
 
-               // Prendo l'ultimo id tramite l'output della store procedure
-               $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
-               $lastIdDom = $row['lastId'];
                $domandaUser = $pdo->prepare("call inserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                $domandaUser->execute();
 
+               $logInserimentoDomUser = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Inserimento_domuser',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Email' => $_SESSION['email'],
+                     'Id domanda' => $lastIdDom
+                  ]
+               ];
+
+               $bulk->insert($logInserimentoDomUser);
+
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
                $composizione->execute();
+
+               $logComposizioneU = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Composizione',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice sondaggio' => $idSondaggio,
+                     'Id domanda' => $lastIdDom
+                  ]
+               ];
+
+               $bulk->insert($logComposizioneU);
+
+
             } else { // Caso in cui il sondaggio è inserito da azienda 
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
+
+                  // Prendo l'ultimo id tramite l'output della store procedure
+                  $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
+                  $lastId = $row['lastId'];
+
+                  $logDomanda = [
+                     'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                     'database' => 'ProgettoBasi',
+                     'tabella' => 'Domanda',
+                     'operatione' => 'insert',
+                     'data' => [
+                        'Id domanda' => $lastIdDom,
+                        'Testo' => $_POST["testoDomanda"][$i],
+                        'Foto' => NULL,
+                        'Punteggio' => $_POST["punteggioDomanda"][$i]
+                     ]
+                  ];
+
+                  $bulk->insert($logDomanda);
+
+
                } else { // L'immagine è presente
                   $nomeFile = $_FILES["foto"]["name"][$i];
                   $grandezzaFile = $_FILES["foto"]["size"][$i];
@@ -91,10 +221,10 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   $estesioneFoto = strtolower(end($estesioneFoto));
                   if (!in_array($estesioneFoto, $estensioni)) {
                      echo
-                     "<script> alert('Estensione foto non valida'); </script>";
+                        "<script> alert('Estensione foto non valida'); </script>";
                   } else if ($grandezzaFile > 1000000) {
                      echo
-                     "<script> alert('Grandezza della foto troppo grande'); </script>";
+                        "<script> alert('Grandezza della foto troppo grande'); </script>";
                   } else {
                      $foto = uniqid();
                      $foto .= '.' . $estesioneFoto;
@@ -103,6 +233,23 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                      $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "',  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
+
+
+                     $logDomanda = [
+                        'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                        'database' => 'ProgettoBasi',
+                        'tabella' => 'Domanda',
+                        'operatione' => 'insert',
+                        'data' => [
+                           'Id domanda' => $lastIdDom,
+                           'Testo' => $_POST["testoDomanda"][$i],
+                           'Foto' => $foto,
+                           'Punteggio' => $_POST["punteggioDomanda"][$i]
+                        ]
+                     ];
+
+                     $bulk->insert($logDomanda);
+
                   }
                }
                // Prendo l'ultimo id tramite l'output della store procedure
@@ -112,13 +259,36 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $domandaAzienda->execute();
 
 
+               $logInserimentoDomAzienda = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Inserimento_domazienda',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice Fiscale' => $_SESSION['codFiscale'],
+                     'Id domanda' => $lastIdDom
+                  ]
+               ];
+
+               $bulk->insert($logInserimentoDomAzienda);
+
                $composizione = $pdo->prepare("call inserisciComposizione($idSondaggio, $lastIdDom)");
                $composizione->execute();
+
+               $logComposizioneA = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Composizione',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice sondaggio' => $idSondaggio,
+                     'Id domanda' => $lastIdDom
+                  ]
+               ];
+
+               $bulk->insert($logComposizioneA);
             }
 
-            // Prendo l'ultimo id tramite l'output della store procedure
-            $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
-            $lastId = $row['lastId'];
 
 
             if ($_POST['tipoRisposta'][$i] === 'chiusa') {
@@ -127,22 +297,96 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $chiusa = $pdo->prepare("CALL inserisciDomandaChiusa('" . $lastId . "')");
                $chiusa->execute();
 
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Chiusa',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
+
+
                // Inserimento delle varie opzioni alla domanda chiusa
                $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
                $opz1->execute();
 
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Opzione',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
+
                $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
                $opz2->execute();
+
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Chiusa',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
 
                $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
                $opz3->execute();
 
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Chiusa',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
+
                $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
                $opz4->execute();
+
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Chiusa',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
+
             } else {
                // Inserimento dentro la tabella APERTA della domanda
                $aperta = $pdo->prepare("CALL inserisciDomandaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
+
+               $logChiusa = [
+                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Chiusa',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Id domanda chiusa' => $lastId
+                  ]
+               ];
+
+               $bulk->insert($logChiusa);
             }
          }
       } catch (PDOException $e) {
@@ -160,7 +404,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
                $inviti->execute();
             }
-         }         
+         }
       }
 
       // Invito mandato da una azienda
@@ -177,7 +421,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
          }
 
          // Se il numero max di partecipanti al sondaggio definito nella creazione < numero di utenti che hanno quell'interesse [prendi in modo random]
-         if ($_POST['maxUtenti'] < count($arrayEmail)) { 
+         if ($_POST['maxUtenti'] < count($arrayEmail)) {
             $emailRandom = array_rand($arrayEmail, $_POST['maxUtenti']);
             for ($j = 0; $j < $_POST['maxUtenti']; $j++) {
                $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$j]] . "', $idSondaggio);");
@@ -199,6 +443,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 }
 
 
+$manager->executeBulkWrite('progettoBasi.Log', $bulk);
 
 // Creato il sondaggio, se il creatore era un utente, questo viene reindirizzato alla sua homepage
 if (isset($_SESSION['loggedPremium'])) {

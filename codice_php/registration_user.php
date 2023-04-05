@@ -7,7 +7,8 @@ $luogoNascita = $_POST['luogoNascita'];
 $email = $_POST['email'];
 $password = $_POST['password'];
 $confPassword = $_POST['confermaPassword'];
-$hashed_password = md5($password);;
+$hashed_password = md5($password);
+;
 
 if (isset($_POST['email']) && isset($_POST['password'])) {
 
@@ -26,6 +27,38 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $procedure = $pdo->prepare("CALL creaUtente('$email','$hashed_password','$nome','$cognome','$annoNascita','$luogoNascita',0,@registrato)");
             $procedure->execute();
 
+            $manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+
+            $logUtente = [
+                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'database' => 'ProgettoBasi',
+                'tabella' => 'Utente',
+                'operatione' => 'insert',
+                'data' => [
+                    'Email' => $email,
+                    'Nome' => $nome,
+                    'Cognome' => $cognome,
+                    'Anno di nascita' => $annoNascita,
+                    'Luogo di nascita' => $luogoNascita,
+                    'Totale bonus' => 0
+                ]
+            ];
+            $logLoginUtente = [
+                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'database' => 'ProgettoBasi',
+                'tabella' => 'Login_User',
+                'operatione' => 'insert',
+                'data' => [
+                    'Email' => $email,
+                    'Password' => $hashed_password,
+                    'Tipo di utente' => 'user'
+                ]
+            ];
+            $bulk = new MongoDB\Driver\BulkWrite;
+            $bulk->insert($logUtente);
+            $bulk->insert($logLoginUtente);
+            $manager->executeBulkWrite('progettoBasi.Log', $bulk);
+
             $risultato = $pdo->prepare("SELECT @registrato");
             $risultato->execute();
 
@@ -34,8 +67,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             if ($controllo['@registrato'] == 0) { //La mail inserita è già registrata nel DB, messaggio di errore
                 header("Location:form_registration_user.php?error=Email già registrata su EFORM, cambiala o vai alla sezione Sign in");
                 exit();
-            }
-            else {
+            } else {
                 header("Location: form_login_user.php"); // Dopo la registrazione, l'utente viene re-indirizzato con header alla pagina di login
             }
         } catch (PDOException $e) {

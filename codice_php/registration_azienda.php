@@ -21,11 +21,39 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
     } else {
 
         require_once('pdo.php'); // Connessione al DB
+        $manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+        $bulk = new MongoDB\Driver\BulkWrite;
+
 
         try {
             // Verifico con la stored procedure che il codice fiscale inserito non sia già registrato e creo la nuova istanza di AZIENDA e LOGIN_AZIENDA
             $procedure = $pdo->prepare("CALL creaAzienda('$codFiscale','$nome','$sede','$email','$hashed_password',@registrato)");
             $procedure->execute();
+
+            $logAzienda = [
+                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'database' => 'ProgettoBasi',
+                'tabella' => 'Azienda',
+                'operatione' => 'insert',
+                'data' => [
+                    'Codice fiscale' => $codFiscale,
+                    'Nome' => $nome,
+                    'Sede' => $sede
+                ]
+            ];
+            $logLoginAzienda = [
+                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'database' => 'ProgettoBasi',
+                'tabella' => 'Login_azienda',
+                'operatione' => 'insert',
+                'data' => [
+                    'Codice fiscale' => $codFiscale,
+                    'Password' => $hashed_password
+                ]
+            ];
+            $bulk->insert($logAzienda);
+            $bulk->insert($logLoginAzienda);
+            $manager->executeBulkWrite('progettoBasi.Log', $bulk);
 
             $risultato = $pdo->prepare("SELECT @registrato");
             $risultato->execute();
