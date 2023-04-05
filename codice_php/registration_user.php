@@ -28,9 +28,12 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $procedure->execute();
 
             $manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
+            $bulk = new MongoDB\Driver\BulkWrite;
+            $timestamp = date('Y-m-d H:i:s');
+
 
             $logUtente = [
-                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Utente',
                 'operatione' => 'insert',
@@ -43,8 +46,10 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                     'Totale bonus' => 0
                 ]
             ];
+            $bulk->insert($logUtente);
+
             $logLoginUtente = [
-                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Login_User',
                 'operatione' => 'insert',
@@ -54,8 +59,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                     'Tipo di utente' => 'user'
                 ]
             ];
-            $bulk = new MongoDB\Driver\BulkWrite;
-            $bulk->insert($logUtente);
+            
             $bulk->insert($logLoginUtente);
             $manager->executeBulkWrite('progettoBasi.Log', $bulk);
 

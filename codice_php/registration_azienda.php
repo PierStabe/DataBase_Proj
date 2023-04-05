@@ -23,6 +23,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
         require_once('pdo.php'); // Connessione al DB
         $manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
         $bulk = new MongoDB\Driver\BulkWrite;
+        $timestamp = date('Y-m-d H:i:s');
 
 
         try {
@@ -31,7 +32,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
             $procedure->execute();
 
             $logAzienda = [
-                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Azienda',
                 'operatione' => 'insert',
@@ -42,7 +43,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 ]
             ];
             $logLoginAzienda = [
-                'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Login_azienda',
                 'operatione' => 'insert',
