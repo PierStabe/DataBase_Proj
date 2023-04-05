@@ -315,79 +315,83 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
                $opz1->execute();
 
-               $logChiusa = [
+               $logOpzione1 = [
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastId,
+                     'Opzione 1' => $_POST["opzione1"][$i]
                   ]
                ];
 
-               $bulk->insert($logChiusa);
+               $bulk->insert($logOpzione1);
 
                $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
                $opz2->execute();
 
-               $logChiusa = [
+               $logOpzione2 = [
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
-                  'tabella' => 'Chiusa',
-                  'operatione' => 'insert',
+                  'tabella' => 'Opzione',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastId,
+                     'Opzione 2' => $_POST["opzione2"][$i]
                   ]
                ];
 
-               $bulk->insert($logChiusa);
+               $bulk->insert($logOpzione2);
 
                $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
                $opz3->execute();
 
-               $logChiusa = [
+               $logOpzione3 = [
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
-                  'tabella' => 'Chiusa',
+                  'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastId,
+                     'Opzione 3' => $_POST["opzione3"][$i]
                   ]
                ];
 
-               $bulk->insert($logChiusa);
+               $bulk->insert($logOpzione3);
 
                $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
                $opz4->execute();
 
-               $logChiusa = [
+               $logOpzione4 = [
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
-                  'tabella' => 'Chiusa',
+                  'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastId,
+                     'Opzione 4' => $_POST["opzione4"][$i]
                   ]
                ];
 
-               $bulk->insert($logChiusa);
+               $bulk->insert($logOpzione4);
 
             } else {
                // Inserimento dentro la tabella APERTA della domanda
                $aperta = $pdo->prepare("CALL inserisciDomandaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
 
-               $logChiusa = [
+               $logAperta = [
                   'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
-                  'tabella' => 'Chiusa',
+                  'tabella' => 'Aperta',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastId,
+                     'Max caratteri risposta' => $_POST["maxCaratteri"][$i]
                   ]
                ];
 
-               $bulk->insert($logChiusa);
+               $bulk->insert($logAperta);
             }
          }
       } catch (PDOException $e) {
@@ -404,6 +408,21 @@ if (isset($_POST['creaSondaggioBtn'])) {
             for ($i = 0; $i < count($_POST['utenteInvitato']); $i++) {
                $inviti = $pdo->prepare("CALL inserisciInvito('" . $_POST['utenteInvitato'][$i] . "', $idSondaggio);");
                $inviti->execute();
+
+               $logInvitiPremium = [
+                  'timestamp' => $timestamp,
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Invito',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice sondaggio' => $idSondaggio,
+                     'Email utente invitato' => $_POST['utenteInvitato'][$i]
+                  ]
+               ];
+
+               $bulk->insert($logInvitiPremium);
+
+
             }
          }
       }
@@ -427,6 +446,19 @@ if (isset($_POST['creaSondaggioBtn'])) {
             for ($j = 0; $j < $_POST['maxUtenti']; $j++) {
                $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$emailRandom[$j]] . "', $idSondaggio);");
                $inviti->execute();
+
+               $logInvitiAzienda = [
+                  'timestamp' => $timestamp,
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Invito',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice sondaggio' => $idSondaggio,
+                     'Email utente invitato' => $arrayEmail[$emailRandom[$j]]
+                  ]
+               ];
+
+               $bulk->insert($logInvitiAzienda);
             }
          } else {
 
@@ -434,6 +466,19 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                $inviti = $pdo->prepare("CALL InserisciInvito('" . $arrayEmail[$i] . "', $idSondaggio);");
                $inviti->execute();
+
+               $logInvitiAzienda = [
+                  'timestamp' => $timestamp,
+                  'database' => 'ProgettoBasi',
+                  'tabella' => 'Invito',
+                  'operatione' => 'insert',
+                  'data' => [
+                     'Codice sondaggio' => $idSondaggio,
+                     'Email utente invitato' => $arrayEmail[$i]
+                  ]
+               ];
+
+               $bulk->insert($logInvitiAzienda);
             }
          }
       }
