@@ -3,6 +3,7 @@ session_start();
 require_once('pdo.php');
 $manager = new MongoDB\Driver\Manager('mongodb://localhost:27017');
 $bulk = new MongoDB\Driver\BulkWrite;
+$timestamp = date('Y-m-d H:i:s');
 
 
 if (isset($_POST['creaSondaggioBtn'])) {
@@ -17,14 +18,14 @@ if (isset($_POST['creaSondaggioBtn'])) {
          $idSondaggio = $row['lastId'];
 
          $logSondaggio = [
-            'timestamp' => new MongoDB\BSON\UTCDateTime(),
+            'timestamp' => $timestamp,
             'database' => 'ProgettoBasi',
             'tabella' => 'Sondaggio',
             'operatione' => 'insert',
             'data' => [
                'Codice' => $idSondaggio,
                'Titolo' => $_POST["titoloSondaggio"],
-               'Data di apertura' => new MongoDB\BSON\UTCDateTime(),
+               'Data di apertura' => $timestamp,
                'Data di chiusura' => $_POST["dataChiusura"],
                'Stato' => 'APERTO',
                'Numero max di utenti' => $_POST["maxUtenti"],
@@ -43,7 +44,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioUser('$mail', '$idSondaggio');");
 
             $logCreatoreUser = [
-               'timestamp' => new MongoDB\BSON\UTCDateTime(),
+               'timestamp' => $timestamp,
                'database' => 'ProgettoBasi',
                'tabella' => 'Creazione_U',
                'operatione' => 'insert',
@@ -60,7 +61,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             $creatore_sondaggio = $pdo->prepare("CALL creatoreSondaggioAzienda('$codFis', '$idSondaggio');");
 
             $logCreatoreAzienda = [
-               'timestamp' => new MongoDB\BSON\UTCDateTime(),
+               'timestamp' => $timestamp,
                'database' => 'ProgettoBasi',
                'tabella' => 'Creazione_A',
                'operatione' => 'insert',
@@ -98,7 +99,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   $lastIdDom = $row['lastId'];
 
                   $logDomanda = [
-                     'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                     'timestamp' => $timestamp,
                      'database' => 'ProgettoBasi',
                      'tabella' => 'Domanda',
                      'operatione' => 'insert',
@@ -136,7 +137,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                      $domanda->execute();
 
                      $logDomanda = [
-                        'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                        'timestamp' => $timestamp,
                         'database' => 'ProgettoBasi',
                         'tabella' => 'Domanda',
                         'operatione' => 'insert',
@@ -156,7 +157,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $domandaUser->execute();
 
                $logInserimentoDomUser = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Inserimento_domuser',
                   'operatione' => 'insert',
@@ -172,7 +173,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $composizione->execute();
 
                $logComposizioneU = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Composizione',
                   'operatione' => 'insert',
@@ -196,7 +197,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   $lastId = $row['lastId'];
 
                   $logDomanda = [
-                     'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                     'timestamp' => $timestamp,
                      'database' => 'ProgettoBasi',
                      'tabella' => 'Domanda',
                      'operatione' => 'insert',
@@ -236,7 +237,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
 
                      $logDomanda = [
-                        'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                        'timestamp' => $timestamp,
                         'database' => 'ProgettoBasi',
                         'tabella' => 'Domanda',
                         'operatione' => 'insert',
@@ -260,7 +261,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
 
                $logInserimentoDomAzienda = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Inserimento_domazienda',
                   'operatione' => 'insert',
@@ -276,7 +277,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $composizione->execute();
 
                $logComposizioneA = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Composizione',
                   'operatione' => 'insert',
@@ -298,7 +299,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $chiusa->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
@@ -315,7 +316,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $opz1->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
                   'operatione' => 'insert',
@@ -330,7 +331,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $opz2->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
@@ -345,7 +346,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $opz3->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
@@ -360,7 +361,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $opz4->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
@@ -377,7 +378,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                $aperta->execute();
 
                $logChiusa = [
-                  'timestamp' => new MongoDB\BSON\UTCDateTime(),
+                  'timestamp' => $timestamp,
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
