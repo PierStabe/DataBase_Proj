@@ -35,11 +35,12 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Azienda',
-                'operatione' => 'insert',
+                'operazione' => 'insert',
                 'data' => [
                     'Codice fiscale' => $codFiscale,
                     'Nome' => $nome,
-                    'Sede' => $sede
+                    'Sede' => $sede,
+                    'Email' => $email
                 ]
             ];
             $bulk->insert($logAzienda);
@@ -49,7 +50,7 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                 'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
                 'tabella' => 'Login_azienda',
-                'operatione' => 'insert',
+                'operazione' => 'insert',
                 'data' => [
                     'Codice fiscale' => $codFiscale,
                     'Password' => $hashed_password
