@@ -55,6 +55,19 @@ if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di eliminazi
       for ($i = 0; $i < count($_POST['interesseSelezionato']); $i++) {
          $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . $_POST['interesseSelezionato'][$i] . "')");
          $interessi->execute();
+
+         $logEliminaInteresse = [
+            'timestamp' => $timestamp,
+            'database' => 'ProgettoBasi',
+            'tabella' => 'Interesse',
+            'operazione' => 'delete',
+            'data' => [
+                'Email utente' => $mail,
+                'Dominio' => $_POST['interesseSelezionato'][$i]
+            ]
+        ];
+   
+        $bulk->insert($logRiufiutaInvito);
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
@@ -118,6 +131,21 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
    try {
       $eliminaInvito = $pdo->prepare("CALL eliminaInvito('$mail',$codiceInvito)");
       $eliminaInvito->execute();
+
+
+      $logRiufiutaInvito = [
+         'timestamp' => $timestamp,
+         'database' => 'ProgettoBasi',
+         'tabella' => 'Invito',
+         'operazione' => 'delete',
+         'data' => [
+             'Email utente' => $mail,
+             'Codice sondaggio' => $_POST['codiceSondaggio']
+         ]
+     ];
+
+     $bulk->insert($logRiufiutaInvito);
+
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
