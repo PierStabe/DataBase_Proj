@@ -33,7 +33,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             ]
          ];
 
-         $bulk->insert($log);
+         $bulk->insert($logSondaggio);
 
 
          // Creazione del creatore del sondaggio -> distinguere i due casi: 
@@ -194,7 +194,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                   // Prendo l'ultimo id tramite l'output della store procedure
                   $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
-                  $lastId = $row['lastId'];
+                  $lastIdDom = $row['lastId'];
 
                   $logDomanda = [
                      'timestamp' => $timestamp,
@@ -295,7 +295,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             if ($_POST['tipoRisposta'][$i] === 'chiusa') {
 
                // Inserimento dentro tabella CHIUSA della domanda
-               $chiusa = $pdo->prepare("CALL inserisciDomandaChiusa('" . $lastId . "')");
+               $chiusa = $pdo->prepare("CALL inserisciDomandaChiusa('" . $lastIdDom . "')");
                $chiusa->execute();
 
                $logChiusa = [
@@ -304,7 +304,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'tabella' => 'Chiusa',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId
+                     'Id domanda chiusa' => $lastIdDom
                   ]
                ];
 
@@ -312,7 +312,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
 
                // Inserimento delle varie opzioni alla domanda chiusa
-               $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastId . "','" . $_POST["opzione1"][$i] . "');");
+               $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastIdDom . "','" . $_POST["opzione1"][$i] . "');");
                $opz1->execute();
 
                $logOpzione1 = [
@@ -321,14 +321,14 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId,
+                     'Id domanda chiusa' => $lastIdDom,
                      'Opzione 1' => $_POST["opzione1"][$i]
                   ]
                ];
 
                $bulk->insert($logOpzione1);
 
-               $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastId . "','" . $_POST["opzione2"][$i] . "');");
+               $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastIdDom . "','" . $_POST["opzione2"][$i] . "');");
                $opz2->execute();
 
                $logOpzione2 = [
@@ -336,14 +336,14 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'database' => 'ProgettoBasi',
                   'tabella' => 'Opzione',
                   'data' => [
-                     'Id domanda chiusa' => $lastId,
+                     'Id domanda chiusa' => $lastIdDom,
                      'Opzione 2' => $_POST["opzione2"][$i]
                   ]
                ];
 
                $bulk->insert($logOpzione2);
 
-               $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastId . "','" . $_POST["opzione3"][$i] . "');");
+               $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastIdDom . "','" . $_POST["opzione3"][$i] . "');");
                $opz3->execute();
 
                $logOpzione3 = [
@@ -352,14 +352,14 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId,
+                     'Id domanda chiusa' => $lastIdDom,
                      'Opzione 3' => $_POST["opzione3"][$i]
                   ]
                ];
 
                $bulk->insert($logOpzione3);
 
-               $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastId . "','" . $_POST["opzione4"][$i] . "');");
+               $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastIdDom . "','" . $_POST["opzione4"][$i] . "');");
                $opz4->execute();
 
                $logOpzione4 = [
@@ -368,7 +368,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'tabella' => 'Opzione',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId,
+                     'Id domanda chiusa' => $lastIdDom,
                      'Opzione 4' => $_POST["opzione4"][$i]
                   ]
                ];
@@ -377,7 +377,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
             } else {
                // Inserimento dentro la tabella APERTA della domanda
-               $aperta = $pdo->prepare("CALL inserisciDomandaAperta('" . $lastId . "', " . $_POST["maxCaratteri"][$i] . ");");
+               $aperta = $pdo->prepare("CALL inserisciDomandaAperta('" . $lastIdDom . "', " . $_POST["maxCaratteri"][$i] . ");");
                $aperta->execute();
 
                $logAperta = [
@@ -386,7 +386,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   'tabella' => 'Aperta',
                   'operatione' => 'insert',
                   'data' => [
-                     'Id domanda chiusa' => $lastId,
+                     'Id domanda chiusa' => $lastIdDom,
                      'Max caratteri risposta' => $_POST["maxCaratteri"][$i]
                   ]
                ];
