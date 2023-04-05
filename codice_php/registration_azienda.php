@@ -42,6 +42,9 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                     'Sede' => $sede
                 ]
             ];
+            $bulk->insert($logAzienda);
+
+
             $logLoginAzienda = [
                 'timestamp' => $timestamp,
                 'database' => 'ProgettoBasi',
@@ -52,7 +55,6 @@ if (isset($_POST['email']) && isset($_POST['password'])) {
                     'Password' => $hashed_password
                 ]
             ];
-            $bulk->insert($logAzienda);
             $bulk->insert($logLoginAzienda);
             $manager->executeBulkWrite('progettoBasi.Log', $bulk);
 
