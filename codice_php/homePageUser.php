@@ -12,23 +12,25 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
 
    $mail = $_POST['mail'];
    try {
-      for ($i = 0; $i < count($_POST['dominioSelezionato']); $i++) {
-         $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . htmlspecialchars($_POST['dominioSelezionato'][$i]) . "');");
-         $interessi->execute();
+      if ($_POST['dominioSelezionato'] != null) {
+         for ($i = 0; $i < count($_POST['dominioSelezionato']); $i++) {
+            $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . htmlspecialchars($_POST['dominioSelezionato'][$i]) . "');");
+            $interessi->execute();
 
-         
-         $logInteresse = [
-            'timestamp' => $timestamp,
-            'database' => 'ProgettoBasi',
-            'tabella' => 'Interesse',
-            'operazione' => 'insert',
-            'data' => [
-                'Email utente' => $mail,
-                'Dominio di interesse' => $_POST['dominioSelezionato'][$i]
-            ]
-        ];
 
-        $bulk->insert($logInteresse);
+            $logInteresse = [
+               'timestamp' => $timestamp,
+               'database' => 'ProgettoBasi',
+               'tabella' => 'Interesse',
+               'operazione' => 'insert',
+               'data' => [
+                  'Email utente' => $mail,
+                  'Dominio di interesse' => $_POST['dominioSelezionato'][$i]
+               ]
+            ];
+
+            $bulk->insert($logInteresse);
+         }
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
@@ -52,22 +54,24 @@ if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di eliminazi
 
    $mail = $_POST['mail'];
    try {
-      for ($i = 0; $i < count($_POST['interesseSelezionato']); $i++) {
-         $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . htmlspecialchars($_POST['interesseSelezionato'][$i]) . "')");
-         $interessi->execute();
+      if ($_POST['interesseSelezionato'] != null) {
+         for ($i = 0; $i < count($_POST['interesseSelezionato']); $i++) {
+            $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . htmlspecialchars($_POST['interesseSelezionato'][$i]) . "')");
+            $interessi->execute();
 
-         $logEliminaInteresse = [
-            'timestamp' => $timestamp,
-            'database' => 'ProgettoBasi',
-            'tabella' => 'Interesse',
-            'operazione' => 'delete',
-            'data' => [
-                'Email utente' => $mail,
-                'Dominio' => $_POST['interesseSelezionato'][$i]
-            ]
-        ];
-   
-        $bulk->insert($logEliminaInteresse);
+            $logEliminaInteresse = [
+               'timestamp' => $timestamp,
+               'database' => 'ProgettoBasi',
+               'tabella' => 'Interesse',
+               'operazione' => 'delete',
+               'data' => [
+                  'Email utente' => $mail,
+                  'Dominio' => $_POST['interesseSelezionato'][$i]
+               ]
+            ];
+
+            $bulk->insert($logEliminaInteresse);
+         }
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
@@ -93,23 +97,22 @@ if (isset($_POST["creaAbbonamento"])) { // Controllo che il btn di creazione abb
    try {
       $nuovo_uPremium = $pdo->prepare("CALL creaUtentePremium('$mail');");
       $nuovo_uPremium->execute();
-      
+
       $logPremium = [
          'timestamp' => $timestamp,
          'database' => 'ProgettoBasi',
          'tabella' => 'Premium',
          'operazione' => 'insert',
          'data' => [
-             'Email utente premium' => $mail,
-             'Data inizio abbonamento' => $timestamp,
-             'Data fine abbonamento' => $fineAbb,
-             'Costo abbonamento' => '50$',
-             'Numero sondaggi creati' => 0
+            'Email utente premium' => $mail,
+            'Data inizio abbonamento' => $timestamp,
+            'Data fine abbonamento' => $fineAbb,
+            'Costo abbonamento' => '50$',
+            'Numero sondaggi creati' => 0
          ]
-     ];
+      ];
 
-     $bulk->insert($logPremium);
-
+      $bulk->insert($logPremium);
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
@@ -139,13 +142,12 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
          'tabella' => 'Invito',
          'operazione' => 'delete',
          'data' => [
-             'Email utente' => $mail,
-             'Codice sondaggio' => $_POST['codiceSondaggio']
+            'Email utente' => $mail,
+            'Codice sondaggio' => $_POST['codiceSondaggio']
          ]
-     ];
+      ];
 
-     $bulk->insert($logRiufiutaInvito);
-
+      $bulk->insert($logRiufiutaInvito);
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
@@ -188,18 +190,18 @@ if (isset($_POST["creaDominio"])) { // Controllo che il btn di creazione del dom
             'tabella' => 'Dominio',
             'operazione' => 'insert',
             'data' => [
-                'Nome domino' => $nuovoDominio,
-                'Descrizione' => $descrizione
+               'Nome domino' => $nuovoDominio,
+               'Descrizione' => $descrizione
             ]
-        ];
-   
-        $bulk->insert($logDominio);
+         ];
+
+         $bulk->insert($logDominio);
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
       exit();
    }
-   
+
    $manager->executeBulkWrite('progettoBasi.Log', $bulk);
 
    // Reindirizzamento alla homePage admin
