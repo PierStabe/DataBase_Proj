@@ -12,7 +12,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
    if (isset($_POST['titoloSondaggio'])) {
       try {
          // Creazione della struttura del sondaggio
-         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . $_POST["titoloSondaggio"] . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . $_POST["parolaChiaveDominio"] . "',@lastId);");
+         $sondaggio = $pdo->prepare("CALL creaSondaggio('" . htmlspecialchars($_POST["titoloSondaggio"]) . "','" . $_POST["dataChiusura"] . "', " . $_POST["maxUtenti"] . ", '" . htmlspecialchars($_POST["parolaChiaveDominio"]) . "',@lastId);");
          $sondaggio->execute();
          $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
          $idSondaggio = $row['lastId'];
@@ -91,7 +91,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             if (isset($_SESSION['loggedPremium'])) {
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
-                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . htmlspecialchars($_POST["testoDomanda"][$i]) . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
 
                   // Prendo l'ultimo id tramite l'output della store procedure
@@ -133,7 +133,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                      move_uploaded_file($nomeTmp, '../foto/' . $foto);
 
-                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . htmlspecialchars($_POST["testoDomanda"][$i]) . "','" . $foto . "','" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
 
                      $logDomanda = [
@@ -189,7 +189,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
             } else { // Caso in cui il sondaggio è inserito da azienda 
 
                if ($_FILES["foto"]["error"][$i] === 4) { // L'immagine non è presente
-                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                  $domanda = $pdo->prepare("CALL inserisciDomanda('" . htmlspecialchars($_POST["testoDomanda"][$i]) . "',NULL,  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
 
                   // Prendo l'ultimo id tramite l'output della store procedure
@@ -232,7 +232,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                      move_uploaded_file($nomeTmp, '../foto/' . $foto);
 
-                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . $_POST["testoDomanda"][$i] . "','" . $foto . "',  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
+                     $domanda = $pdo->prepare("CALL inserisciDomanda('" . htmlspecialchars($_POST["testoDomanda"][$i]) . "','" . $foto . "',  '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                      $domanda->execute();
 
 
@@ -312,7 +312,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
 
                // Inserimento delle varie opzioni alla domanda chiusa
-               $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastIdDom . "','" . $_POST["opzione1"][$i] . "');");
+               $opz1 = $pdo->prepare("CALL inserisciOpzione(1,'" . $lastIdDom . "','" . htmlspecialchars($_POST["opzione1"][$i]) . "');");
                $opz1->execute();
 
                $logOpzione1 = [
@@ -329,7 +329,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                $bulk->insert($logOpzione1);
 
-               $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastIdDom . "','" . $_POST["opzione2"][$i] . "');");
+               $opz2 = $pdo->prepare("CALL inserisciOpzione(2,'" . $lastIdDom . "','" . htmlspecialchars($_POST["opzione2"][$i]) . "');");
                $opz2->execute();
 
                $logOpzione2 = [
@@ -346,7 +346,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                $bulk->insert($logOpzione2);
 
-               $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastIdDom . "','" . $_POST["opzione3"][$i] . "');");
+               $opz3 = $pdo->prepare("CALL inserisciOpzione(3,'" . $lastIdDom . "','" . htmlspecialchars($_POST["opzione3"][$i]) . "');");
                $opz3->execute();
 
                $logOpzione3 = [
@@ -363,7 +363,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
 
                $bulk->insert($logOpzione3);
 
-               $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastIdDom . "','" . $_POST["opzione4"][$i] . "');");
+               $opz4 = $pdo->prepare("CALL inserisciOpzione(4,'" . $lastIdDom . "','" . htmlspecialchars($_POST["opzione4"][$i]) . "');");
                $opz4->execute();
 
                $logOpzione4 = [
@@ -436,7 +436,7 @@ if (isset($_POST['creaSondaggioBtn'])) {
       // Invito mandato da una azienda
       else {
 
-         $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . $_POST['parolaChiaveDominio'] . "'");
+         $emailInteressati = $pdo->prepare("SELECT emailUtente FROM INTERESSE WHERE parolaChiaveDominio = '" . htmlspecialchars($_POST['parolaChiaveDominio']) . "'");
          $emailInteressati->execute();
 
          $arrayEmail = [];

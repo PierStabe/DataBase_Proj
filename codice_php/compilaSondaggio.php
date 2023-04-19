@@ -13,12 +13,13 @@ if (isset($_POST['inviaRispostaBtn'])) {
     // chiave => valore dove la chiave può essere DC (Domanda Chiusa) o DA (Domanda Aperta) e il valore è il testo dell'opzione selezionata
     foreach ($_POST as $tipoDomanda => $opzioneSelezionata) {
         $idDomanda = substr($tipoDomanda, 2);
+        $opzioneParsata = htmlspecialchars($opzioneSelezionata);
 
         // INSERT dell'opzione selezionata dall'utente nella tabella RISPOSTA_CHIUSA
         if (str_starts_with($tipoDomanda, "DC")) {
             try {
                 // Estraggo il numero dell'opzione corrispondente alla risposta data
-                $res_opzione = $pdo->prepare("SELECT numero FROM OPZIONE WHERE idDomandaChiusa = $idDomanda AND testo = '$opzioneSelezionata'");
+                $res_opzione = $pdo->prepare("SELECT numero FROM OPZIONE WHERE idDomandaChiusa = $idDomanda AND testo = '$opzioneParsata'");
                 $res_opzione->execute();
             } catch (PDOException $e) {
                 echo ("[ERRORE] Id opzione non trovato. Errore: " . $e->getMessage());
@@ -58,7 +59,7 @@ if (isset($_POST['inviaRispostaBtn'])) {
         // INSERT della risposta aperta dell'utente nella tabella RISPOSTA_APERTA
         else if (str_starts_with($tipoDomanda, "DA")) {
             try {
-                $aperta = $pdo->prepare("CALL inserisciRispostaAperta('$mail', '$opzioneSelezionata', $idDomanda)");
+                $aperta = $pdo->prepare("CALL inserisciRispostaAperta('$mail', '$opzioneParsata', $idDomanda)");
                 $aperta->execute();
 
                 $logRispostaAperta = [
@@ -69,7 +70,7 @@ if (isset($_POST['inviaRispostaBtn'])) {
                     'data' => [
                        'Email utente' => $mail,
                        'Id domanda chiusa' => $idDomanda,
-                       'Testo' => $opzioneSelezionata
+                       'Testo' => $opzioneParsata
                     ]
                  ];
         

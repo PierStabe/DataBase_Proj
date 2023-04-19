@@ -13,7 +13,7 @@ if (isset($_POST["confermaInteressiBtn"])) { // Controllo che il btn di conferma
    $mail = $_POST['mail'];
    try {
       for ($i = 0; $i < count($_POST['dominioSelezionato']); $i++) {
-         $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . $_POST['dominioSelezionato'][$i] . "');");
+         $interessi = $pdo->prepare("CALL inserisciInteresse('$mail', '" . htmlspecialchars($_POST['dominioSelezionato'][$i]) . "');");
          $interessi->execute();
 
          
@@ -53,7 +53,7 @@ if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di eliminazi
    $mail = $_POST['mail'];
    try {
       for ($i = 0; $i < count($_POST['interesseSelezionato']); $i++) {
-         $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . $_POST['interesseSelezionato'][$i] . "')");
+         $interessi = $pdo->prepare("CALL eliminaInteresse('$mail', '" . htmlspecialchars($_POST['interesseSelezionato'][$i]) . "')");
          $interessi->execute();
 
          $logEliminaInteresse = [
@@ -67,7 +67,7 @@ if (isset($_POST["eliminaInteressiBtn"])) { // Controllo che il btn di eliminazi
             ]
         ];
    
-        $bulk->insert($logRiufiutaInvito);
+        $bulk->insert($logEliminaInteresse);
       }
    } catch (PDOException $e) {
       echo ("[ERRORE] Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
@@ -166,8 +166,8 @@ if (isset($_POST["rifiutaInvitoBtn"])) { // Controllo che il btn di rifiuto all'
 // Gestione CREAZIONE NUOVO DOMINIO per l'utente Admin
 if (isset($_POST["creaDominio"])) { // Controllo che il btn di creazione del dominio sia stato premuto
 
-   $nuovoDominio = $_POST['dominio'];
-   $descrizione = $_POST['descrizione'];
+   $nuovoDominio = htmlspecialchars($_POST['dominio']);
+   $descrizione = htmlspecialchars($_POST['descrizione']);
 
    try {
       // Controllo che il dominio non esista già nella tabella (deve essere univoco)

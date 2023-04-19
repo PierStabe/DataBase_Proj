@@ -9,7 +9,7 @@ $timestamp = date('Y-m-d H:i:s');
 if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del premio sia stato premuto
 
     // Controllo che il nome del premio (univoco) non sia presente nel DB
-    $nomePremio = $_POST["nomePremio"];
+    $nomePremio = htmlspecialchars($_POST["nomePremio"]);
     try {
         $sql_counter = $pdo->prepare("SELECT COUNT(*) AS 'counter' FROM PREMIO WHERE nome = '$nomePremio'");
         $sql_counter->execute();
@@ -24,8 +24,8 @@ if (isset($_POST["creaPremio"])) { // Controllo che il btn di creazione del prem
 
         // Il nome del premio inserito non è presente nel DB, può essere aggiunto
         else {
-            $premio = $_POST["nomePremio"];
-            $descrizione = $_POST["descrizione"];
+            $premio = htmlspecialchars($_POST["nomePremio"]);
+            $descrizione = htmlspecialchars($_POST["descrizione"]);
             $punti = $_POST["punti"];
             $email = $_SESSION["email"];
 
