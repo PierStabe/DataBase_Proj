@@ -228,7 +228,7 @@ try {
                             }
                             
                             echo '
-                                <select name="emailOp1" id="email" style="width: 250px;">
+                                <select name="emailOp1" id="email" style="width: 250px; margin-right: 10px">
                                 <option value="utente">Utenti che hanno risposto</option>';
                                 while ($emailU1 = $sql_em1->fetch()) { // Inserisco nella select le email degli utenti che hanno selezionato l'opzione
                                     echo '<option value="' . $emailU1['emailUtente'] . '">' . $emailU1['emailUtente'] . '</option><br>';
