@@ -23,6 +23,12 @@ try {
     $dominio = $dati_sondaggio['parolaChiaveDominio'];
     $descrizione = $dati_sondaggio['descrizione'];
 
+    $sql_mipiace = $pdo->prepare("SELECT SUM(CASE WHEN MIPIACE.valutazione = 'like' THEN 1 ELSE 0 END) AS like_count, 
+    SUM(CASE WHEN MIPIACE.valutazione = 'dislike' THEN 1 ELSE 0 END) AS dislike_count 
+    FROM MIPIACE WHERE idSondaggio = $codice");
+    $sql_mipiace->execute();
+    $mipiace = $sql_mipiace->fetch();
+
     // Prelevo le domande dal sondaggio selezionato
     $sql_domande = "SELECT * FROM SONDAGGIO, DOMANDA, COMPOSIZIONE WHERE SONDAGGIO.codice = COMPOSIZIONE.codiceSondaggio AND COMPOSIZIONE.idDomanda = DOMANDA.id AND SONDAGGIO.codice = $codice";
     $res_domande = $pdo->prepare($sql_domande);
@@ -104,8 +110,29 @@ try {
                     echo '
                     <h4 class="card-title"><b>' . $titolo . '</b></h4>
                     <h6 class="card-subtitle mb-3"><b>' . $dominio . '</b></h6>
-                    <p class="card-text">' . $descrizione . '</p>
+                    <p class="card-text">' . $descrizione . '</p><br>
+                    <p>Valutazione degli utenti al sondaggio</p>
                     ';
+                    if ($mipiace['like_count'] == null && $mipiace['dislike_count'] == null) {
+                        echo '
+                            <p>
+                            <img src="../img/like.png" alt="like png" width="25" height="25">
+                            <b>Mi piace: 0</b>
+                            <img src="../img/dislike.png" alt="dislike png" width="25" height="25">
+                            <b>Non Mi piace: 0</b>
+                            </p>
+                        ';
+                    }
+                    else {
+                        echo '
+                            <p>
+                                <img src="../img/like.png" alt="like png" width="25" height="25">
+                                <b>Mi piace: ' . $mipiace['like_count']. '</b>
+                                <img src="../img/dislike.png" alt="dislike png" width="25" height="25">
+                                <b>Non Mi piace: ' . $mipiace['dislike_count']. '</b>
+                            </p>
+                        ';
+                    }
                     ?>
                 </div>
             </div>
