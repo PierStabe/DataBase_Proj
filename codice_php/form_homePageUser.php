@@ -124,10 +124,14 @@ try {
                         <p>
                             <?php
                             $dataUser = $res_dataUser->fetch();
-                            echo ("<b><p>Nome: " . $dataUser['nome'] . "</p></b>");
-                            echo ("<b><p>Cognome: " . $dataUser['cognome'] . "</p></b>");
-                            echo ("<b><p>Email: " . $dataUser['email'] . "</p></b>");
-                            echo ("<b><p>Punti Bonus: " . $dataUser['totaleBonus'] . "</p></b>");
+                            echo '
+                            <p>
+                                <b>Nome: ' . $dataUser['nome'] . ' </b><br><br>
+                                <b>Cognome: ' . $dataUser['cognome'] . '</b><br><br>
+                                <b>Email: ' . $dataUser['email'] . '</b><br><br>
+                                <b>Punti Bonus: ' . $dataUser['totaleBonus'] . '</b><br><br>
+                            </p>
+                            ';
                             ?>
                         </p>
                     </div>

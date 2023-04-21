@@ -122,13 +122,17 @@ try {
             <p>
               <?php
               $dataUser = $res_dataUser->fetch();
-              echo ("<b><label>Nome: " . $dataUser['nome'] . "</label></b><br>");
-              echo ("<b><label>Cognome: " . $dataUser['cognome'] . "</label></b><br>");
-              echo ("<b><label>Email: " . $dataUser['email'] . "</label></b><br>");
-              echo ("<b><label>Punti Bonus: " . $dataUser['totaleBonus'] . "</label></b><br><br>");
-              echo ("<b><label>Inizio Abbonamento: " . $dataUser['dataInizioAbbonamento'] . "</label></b><br>");
-              echo ("<b><label>Fine Abbonamento: " . $dataUser['dataFineAbbonamento'] . "</label></b><br><br>");
-              echo ("<b><label>Sondaggi Creati: " . $dataUser['numSondaggi'] . "</label></b><br>");
+              echo '
+              <p>
+                <b>Nome: ' . $dataUser['nome'] . ' </b><br>
+                <b>Cognome: ' . $dataUser['cognome'] . '</b><br>
+                <b>Email: ' . $dataUser['email'] . '</b><br>
+                <b>Punti Bonus: ' . $dataUser['totaleBonus'] . '</b><br><br>
+                <b>Inizio Abbonamento: ' . $dataUser['dataInizioAbbonamento'] . '</b><br>
+                <b>Fine Abbonamento: ' . $dataUser['dataFineAbbonamento'] . '</b><br><br>
+                <b>Sondaggi Creati: ' . $dataUser['numSondaggi'] . '</b><br>
+              </p>
+              ';
               ?>
             </p>
           </div>
