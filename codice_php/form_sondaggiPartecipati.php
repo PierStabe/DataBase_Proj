@@ -13,6 +13,14 @@ require_once('pdo.php');
 try {
     $mail = $_SESSION['email'];
 
+    // Salvo nell'array sondaggiVotati tutti i sondaggi già valutati dall'utente
+    $sql_like = $pdo->prepare("SELECT idSondaggio FROM MIPIACE WHERE emailUtente = '$mail'");
+    $sql_like->execute();
+    $sondaggiVotati = []; 
+    while ($mipiace = $sql_like->fetch()) {
+        $sondaggiVotati[] = $mipiace['idSondaggio'];
+    }
+
     // Estraggo i dati dei sondaggi a cui l'utente ha partecipato per mostrarli nelle cards
     $procedure_sondaggi = $pdo->prepare("CALL mostraSondaggiInviti('$mail', 'Accettato')");
     $procedure_sondaggi->execute();
@@ -98,25 +106,58 @@ try {
 
     <main>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            <?php
-            while ($res_sondaggi = $procedure_sondaggi->fetch()) {
-                echo '
+        <form action="homePageUser.php" id="like" method="POST">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <?php
+                while ($res_sondaggi = $procedure_sondaggi->fetch()) {
+                    echo '
                     <div class="col">
                         <div class="card text-center">
-                            <div class="card-body" style="height: 10rem;">
+                            <div class="card-body" style="height: 15rem;">
                                 <h5 class="card-title">' . $res_sondaggi['titolo'] . '</h5>
                                 <h6 class="card-subtitle mb-2 text-muted">' . $res_sondaggi['parolaChiave'] . '</h6>
-                                <p class="card-text">' . $res_sondaggi['descrizione'] . '</p>
+                                <p class="card-text">' . $res_sondaggi['descrizione'] . '</p>';
+
+                    // Controllo che l'utente abbia già votato il sondaggio
+                    $idSondaggio = $res_sondaggi['codice'];
+                    // L'utente ha già espresso un voto per il sondaggio in questione. I btn sono disabilitati
+                    if (in_array($idSondaggio, $sondaggiVotati)) {
+                        echo '
+                                <p class="card-text"><i>Hai già votato!</i></p>
+                                <span>
+                                    <button type="submit" name="likeBtn" value="' . $idSondaggio . '" style = "border-radius: 10px; background-color: #9900CC; opacity: 30%" disabled>
+                                        <img src="../img/like.png" alt="dislike png" width="50" height="50" hspace="10"/>
+                                    </button>
+                                    <button type="submit" name="dislikeBtn" value="' . $idSondaggio . '" style = "border-radius: 10px; background-color: #9900CC; opacity: 30%" disabled>
+                                        <img src="../img/dislike.png" alt="dislike png" width="50" height="50" hspace="10"/>
+                                    </button>
+                                </span>';
+                    }
+                    // L'utente non ha ancora votato. I btn sono abilitati
+                    else {
+                        echo '
+                                <p class="card-text"><i>Ti è piaciuto il sondaggio?</i></p>
+                                <span>
+                                    <button type="submit" name="likeBtn" value="' . $idSondaggio . '" style = "border-radius: 10px; background-color: #9900CC">
+                                        <img src="../img/like.png" alt="dislike png" width="50" height="50" hspace="10"/>
+                                    </button>
+                                    <button type="submit" name="dislikeBtn" value="' . $idSondaggio . '" style = "border-radius: 10px; background-color: #9900CC">
+                                        <img src="../img/dislike.png" alt="dislike png" width="50" height="50" hspace="10"/>
+                                    </button>
+                                </span>';
+                    }
+                    echo '
                             </div>
                             <div class="card-footer"> 
-                                <small><a href="form_mostraSondaggioPartecipato.php?codice=' . $res_sondaggi['codice'] . '" style="color: #9900CC;">Vai al sondaggio</a></small>
+                                <small><a href="form_mostraSondaggioPartecipato.php?codice=' . $idSondaggio . '" style="color: #9900CC;">Vai al sondaggio</a></small>
                             </div>
                         </div>
                     </div>';
-            }
-            ?>
-        </div>
+                }
+                ?>
+            </div>
+        </form>
+
 
         <br><br>
     </main>

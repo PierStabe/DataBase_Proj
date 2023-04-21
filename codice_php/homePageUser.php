@@ -207,3 +207,47 @@ if (isset($_POST["creaDominio"])) { // Controllo che il btn di creazione del dom
    // Reindirizzamento alla homePage admin
    header("Location:form_homePageAdmin.php");
 }
+
+
+
+// Gestione Mi Piace a un sondaggio --> form_sondaggiPartecipati.php
+if (isset($_POST["likeBtn"])) { // Controllo che il btn di like sia stato premuto
+
+   $codiceSondaggio = $_POST['likeBtn'];
+   $mail = $_SESSION['email'];
+
+   echo $codiceSondaggio;
+
+   try {
+      $procedure = $pdo->prepare("CALL valutaSondaggio($codiceSondaggio, '$mail', 0)");
+      $procedure->execute();
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+      exit();
+   }
+
+   // Reindirizzamento alla page dei sondaggi a cui l'utente ha partecipato
+   header("Location:form_sondaggiPartecipati.php");
+}
+
+
+
+// Gestione Mi Piace a un sondaggio --> form_sondaggiPartecipati.php
+if (isset($_POST["dislikeBtn"])) { // Controllo che il btn di dislike sia stato premuto
+
+   $codiceSondaggio = $_POST['dislikeBtn'];
+   $mail = $_SESSION['email'];
+
+   echo $codiceSondaggio;
+
+   try {
+      $procedure = $pdo->prepare("CALL valutaSondaggio($codiceSondaggio, '$mail', 1)");
+      $procedure->execute();
+   } catch (PDOException $e) {
+      echo ("[ERRORE] Query o Stored Procedure SQL non riuscita. Errore: " . $e->getMessage());
+      exit();
+   }
+
+   // Reindirizzamento alla page dei sondaggi a cui l'utente ha partecipato
+   header("Location:form_sondaggiPartecipati.php");
+}
