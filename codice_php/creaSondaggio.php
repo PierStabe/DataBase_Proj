@@ -94,10 +94,6 @@ if (isset($_POST['creaSondaggioBtn'])) {
                   $domanda = $pdo->prepare("CALL inserisciDomanda('" . htmlspecialchars($_POST["testoDomanda"][$i]) . "',NULL, '" . $_POST["punteggioDomanda"][$i] . "', @lastId);");
                   $domanda->execute();
 
-                  // Prendo l'ultimo id tramite l'output della store procedure
-                  $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
-                  $lastIdDom = $row['lastId'];
-
                   $logDomanda = [
                      'timestamp' => $timestamp,
                      'database' => 'ProgettoBasi',
@@ -152,6 +148,10 @@ if (isset($_POST['creaSondaggioBtn'])) {
                      $bulk->insert($logDomanda);
                   }
                }
+
+               // Prendo l'ultimo id tramite l'output della store procedure
+               $row = $pdo->query("SELECT @lastId AS lastId")->fetch();
+               $lastIdDom = $row['lastId'];
 
                $domandaUser = $pdo->prepare("call inserisciDomandaUtente('" . $_SESSION['email'] . "', $lastIdDom)");
                $domandaUser->execute();
