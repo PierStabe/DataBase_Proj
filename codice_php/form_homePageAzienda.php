@@ -110,10 +110,14 @@ try {
             <p>
               <?php
               $dataAzienda = $res_dataAzienda->fetch();
-              echo ("<b><p>Codice Fiscale: " . $dataAzienda['codFiscale'] . "</p></b>");
-              echo ("<b><p>Nome: " . $dataAzienda['nome'] . "</p></b>");
-              echo ("<b><p>Sede: " . $dataAzienda['sede'] . "</p></b>");
-              echo ("<b><p>Email: " . $dataAzienda['email'] . "</p></b>");
+              echo '
+              <p>
+                <b>Codice Fiscale: ' . $dataAzienda['codFiscale'] . '</b><br><br>
+                <b>Nome: ' . $dataAzienda['nome'] . '</b><br><br>
+                <b>Sede: ' . $dataAzienda['sede'] . '</b><br><br>
+                <b>Email: ' . $dataAzienda['email'] . '</b><br><br>
+              </p>
+              ';
               ?>
             </p>
           </div>
