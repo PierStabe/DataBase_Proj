@@ -212,41 +212,49 @@ try {
                                 <img src="../foto/' . $domande['foto'] . '" width=500> <br><br> ';
                             }
 
+                            //risposta 1
+                            if($perceOpz1['contatore'] >= 1) {
+                                echo '<label style="width:70px"><b>' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
+                            } else {
+                                echo '<label style="width:70px"><b> 0% </b></label>';
+                            }
                             echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[0] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[0] . '</label>';
-                                if($perceOpz1['contatore'] >= 1) {
-                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz1['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
-                                } else {
-                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
-                                }
-
-                            echo '<br>
-                                <input type="radio" id="btnOpzione1" value="' . $ris[1] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[1] . '</label>';
-                                if($perceOpz2['contatore'] >= 1) {
-                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
-                                } else {
-                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
-                                }
-
-                            echo' <br>
-                                <input type="radio" id="btnOpzione1" value="' . $ris[2] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[2] . '</label>';
-                                if($perceOpz3['contatore'] >= 1) {
-                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
-                                } else {
-                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
-                                }
+                                <label for="' . $domandaId . '" style="margin-right: 10px; width:350px">' . $ris[0] . '</label> <br>';
                                 
-                            echo ' <br>
+
+                            //risposta 2
+                            if($perceOpz2['contatore'] >= 1) {
+                                echo '<label style="width:70px"><b>' . round((($perceOpz2['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
+                            } else {
+                                echo '<label style="width:70px"><b> 0% </b></label>';
+                            }
+                            echo '
+                                <input type="radio" id="btnOpzione1" value="' . $ris[1] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '" style="margin-right: 10px; width:350px">' . $ris[1] . '</label><br>';
+                                
+
+                            //risposta 3
+                            if($perceOpz3['contatore'] >= 1) {
+                                echo '<label style="width:70px"><b>' . round((($perceOpz3['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
+                            } else {
+                                echo '<label style="width:70px"><b> 0% </b></label>';
+                            }
+                            echo'
+                                <input type="radio" id="btnOpzione1" value="' . $ris[2] . '" name="' . $domandaId . '" disabled/>
+                                <label for="' . $domandaId . '" style="margin-right: 10px; width:350px">' . $ris[2] . '</label> <br>';
+                                
+                                
+                            //risposta 4
+                            if($perceOpz4['contatore'] >= 1) {
+                                echo '<label style="width:70px"><b>' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
+                            } else {
+                                echo '<label style="width:70px"><b> 0% </b></label>';
+                            }
+                            echo '
                                 <input type="radio" id="btnOpzione1" value="' . $ris[3] . '" name="' . $domandaId . '" disabled/>
-                                <label for="' . $domandaId . '" style="margin-right: 10px;">' . $ris[3] . '</label>';
-                                if($perceOpz4['contatore'] >= 1) {
-                                    echo '<label for="' . $domandaId . '"><b>' . round((($perceOpz4['contatore'] / $totRispChiuse['contatore']) * 100), 2) . '% </b></label>';
-                                } else {
-                                    echo '<label for="' . $domandaId . '"><b> 0% </b></label>';
-                                }
+                                <label for="' . $domandaId . '" style="margin-right: 10px; width:350px">' . $ris[3] . '</label> <br>';
+                                
                                 
                             echo' <br>
                                 <label><b>Risposte totali:  '.$totRispChiuse['contatore'].' risposte</b></label>
